@@ -64,7 +64,15 @@ def explosion_offset(name: str) -> tuple[float, float, float]:
     if name == "LowerBoardTray":
         return (-60, -135, 125)
     if name == "HW_WaveshareServoAdapterA":
-        return (-95, -205, 125)
+        return (-95, -205, 138)
+    if name == "HW_Buck5V_D36V28F5":
+        return (-115, -245, 92)
+    if name == "HW_Buck6V_D36V50F6":
+        return (-70, -210, 62)
+    if name == "ServoHubMount" or name.startswith("Fast_ServoHub"):
+        return (115, -105, 118)
+    if name == "HW_ServoBusHub8P":
+        return (165, -145, 118)
 
     # 4. 6-actuator Stewart motor cage & front speaker
     if name == "NativeMainplate" or name.startswith("Fast_Mainplate"):
@@ -86,25 +94,23 @@ def explosion_offset(name: str) -> tuple[float, float, float]:
     if name == "NativeNeckCarrier" or name.startswith("Fast_UpperRod"):
         return (0, 0, 465)
 
-    # 6. Head stack (exploded backward -X and forward +X cleanly!)
+    # 6. Head stack (exploded backward -X and forward +X cleanly — ZERO Pico 2 / DIP / MAX7219!)
     if name == "ParametricHeadRear":
-        return (-145, 0, 520)
-    if name in ("HW_RaspberryPi_Pico2", "HW_LevelShifter_74AHCT125") or name.startswith("Fast_Pico2"):
-        return (-65, 0, 520)
-    if name == "HeadElectronicsTray" or name.startswith("Fast_HeadNeck"):
-        return (-15, 0, 520)
-    if name.startswith(("MatrixLeftBackRetainer", "MatrixRightBackRetainer", "HW_MAX7219_")):
-        return (55, 0, 520)
+        return (-120, 0, 520)
+    if name.startswith("Fast_HeadNeck"):
+        return (-20, 0, 520)
+    if name.startswith(("MatrixLeftBackRetainer", "MatrixRightBackRetainer", "HW_EyeI2CBackpack_")):
+        return (40, 0, 520)
     if name.startswith(("MatrixLeftCassette", "MatrixRightCassette", "HW_BlueMatrix", "CameraBackRetainer", "HW_PiCamera_Rev13")):
-        return (115, 0, 520)
+        return (105, 0, 520)
     if name == "ParametricHeadFront" or name.startswith("Fast_HeadSeam"):
-        return (180, 0, 520)
+        return (170, 0, 520)
     if name.startswith("EyeDiffuser"):
-        return (230, 0, 520)
+        return (220, 0, 520)
     if name.startswith("EyeBezel"):
-        return (265, 0, 520)
+        return (255, 0, 520)
     if name == "ParametricGlasses":
-        return (305, 0, 520)
+        return (295, 0, 520)
 
     return (0, 0, 0)
 
@@ -197,20 +203,20 @@ def run():
 
         # Record EXACT 2D viewport pixel projections of every electronic/mechatronic component + global bounds!
         targets = {
-            "Raspberry Pi Pico 2 (Eyes MCU)": "HW_RaspberryPi_Pico2",
-            "74AHCT125 (3.3V->5V SPI Shifter)": "HW_LevelShifter_74AHCT125",
-            "2x MAX7219 LED Drivers": "HW_MAX7219_Driver_Right",
-            "2x Blue 8x8 Matrices (KWM-20882CBA)": "HW_BlueMatrix_Right",
+            "2x Adafruit 959 Blue 8x8 I2C Eyes (0x70/0x71)": "HW_EyeI2CBackpack_Right",
             "Pi Camera Module rev 1.3 (OV5647)": "HW_PiCamera_Rev13",
             "Official Pi 4 Case Fan (25x25)": "HW_OfficialCaseFan",
             "Raspberry Pi 4 Model B + Heatsink": "HW_RaspberryPi4",
             "Visaton FRS 5 X Speaker (8 Ohm)": "HW_VisatonFRS5X",
             "6x FEETECH SCS0009 (Head Servos)": "HW_HeadSCS0009_1",
+            "8-Port 5264-3P Servo Bus Hub": "HW_ServoBusHub8P",
             "Waveshare Bus Servo Adapter (A)": "HW_WaveshareServoAdapterA",
+            "Buck 1: Pololu D36V28F5 (12V->5V Pi 4)": "HW_Buck5V_D36V28F5",
+            "Buck 2: Pololu D36V50F6 (12V->6V Servos)": "HW_Buck6V_D36V50F6",
             "FEETECH SCS0009 (Body Yaw Servo)": "HW_FEETECH_SCS0009",
             "6817 Bearing (85x110x13 mm)": "HW_Bearing_85x110x13",
             "Seeed ReSpeaker Lite (XMOS XU316)": "HW_ReSpeaker_Lite_XU316",
-            "Rear Panel (USB-C / DC / Switch / LED)": "HW_RearPanel_PowerSwitch",
+            "Rear Panel (12V DC / Switch / LED)": "HW_RearPanel_PowerSwitch",
         }
         # Sample all 8 EXPLODED bbox corners of every visible object for exact viewport calibration!
         all_u, all_v = [], []

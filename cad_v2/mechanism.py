@@ -187,8 +187,8 @@ class BearingCarrierRiser:
             shape = shape.fuse(Part.makeCylinder(5.0, 3.5, pt))
             shape = shape.cut(Part.makeCylinder(1.4, 6.0, pt - App.Vector(0, 0, 1.0)))
             shape = shape.cut(hex_prism(pt - App.Vector(0, 0, 0.1), App.Vector(0, 0, 1), 5.2, 2.2))
-        # Clean lower ring mounting pads at +120 deg (for Pi4FanCarrier) and -120 deg (for LowerBoardTray) at Z=z_bot..z_bot+3.5
-        for ang in (120.0, -120.0):
+        # Clean lower ring mounting pads at +120 deg (Pi4FanCarrier), -120 deg (LowerBoardTray), and -35 deg (ServoHubMount) at Z=z_bot..z_bot+3.5
+        for ang in (120.0, -120.0, -35.0):
             a = math.radians(ang)
             mat = App.Matrix(); mat.rotateZ(a)
             n = App.Vector(math.cos(a), math.sin(a), 0)
@@ -539,39 +539,11 @@ class FanShroud:
 
 
 class LowerBoardTray:
-    """Compact internal mounting bracket at -120 deg bolted cleanly ON TOP of
-    BearingCarrierRiser lower pad (Z=38.6). Holds the single Waveshare Bus Servo
-    Adapter (A) (42x33x11.5 mm) driving ALL 7 FEETECH SCS0009 servos — U2D2 removed!"""
-
-    def __init__(self, obj):
-        obj.addProperty("App::PropertyLink", "Params", "Master")
-        obj.Proxy = self
-
-    def execute(self, obj):
-        tray = Part.makeBox(3.0, 50.0, 72.0, App.Vector(78.5, -25.0, 38.6))
-        foot = Part.makeBox(26.0, 30.0, 3.5, App.Vector(55.5, -15.0, 38.6))
-        for sy in (-11.0, 11.0):
-            foot = foot.cut(Part.makeCylinder(1.4, 8.0, App.Vector(61.0, sy, 37.0)))
-        tray = tray.fuse(foot)
-        # 4 M2.5 standoffs for Waveshare Bus Servo Adapter (A) at EXACT official 37.0 x 28.0 mm hole spacing!
-        # Board 42x33 mm centered at Z=93.0 (Z=76.5..109.5) -> holes at dy=±18.5, dz=93.0±14.0 (79.0 & 107.0 mm)
-        for dy in (-18.5, 18.5):
-            for dz_h in (79.0, 107.0):
-                pt = App.Vector(75.8, dy, dz_h)
-                tray = tray.fuse(Part.makeCylinder(3.0, 3.2, pt, App.Vector(1, 0, 0)))
-                tray = tray.cut(Part.makeCylinder(1.25, 8.0, pt - App.Vector(1.0, 0, 0), App.Vector(1, 0, 0)))
-        mat = App.Matrix(); mat.rotateZ(math.radians(-120.0))
-        obj.Shape = _ensure_solid(tray.transformGeometry(mat).removeSplitter(), "LowerBoardTray")
-
-    def dumps(self): return None
-    def loads(self, s): pass
-
-
-class HeadElectronicsTray:
-    """Removable internal head electronics carrier bolted directly onto NativeNeckCarrier's
-    4 posts (Z = 201.9 + MechanismDZ). Holds Raspberry Pi Pico 2 (official 47x11.4 M2 holes)
-    AND 74AHCT125 level shifter cradle cleanly inside the rear head cavity — ZERO floating
-    boards and ZERO bosses poking out of the smooth rear head shell!"""
+    """Compact internal power & servo-driver bracket at -120 deg bolted cleanly ON TOP of
+    BearingCarrierRiser lower pad (Z=38.6). Holds:
+      1) Waveshare Bus Servo Adapter (A) (42x33 mm, exact 37x28 mm M2.5 standoffs)
+      2) Pololu D36V28F5 5V 3.2A Buck (Pi 4 logic rail, 17.8x20.3x8.8 mm)
+      3) Pololu D36V50F6 6V 5.5A Buck (SCS0009 servo rail, 25.4x25.4x9.5 mm)"""
 
     def __init__(self, obj):
         obj.addProperty("App::PropertyLink", "Params", "Master")
@@ -579,32 +551,80 @@ class HeadElectronicsTray:
 
     def execute(self, obj):
         p = obj.Params or _params(obj)
-        dz = float(p.MechanismDZ)
         clr = float(p.FitClearance)
-        z_base = 201.9 + dz
-        # Horizontal mounting base spanning the 2 rear NeckCarrier posts (-18, ±26)
-        base = rounded_plate(-25.0, -32.0, 15.0, 64.0, 3.0, z_base, 3.0)
-        for py in (-26.0, 26.0):
-            base = base.cut(Part.makeCylinder(1.4, 8.0, App.Vector(-18.0, py, z_base - 1.0)))
-        # Vertical spine rising inside rear head at X = -25..-22, Y = -26..+26, Z = z_base..z_base+58
-        spine = Part.makeBox(3.0, 52.0, 58.0, App.Vector(-25.0, -26.0, z_base))
-        shape = base.fuse(spine)
-        # Left side (Y = -12): Pico 2 vertical standoffs (47 mm vertical x 11.4 mm horizontal, M2)
-        pico_yc = -12.0
-        pico_zc = z_base + 30.0
-        for dy in (-5.7, 5.7):
-            for dz_h in (-23.5, 23.5):
-                pt = App.Vector(-22.0, pico_yc + dy, pico_zc + dz_h)
-                shape = shape.fuse(Part.makeCylinder(2.6, 2.5, pt, App.Vector(1, 0, 0)))
-                shape = shape.cut(Part.makeCylinder(1.05, 8.0, pt - App.Vector(4.0, 0, 0), App.Vector(1, 0, 0)))
-        # Right side (Y = +12): 74AHCT125 breakout cradle (20x15x6 mm provisional envelope)
-        ls_yc = 13.0
-        ls_zc = z_base + 28.0
-        cradle = Part.makeBox(8.5, 15.0 + 4.0, 20.0 + 4.0, App.Vector(-22.0, ls_yc - 9.5, ls_zc - 12.0))
-        pocket = Part.makeBox(7.0, 15.0 + 2 * clr, 20.0 + 2 * clr, App.Vector(-21.5, ls_yc - 7.5 - clr, ls_zc - 10.0 - clr))
-        window = Part.makeBox(12.0, 11.0, 16.0, App.Vector(-21.0, ls_yc - 5.5, ls_zc - 8.0))
-        shape = shape.fuse(cradle.cut(pocket).cut(window))
-        obj.Shape = _ensure_solid(shape.removeSplitter(), "HeadElectronicsTray")
+        tray = Part.makeBox(3.0, 54.0, 72.0, App.Vector(78.5, -26.5, 38.6))
+        foot = Part.makeBox(26.0, 30.0, 3.5, App.Vector(55.5, -15.0, 38.6))
+        for sy in (-11.0, 11.0):
+            foot = foot.cut(Part.makeCylinder(1.4, 8.0, App.Vector(61.0, sy, 37.0)))
+        tray = tray.fuse(foot)
+        # 4 M2.5 standoffs for Waveshare Bus Servo Adapter (A) at EXACT official 37.0 x 28.0 mm hole spacing!
+        for dy in (-18.5, 18.5):
+            for dz_h in (79.0, 107.0):
+                pt = App.Vector(75.8, dy, dz_h)
+                tray = tray.fuse(Part.makeCylinder(3.0, 3.2, pt, App.Vector(1, 0, 0)))
+                tray = tray.cut(Part.makeCylinder(1.25, 8.0, pt - App.Vector(1.0, 0, 0), App.Vector(1, 0, 0)))
+
+        # Open-front edge-retaining cradle helper (0.3mm slip clearance on all sides, wire slots open)
+        def add_cradle(base_shape, y0, z0, w, h, d):
+            wall = 2.0
+            gap = clr + 0.05
+            # Side & bottom rails protruding inward from X=78.5 to X=78.5-(d+gap)
+            outer = Part.makeBox(d + gap + 1.0, w + 2 * (wall + gap), h + 2 * (wall + gap),
+                                 App.Vector(78.5 - d - gap - 0.5, y0 - wall - gap, z0 - wall - gap))
+            inner = Part.makeBox(d + gap + 4.0, w + 2 * gap, h + 2 * gap,
+                                 App.Vector(78.5 - d - gap - 3.0, y0 - gap, z0 - gap))
+            # Open top/bottom wire access windows so solder leads & headers clear effortlessly
+            wire_slot = Part.makeBox(d + gap + 4.0, w - 5.0, h + 2 * (wall + gap) + 4.0,
+                                     App.Vector(78.5 - d - gap - 3.0, y0 + 2.5, z0 - wall - gap - 2.0))
+            return base_shape.fuse(outer.cut(inner).cut(wire_slot))
+
+        # Buck 1: Pololu D36V28F5 (5V 3.2A Pi 4 Logic, 17.8 x 20.3 x 8.8 mm) at Y=-23.5..-5.7, Z=46.0..66.3
+        tray = add_cradle(tray, -23.5, 46.0, float(p.Buck5VWidth), float(p.Buck5VHeight), float(p.Buck5VDepth))
+        # Buck 2: Pololu D36V50F6 (6V 5.5A Servo Rail, 25.4 x 25.4 x 9.5 mm) at Y=-1.0..+24.4, Z=46.0..71.4
+        tray = add_cradle(tray, -1.0, 46.0, float(p.Buck6VWidth), float(p.Buck6VHeight), float(p.Buck6VDepth))
+
+        mat = App.Matrix(); mat.rotateZ(math.radians(-120.0))
+        obj.Shape = _ensure_solid(tray.transformGeometry(mat).removeSplitter(), "LowerBoardTray")
+
+    def dumps(self): return None
+    def loads(self, s): pass
+
+
+class ServoHubMount:
+    """Internal torso bracket at -35 deg bolted cleanly ON TOP of BearingCarrierRiser
+    lower pad (Z=38.6). Holds the 8-Port 5264-3P Passive Serial Bus Servo Hub
+    (44x21x14 mm) directly below the 6 head SCS0009 servos so all six stock 15 cm
+    servo leads plug straight in with zero extension cables!"""
+
+    def __init__(self, obj):
+        obj.addProperty("App::PropertyLink", "Params", "Master")
+        obj.Proxy = self
+
+    def execute(self, obj):
+        p = obj.Params or _params(obj)
+        clr = float(p.FitClearance)
+        hl = float(p.ServoHubLen)
+        hw = float(p.ServoHubWid)
+        hd = float(p.ServoHubDepth)
+        gap = clr + 0.05
+        wall = 2.2
+        tray = Part.makeBox(3.0, hl + 6.0, 39.4, App.Vector(75.5, -(hl + 6.0) / 2.0, 38.6))
+        foot = Part.makeBox(23.0, 30.0, 3.5, App.Vector(55.5, -15.0, 38.6))
+        for sy in (-11.0, 11.0):
+            foot = foot.cut(Part.makeCylinder(1.4, 8.0, App.Vector(61.0, sy, 37.0)))
+        tray = tray.fuse(foot)
+        # Open-front retaining rails around HW_ServoBusHub8P (X=61.1..75.1, Y=-22..+22, Z=53..74)
+        z0 = 53.0
+        outer = Part.makeBox(hd + gap + 1.0, hl + 2 * (wall + gap), hw + 2 * (wall + gap),
+                             App.Vector(75.5 - hd - gap - 0.5, -hl / 2.0 - wall - gap, z0 - wall - gap))
+        inner = Part.makeBox(hd + gap + 4.0, hl + 2 * gap, hw + 2 * gap,
+                             App.Vector(75.5 - hd - gap - 3.0, -hl / 2.0 - gap, z0 - gap))
+        # Open top/bottom side slots for power terminal and easy plug access
+        slot = Part.makeBox(hd + gap + 4.0, hl - 8.0, hw + 2 * (wall + gap) + 4.0,
+                            App.Vector(75.5 - hd - gap - 3.0, -(hl - 8.0) / 2.0, z0 - wall - gap - 2.0))
+        tray = tray.fuse(outer.cut(inner).cut(slot))
+        mat = App.Matrix(); mat.rotateZ(math.radians(-35.0))
+        obj.Shape = _ensure_solid(tray.transformGeometry(mat).removeSplitter(), "ServoHubMount")
 
     def dumps(self): return None
     def loads(self, s): pass

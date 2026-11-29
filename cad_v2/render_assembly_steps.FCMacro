@@ -165,11 +165,12 @@ def run():
                   highlight_pats=("BearingCarrierRiser", "YawMotorCassette", "Fast_RiserBot*", "Fast_YawCassette*", "Fast_SCS*"),
                   trans_map={"ParametricBodyLower": 80, "ParametricFoot": 35}, cam="iso")
 
-        # Step 05: Pi4FanCarrier + Pi 4 + Heatsink + FanShroud + Case Fan + LowerBoardTray + Waveshare Adapter (A)
+        # Step 05: Pi4FanCarrier + Pi 4 + Heatsink + FanShroud + Case Fan + LowerBoardTray (Adapter + 5V/6V Bucks) + ServoHubMount (8P Hub)
         s5 = s4 + ["Pi4FanCarrier", "HW_RaspberryPi4", "HW_Pi4Heatsink", "NativeFanShroud", "HW_OfficialCaseFan",
-                   "Fast_Pi4*", "LowerBoardTray", "HW_WaveshareServoAdapterA"]
+                   "Fast_Pi4*", "LowerBoardTray", "HW_WaveshareServoAdapterA", "HW_Buck5V_D36V28F5", "HW_Buck6V_D36V50F6",
+                   "ServoHubMount", "HW_ServoBusHub8P", "Fast_ServoHub*"]
         show_step(doc, view, "step05_body_electronics.png", s5,
-                  highlight_pats=("Pi4FanCarrier", "NativeFanShroud", "LowerBoardTray", "Fast_Pi4*"),
+                  highlight_pats=("Pi4FanCarrier", "NativeFanShroud", "LowerBoardTray", "ServoHubMount", "Fast_Pi4*", "Fast_ServoHub*"),
                   trans_map={"ParametricBodyLower": 85, "ParametricFoot": 45}, cam="rear_iso")
 
         # Step 06: NativeMainplate + 6x FEETECH SCS0009 Head Motors + Arms + NativeTricap + SpeakerCradle + Visaton FRS 5 X
@@ -191,19 +192,18 @@ def run():
                   highlight_pats=("NativeNeckCarrier", "Fast_UpperRod*"),
                   trans_map={"ParametricBodyUpper": 72}, cam="side")
 
-        # Step 09: Head Front Optical Subassembly (HeadFront + Glasses + Bezels + Diffusers + Matrices + Cassettes + MAX7219 + Camera)
+        # Step 09: Head Front Optical Subassembly (HeadFront + Glasses + Bezels + Diffusers + 2x Adafruit 959 I2C Matrices + Cassettes + Camera)
         s9 = ["ParametricHeadFront", "ParametricGlasses", "EyeBezel*", "EyeDiffuser*",
-              "Matrix*Cassette", "Matrix*BackRetainer", "HW_BlueMatrix*", "HW_MAX7219_*",
+              "Matrix*Cassette", "Matrix*BackRetainer", "HW_BlueMatrix*", "HW_EyeI2CBackpack_*",
               "HW_PiCamera_Rev13", "CameraBackRetainer"]
         show_step(doc, view, "step09_head_optics.png", s9,
                   highlight_pats=("Matrix*Cassette", "Matrix*BackRetainer", "CameraBackRetainer"),
                   trans_map={"ParametricHeadFront": 50}, cam="rear_iso")
 
-        # Step 10: HeadElectronicsTray (Pico 2 + 74AHCT125) + HeadRear + Final Head Closure
-        s10 = s9 + ["NativeNeckCarrier", "HeadElectronicsTray", "HW_RaspberryPi_Pico2", "HW_LevelShifter_74AHCT125",
-                    "Fast_Pico2*", "Fast_HeadNeck*", "ParametricHeadRear", "Fast_HeadSeam*"] + stew_rods
+        # Step 10: HeadRear + Neck Carrier Mounting & Final Head Closure (4 thin I2C wires + CSI ribbon through neck!)
+        s10 = s9 + ["NativeNeckCarrier", "Fast_HeadNeck*", "ParametricHeadRear", "Fast_HeadSeam*"] + stew_rods
         show_step(doc, view, "step10_head_final.png", s10,
-                  highlight_pats=("HeadElectronicsTray", "Fast_Pico2*", "Fast_HeadNeck*", "Fast_HeadSeam*"),
+                  highlight_pats=("Fast_HeadNeck*", "Fast_HeadSeam*"),
                   trans_map={"ParametricHeadRear": 65, "ParametricHeadFront": 55}, cam="iso")
 
         READY.write_text(json.dumps({"status": "ok", "images": sorted(p.name for p in IMG_DIR.glob("step*.png"))}, indent=2) + "\n")

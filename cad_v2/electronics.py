@@ -149,6 +149,28 @@ def populate_electronics_and_hardware(doc, p):
     add_hw("HW_WaveshareServoAdapterA", wsa, g_rot, "RotatingBody",
            "Waveshare Bus Servo Adapter (A) official 42x33mm PCB, 37.0x28.0 mm Ø2.5 holes (unified SC/SCS bus for all 7 SCS0009 servos)")
 
+    # Internal DC-DC Buck 1: Pololu D36V28F5 (12V -> 5.0V 3.2A Pi 4 Logic Rail, 17.8x20.3x8.8 mm) on LowerBoardTray (-120 deg)
+    b5 = Part.makeBox(float(p.Buck5VDepth), float(p.Buck5VWidth), float(p.Buck5VHeight),
+                      App.Vector(78.5 - float(p.Buck5VDepth) - 0.15, -23.5, 46.0))
+    b5.rotate(App.Vector(), App.Vector(0, 0, 1), -120.0)
+    add_hw("HW_Buck5V_D36V28F5", b5, g_rot, "RotatingBody",
+           "Pololu D36V28F5 fixed 5V 3.2A step-down buck (12V -> 5V Pi 4 logic rail; 17.8x20.3x8.8 mm)")
+
+    # Internal DC-DC Buck 2: Pololu D36V50F6 (12V -> 6.0V 5.5A Servo Rail, 25.4x25.4x9.5 mm) on LowerBoardTray (-120 deg)
+    b6 = Part.makeBox(float(p.Buck6VDepth), float(p.Buck6VWidth), float(p.Buck6VHeight),
+                      App.Vector(78.5 - float(p.Buck6VDepth) - 0.15, -1.0, 46.0))
+    b6.rotate(App.Vector(), App.Vector(0, 0, 1), -120.0)
+    add_hw("HW_Buck6V_D36V50F6", b6, g_rot, "RotatingBody",
+           "Pololu D36V50F6 fixed 6V 5.5A step-down buck (12V -> 6V SCS0009 servo rail; 25.4x25.4x9.5 mm)")
+
+    # 8-Port 5264-3P Passive Serial Bus Servo Hub (44x21x14 mm) on ServoHubMount (-35 deg)
+    # Fans out Waveshare Adapter Port 2 into all 6 Head SCS0009 servos with zero extension cables!
+    hub = Part.makeBox(float(p.ServoHubDepth), float(p.ServoHubLen), float(p.ServoHubWid),
+                       App.Vector(75.5 - float(p.ServoHubDepth) - 0.15, -float(p.ServoHubLen) / 2.0, 53.0))
+    hub.rotate(App.Vector(), App.Vector(0, 0, 1), -35.0)
+    add_hw("HW_ServoBusHub8P", hub, g_rot, "RotatingBody",
+           "8-port 5264-3P passive serial bus servo hub (TTL-5264 8P Hub A, 44x21x14 mm; fans out 6x Head SCS0009)")
+
     # 6x FEETECH SCS0009 Head Actuators in TRUE physical datasheet A/0 orientation (shaft pointing -X inward,
     # 25.25 mm body height along +X, 23.2 mm length & 32.5 mm ears along Z, 28.50 mm M2 ear holes!)
     scs_h_idx = 0
@@ -214,34 +236,22 @@ def populate_electronics_and_hardware(doc, p):
            g_stat, "StationaryFoot", "Standard 5mm status LED & bezel envelope", exterior=True, platform=True)
 
     # =========================================================================
-    # 3. MOVING HEAD ELECTRONICS (all rigidly mounted — ZERO floating boards!)
+    # 3. MOVING HEAD ELECTRONICS (Direct Pi 4 I2C Eyes + Pi Camera — ZERO Pico 2 / DIP / MAX7219!)
     # =========================================================================
-    z_tray = 201.9 + dz
-    pico = Part.Shape()
-    pico.read(str(PICO_STEP))
-    # Official STEP mounted vertically on HeadElectronicsTray left side (X=-19.0 -> 0.5mm standoff clearance!)
-    pico.Placement = App.Placement(
-        App.Vector(-19.0, -12.0, z_tray + 30.0),
-        App.Rotation(App.Vector(0, 1, 0), App.Vector(0, 0, 1), App.Vector(1, 0, 0), "ZXY"),
-    )
-    add_hw("HW_RaspberryPi_Pico2", pico, g_head, "MovingHead",
-           "Official Raspberry Pi Pico 2 STEP (RP-009061-CA-2), 47x11.4 M2 holes on HeadElectronicsTray")
-
-    ls = Part.makeBox(6.0, 15.0, 20.0, App.Vector(-21.5, 13.0 - 7.5, z_tray + 28.0 - 10.0))
-    add_hw("HW_LevelShifter_74AHCT125", ls, g_head, "MovingHead",
-           "Provisional 20x15x6 74AHCT125 3.3V-to-5V translator seated in HeadElectronicsTray cradle")
-
     x_front = (hp["x0"] + hp["axf"]) * k
     dt = float(p.DiffuserThick)
     md = float(p.MatrixDepth)
     ms = float(p.MatrixSize)
+    bp_w = float(p.BackpackWidth)
+    bp_h = float(p.BackpackHeight)
+    bp_d = float(p.BackpackDepth)
     x_mat_front = x_front - 3.6 - dt
     x_mat_back = x_mat_front - md
     for side, y_ref in (("Left", float(p.RefLeftEyeY)), ("Right", float(p.RefRightEyeY))):
         y_e = y_ref * k
         mat_sh = Part.makeBox(md, ms, ms, App.Vector(x_mat_back, y_e - ms / 2.0, hz - ms / 2.0))
         add_hw(f"HW_BlueMatrix_{side}", mat_sh, g_head, "MovingHead",
-               "LuckyLight KWM-20882CBA / Adafruit 956 blue common-cathode 8x8 matrix (20x20x5.9, 2.5mm pitch)", exterior=True)
+               "Adafruit Mini 8x8 Blue LED Matrix (ADA959 front emitter: 20x20x5.9 mm, 2.5mm pitch)", exterior=True)
         # 64 emitter dots on matrix face (visible softly behind diffuser in render!)
         dots = []
         for r_i in range(8):
@@ -253,12 +263,15 @@ def populate_electronics_and_hardware(doc, p):
                 ))
         add_hw(f"HW_BlueMatrixPixels_{side}", Part.makeCompound(dots), g_head, "MovingHead",
                "64 LED emitter layout at 2.5mm pitch (1.9mm emitter diameter)", exterior=True)
-        # MAX7219 driver board seated directly in MatrixBackRetainer rails (0.2mm clearance!)
-        drv = float(p.MAX7219Size)
-        x_drv = x_mat_back - 1.5 - 2.4 - 7.5
-        drv_sh = Part.makeBox(float(p.MAX7219Thickness), drv, drv, App.Vector(x_drv, y_e - drv / 2.0, hz - drv / 2.0))
-        add_hw(f"HW_MAX7219_Driver_{side}", drv_sh, g_head, "MovingHead",
-               "Provisional 32x32 MAX7219 driver PCB held by MatrixBackRetainer rails")
+        # Adafruit 959 HT16K33 I2C Backpack (20x28x4.0 mm, 12x22 M2 holes, native 3.3V Pi 4 I2C1 @ 0x70/0x71)
+        bp_sh = Part.makeBox(bp_d, bp_w, bp_h, App.Vector(x_mat_back - bp_d - 0.15, y_e - bp_w / 2.0, hz - bp_h / 2.0))
+        for dy_h in (-6.0, 6.0):
+            for dz_h in (-11.0, 11.0):
+                bp_sh = bp_sh.cut(Part.makeCylinder(1.05, bp_d + 2.0,
+                                                    App.Vector(x_mat_back - bp_d - 1.0, y_e + dy_h, hz + dz_h),
+                                                    App.Vector(1, 0, 0)))
+        add_hw(f"HW_EyeI2CBackpack_{side}", bp_sh, g_head, "MovingHead",
+               "Adafruit 959 HT16K33 I2C Backpack (20x28x4.0 mm, 12x22 M2 holes, direct Pi 4 I2C1)")
 
     cam_z = float(p.RefCameraZ) * k
     x_in = x_front - wall - 5.6
@@ -364,13 +377,14 @@ def populate_electronics_and_hardware(doc, p):
     for sy, tag in ((-9, "L"), (9, "R")):
         add_screw(f"Fast_SpeakerCradleM25x8_{tag}", App.Vector(39.0, sy, 65.1 + dz + float(p.FitClearance) + 6.4), (0, 0, -1), 2.5, 8.0, "SpeakerCradle to Tricap")
 
-    # 4x NeckCarrier -> HeadRear + HeadElectronicsTray M2.5x10
+    # 4x NeckCarrier -> HeadRear M2.5x10
     for i, (px, py) in enumerate(((-18, -26), (-18, 26), (13, -44), (13, 44)), 1):
-        add_screw(f"Fast_HeadNeckM25x10_{i}", App.Vector(px, py, 201.9 + dz + 3.0), (0, 0, -1), 2.5, 10.0, "HeadRear/HeadTray to NeckCarrier post")
+        add_screw(f"Fast_HeadNeckM25x10_{i}", App.Vector(px, py, 201.9 + dz + 3.0), (0, 0, -1), 2.5, 10.0, "HeadRear to NeckCarrier post")
 
-    # 4x Pico 2 M2x6 on HeadElectronicsTray
-    for i, (dy, dz_h) in enumerate(((-5.7, -23.5), (-5.7, 23.5), (5.7, -23.5), (5.7, 23.5)), 1):
-        add_screw(f"Fast_Pico2M2x6_{i}", App.Vector(-18.0, -12.0 + dy, z_tray + 30.0 + dz_h), (-1, 0, 0), 2.0, 6.0, "Pico 2 to HeadElectronicsTray")
+    # 2x ServoHubMount -> BearingCarrierRiser M2.5x8 at -35 deg
+    rot_m35 = App.Rotation(App.Vector(0, 0, 1), -35.0)
+    for tag, sy in (("L", -11.0), ("R", 11.0)):
+        add_screw(f"Fast_ServoHubM25x8_{tag}", rot_m35.multVec(App.Vector(61.0, sy, 42.1)), (0, 0, -1), 2.5, 8.0, "ServoHubMount to BearingCarrierRiser")
 
     # 2x HeadSeam underside M2.5x6 + 4x BodySeam M2.5x8
     seam_x = float(p.HeadSeamX)

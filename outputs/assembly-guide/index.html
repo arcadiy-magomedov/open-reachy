@@ -157,9 +157,9 @@
     </div>
     <div class="badges">
       <span class="badge ok">9/9 CAD Checks Passed</span>
-      <span class="badge">31 Printable STLs (~825.8 cm&sup3;)</span>
-      <span class="badge">7&times; SCS0009 &middot; ~&euro;238 Budget Build</span>
-      <span class="badge">Blue 8&times;8 LED Eyes</span>
+      <span class="badge">31 Printable STLs (818.5 cm&sup3;)</span>
+      <span class="badge">Single 12 V Dual-Buck &middot; 7&times; SCS0009</span>
+      <span class="badge">Direct Pi 4 I2C Blue Eyes</span>
     </div>
   </div>
 </header>
@@ -192,41 +192,55 @@
     <span><i class="dot" style="background:#d6dce2;border:1px solid #94a3b8"></i>Translucent context shells</span>
   </div>
 
-  <div class="callout">
-    <strong>Pre-Build Gate:</strong> Before bulk printing all 33 STLs, print small fit coupons on your Prusa CORE One+ (<code>0.4 mm</code> nozzle) to verify <code>FitClearance</code> (<code>0.25 mm</code> nominal) for the 85&times;110&times;13 bearing pocket, M2/M2.5/M3 nut traps, and shell seam lips. Confirm exact delivered revisions of the SCS0009 POM horn, MAX7219 driver PCBs, 74AHCT125 breakout, and rear-panel connectors.
-  </div>
+  <div class="callout"><strong>Pre-Build Gate:</strong> Before bulk printing all 31 STLs, print small fit coupons on your Prusa CORE One+ (<code>0.4 mm</code> nozzle) to verify <code>FitClearance</code> (<code>0.25 mm</code> nominal) for the 85&times;110&times;13 bearing pocket, M2/M2.5/M3 nut traps, and shell seam lips. Measure delivered provisional parts (8-port <code>5264-3P</code> servo hub, bare Case Fan depth, rear-panel cutouts, and SCS0009 POM horn batch) before printing their brackets.</div>
 
 
   <!-- COMPLETE BILL OF MATERIALS -->
   <section class="ref-card" id="bom">
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px">
-      <h2 style="margin:0">Bill of Materials &mdash; Budget Edition (~&euro;238 Total, Under Half Reachy Mini Wireless!)</h2>
+      <h2 style="margin:0">Bill of Materials &mdash; Single 12 V Dual-Buck &amp; Direct I2C Eyes (Port-Verified)</h2>
       <div class="tab-bar">
-        <button class="tab-btn active" onclick="showBomTab('hw', this)">1. Electronics &amp; Hardware (~&euro;238)</button>
-        <button class="tab-btn" onclick="showBomTab('print', this)">2. 3D-Printed Parts (31 STLs &middot; 825.8 cm&sup3;)</button>
-        <button class="tab-btn" onclick="showBomTab('fast', this)">3. Fasteners &amp; Nuts (~66 pcs)</button>
+        <button class="tab-btn active" onclick="showBomTab('hw', this)">1. Electronics &amp; Hardware (Port-Verified)</button>
+        <button class="tab-btn" onclick="showBomTab('print', this)">2. 3D-Printed Parts (31 STLs &middot; 818.5 cm&sup3;)</button>
+        <button class="tab-btn" onclick="showBomTab('fast', this)">3. Fasteners &amp; Nuts (~60+ pcs)</button>
       </div>
     </div>
 
     <div id="bom-hw" class="bom-panel">
-      <p class="sub" style="margin-top:0">All components sourced for <strong>Europe / AliExpress (non-US)</strong>. Uses your owned Pi 4 &amp; Pi Camera rev 1.3; upgrades voice pickup with <strong>Seeed ReSpeaker Lite (XMOS XU316 AEC/NS/AGC + 5 W amp, &euro;24.76)</strong> and unifies all 7 servos on <strong>FEETECH SCS0009 + 1&times; Waveshare Adapter A</strong>. Machine-readable JSON: <a href="../cad/bom.json"><code>outputs/cad/bom.json</code></a>.</p>
+      <p class="sub" style="margin-top:0">All components sourced for <strong>Czechia / Europe / AliExpress (non-US)</strong>. Uses your owned Pi 4 &amp; Pi Camera rev 1.3; runs off <strong>1&times; single 12 V 5 A brick &rarr; 2 internal Pololu fixed bucks (5 V Pi 4 + 6 V servos)</strong>, fans out all 6 head servos through an <strong>8-port 5264-3P hub</strong>, and drives <strong>2&times; Adafruit 959 I2C blue eyes</strong> directly from Pi 4 GPIO (eliminating Pico 2, bare DIP chip, and MAX7219!). Clickable store links &amp; exact 85 mm rod specs: <a href="../../docs/SHOPPING_LIST.md"><code>docs/SHOPPING_LIST.md</code></a> &middot; JSON: <a href="../cad/bom.json"><code>outputs/cad/bom.json</code></a>.</p>
       <div class="tbl-wrap">
         <table>
           <thead><tr><th></th><th>Qty</th><th>Component &amp; Specification</th><th>Location / Role</th><th>EU / AliExpress Est.</th></tr></thead>
-          <tbody><tr><td><input type="checkbox" /></td><td><strong>1</strong></td><td><a href="https://www.raspberrypi.com/products/raspberry-pi-4-model-b/" target="_blank" rel="noopener">Raspberry Pi 4 Model B</a><br><span class="sub">85×56 mm, 58×49 M2.5 holes</span></td><td>Main computer (vertical on Pi4FanCarrier)</td><td>Owned (€0)</td></tr><tr><td><input type="checkbox" /></td><td><strong>1</strong></td><td><a href="https://www.raspberrypi.com/documentation/accessories/camera.html" target="_blank" rel="noopener">Original Pi Camera Module rev 1.3 (OV5647) + CSI ribbon</a><br><span class="sub">25×24 mm PCB, 15-pin CSI ribbon</span></td><td>Chin camera (ParametricHeadFront)</td><td>Owned (€0)</td></tr><tr><td><input type="checkbox" /></td><td><strong>7</strong></td><td><a href="https://www.gotronic.fr/art-servo-intelligent-49287.htm" target="_blank" rel="noopener">FEETECH SCS0009 Serial Bus Servo + included stock POM horns</a><br><span class="sub">23.2×12.1×25.25 mm; 0.65 kg·cm @4.8V; 25 mm head arms; trim stock POM horns</span></td><td>ALL 7 actuators: 6× Head (IDs 1–6) + 1× Body Yaw (ID 7)</td><td>GoTronic FR (€10.90 ea) / AliExpress → ~€76</td></tr><tr><td><input type="checkbox" /></td><td><strong>1</strong></td><td><a href="https://www.waveshare.com/wiki/Bus_Servo_Adapter_(A)" target="_blank" rel="noopener">Waveshare Bus Servo Adapter (A)</a><br><span class="sub">42×33 mm, Ø2.5 holes — eliminates ROBOTIS U2D2!</span></td><td>Single unified SC/SCS USB bus for ALL 7 servos (LowerBoardTray)</td><td>TinyTronics NL (€5.75) / AliExpress → ~€6</td></tr><tr><td><input type="checkbox" /></td><td><strong>1</strong></td><td><a href="https://www.reichelt.com/ie/en/shop/product/respeaker_lite_2-mic_integrated_ai_algorithms-387219" target="_blank" rel="noopener">Seeed Studio ReSpeaker Lite (SKU 107990273, XMOS XU316)</a><br><span class="sub">35×86 mm, 64 dBA SNR, USB-C UAC2; mounted behind 2 front foot acoustic slots</span></td><td>High-quality 2-mic far-field array (3 m) + hardware AEC/NS/AGC + 5 W amp</td><td>Reichelt EU (€24.76) → ~€25</td></tr><tr><td><input type="checkbox" /></td><td><strong>1</strong></td><td><a href="https://www.reichelt.com/de/en/shop/product/visaton_full-range_speaker_5_cm_8_ohm-100238" target="_blank" rel="noopener">Visaton FRS 5 X, 8 Ω (art. 2235)</a><br><span class="sub">Ø52.5 mm, 68 mm lugs, 60 mm pitch; driven directly by ReSpeaker Lite 5 W amp</span></td><td>Front-facing torso speaker (NativeSpeakerCradle)</td><td>Reichelt EU (€11.60) → ~€12</td></tr><tr><td><input type="checkbox" /></td><td><strong>1</strong></td><td><a href="https://www.raspberrypi.com/products/raspberry-pi-4-case-fan/" target="_blank" rel="noopener">Official Raspberry Pi 4 Case Fan Kit (25×25 fan + 18×18×10 heatsink)</a><br><span class="sub">Use bare 25×25 fan + heatsink; discard plastic Pi lid</span></td><td>Active Pi 4 SoC cooling (NativeFanShroud)</td><td>BerryBase / Reichelt (€4.90) → ~€5</td></tr><tr><td><input type="checkbox" /></td><td><strong>1</strong></td><td><a href="https://www.reichelt.at/at/de/shop/produkt/tischnetzteil_30_w_5_v_6_a-171051" target="_blank" rel="noopener">Mean Well GST60A05-P1J (5 V, 6 A, 30 W Certified PSU)</a><br><span class="sub">Feeds dual fused branches (Head 5 A / Yaw 2 A) via external latching motor-stop</span></td><td>External direct 5 V servo power brick (replaces 12 V + 2× Pololu bucks!)</td><td>Reichelt EU (€19.26) → ~€19</td></tr><tr><td><input type="checkbox" /></td><td><strong>1 set</strong></td><td><strong>Official 15 W USB-C Pi PSU + Latching E-Stop, Fuses & Rear Panel (USB-C, DC, switch, LED)</strong><br><span class="sub">Separate Pi logic rail from motor 5 V rails; never bridge +5 V</span></td><td>External Pi power + safety stop + stationary rear foot panel</td><td>EU / AliExpress → ~€25</td></tr><tr><td><input type="checkbox" /></td><td><strong>1</strong></td><td><strong>Thin-Section Ball Bearing 6817-2RS (85×110×13 mm)</strong><br><span class="sub">85 ID × 110 OD × 13 W mm; confirm smooth low seal drag (≤0.019 N·m total)</span></td><td>Main body-yaw bearing (ParametricFoot ↔ BodyLower)</td><td>AliExpress (~€12) / EU (€24)</td></tr><tr><td><input type="checkbox" /></td><td><strong>6</strong></td><td><strong>85 mm Metal Ball-End Link Rods + Ball Studs</strong><br><span class="sub">Verify exact center-to-center 85 mm length & M3 upper socket compatibility</span></td><td>6-DOF Stewart linkage connecting lower arms to NeckCarrier</td><td>AliExpress RC links → ~€12</td></tr><tr><td><input type="checkbox" /></td><td><strong>1</strong></td><td><a href="https://www.raspberrypi.com/products/raspberry-pi-pico-2/" target="_blank" rel="noopener">Raspberry Pi Pico 2 (non-wireless)</a><br><span class="sub">51×21 mm, 47×11.4 M2 holes; runs firmware/eyes/main.py</span></td><td>Dedicated local animated eye controller (HeadElectronicsTray)</td><td>EU Pi reseller → ~€6</td></tr><tr><td><input type="checkbox" /></td><td><strong>2</strong></td><td><a href="https://thepihut.com/products/miniature-8x8-blue-led-matrix" target="_blank" rel="noopener">LuckyLight KWM-20882CBA / Adafruit 956 Blue 8×8 LED Matrix</a><br><span class="sub">Common-cathode, 20×20×5.9 mm, 2.5 mm pitch; clears original eye aperture</span></td><td>Left & right animated eyes (MatrixCassette)</td><td>The Pi Hut / AliExpress → ~€10</td></tr><tr><td><input type="checkbox" /></td><td><strong>2+1</strong></td><td><strong>2× MAX7219 Driver Breakouts (≤32×32 mm) + 1× 74AHCT125 Level Shifter</strong><br><span class="sub">Verify RSET resistor & pinout; must be 74AHCT125 (not generic 74HC125)</span></td><td>Drives blue 8×8 eyes + 3.3 V→5 V SPI translation</td><td>AliExpress / EU → ~€5</td></tr><tr><td><input type="checkbox" /></td><td><strong>1 set</strong></td><td><strong>~450 g PETG/PLA Filament + Metric M2–M4 Screws & Hex Nuts (~66 pcs)</strong><br><span class="sub">All 31 STLs fit Prusa CORE One+ (total solid volume 825.8 cm³)</span></td><td>31 printable parts + mechanical fasteners</td><td>EU / AliExpress → ~€26</td></tr></tbody>
+          <tbody>
+            <tr><td><input type="checkbox" /></td><td><strong>1</strong></td><td><a href="https://www.raspberrypi.com/products/raspberry-pi-4-model-b/" target="_blank" rel="noopener">Raspberry Pi 4 Model B</a><br><span class="sub">85&times;56 mm, official 58&times;49 mm asymmetric M2.5 holes</span></td><td>Main computer (vertical on <code>Pi4FanCarrier</code>)</td><td>Owned (&euro;0)</td></tr>
+            <tr><td><input type="checkbox" /></td><td><strong>1</strong></td><td><a href="https://www.raspberrypi.com/documentation/accessories/camera.html" target="_blank" rel="noopener">Original Pi Camera Module rev 1.3 (OV5647) + 30 cm CSI FFC</a><br><span class="sub">25&times;24 mm PCB, true 9.46 mm lens-from-bottom offset</span></td><td>Chin camera (<code>ParametricHeadFront</code>)</td><td>Owned (&euro;0)</td></tr>
+            <tr><td><input type="checkbox" /></td><td><strong>1</strong></td><td><a href="https://www.tme.eu/en/details/gst60a12-p1j/desktop-power-supplies/mean-well/" target="_blank" rel="noopener">Mean Well GST60A12-P1J (12 V, 5 A, 60 W Certified Brick)</a><br><span class="sub">5.5&times;2.1 mm barrel plug &mdash; ONE wall plug &amp; ONE cable into robot</span></td><td>External single desktop PSU</td><td>TME EU &rarr; ~&euro;21</td></tr>
+            <tr><td><input type="checkbox" /></td><td><strong>1</strong></td><td><a href="https://botland.store/converters-step-down/17169-step-down-voltage-converter-d36v28f5-5v-32a-pololu-3782-5903351242837.html" target="_blank" rel="noopener">Pololu D36V28F5 Fixed Buck (12 V &rarr; 5.0 V / 3.2 A, #3782)</a><br><span class="sub">17.8&times;20.3&times;8.8 mm &mdash; zero trimmer drift, isolates Pi 4 from servo surges</span></td><td>Buck 1: Pi 4 logic rail (<code>LowerBoardTray</code>)</td><td>Botland / TME &rarr; ~&euro;22 *(or ~&euro;6 5V 3A fixed buck)*</td></tr>
+            <tr><td><input type="checkbox" /></td><td><strong>1</strong></td><td><a href="https://www.tme.eu/de/details/pololu-4092/wandlermodule/pololu/6v-5-5a-step-down-volt-reg-d36v50f6/" target="_blank" rel="noopener">Pololu D36V50F6 Fixed Buck (12 V &rarr; 6.0 V / 5.5 A, #4092)</a><br><span class="sub">25.4&times;25.4&times;9.5 mm &mdash; runs SCS0009 at ideal 6.0 V (+25% torque!)</span></td><td>Buck 2: Servo rail behind E-stop + 5 A fuse (<code>LowerBoardTray</code>)</td><td>TME / EU &rarr; ~&euro;36 *(or ~&euro;9 6V 5A UBEC)*</td></tr>
+            <tr><td><input type="checkbox" /></td><td><strong>7</strong></td><td><a href="https://www.gotronic.fr/art-servo-intelligent-49287.htm" target="_blank" rel="noopener">FEETECH SCS0009 Serial Bus Servo + included stock POM horns</a><br><span class="sub">23.2&times;12.1&times;25.25 mm; 2.3 kg&middot;cm @6V; 28.5 mm M2 ear pitch; 15 cm 5264-3P cable</span></td><td>ALL 7 actuators: 6&times; Head (IDs 1&ndash;6) + 1&times; Body Yaw (ID 7)</td><td>GoTronic FR (&euro;10.90) / AliExpress &rarr; ~&euro;76</td></tr>
+            <tr><td><input type="checkbox" /></td><td><strong>1</strong></td><td><a href="https://www.tinytronics.nl/nl/mechanica-en-actuatoren/motoraansturingen-en-drivers/servo-motoraansturingen/waveshare-seri%C3%ABle-bus-servo-adapter-%28a%29" target="_blank" rel="noopener">Waveshare Bus Servo Adapter (A)</a><br><span class="sub">42&times;33 mm, 37&times;28 mm M2.5 holes, USB-C + 2&times; 5264-3P sockets</span></td><td>Unified SC/SCS USB bus controller (<code>LowerBoardTray</code>)</td><td>TinyTronics NL &rarr; ~&euro;6</td></tr>
+            <tr><td><input type="checkbox" /></td><td><strong>1</strong></td><td><a href="https://www.aliexpress.com/item/1005013541593269.html" target="_blank" rel="noopener">8-Port 5264-3P Passive Serial Bus Servo Hub</a><br><span class="sub">~44&times;21&times;14 mm; fans out Adapter Port 2 to all 6 head SCS0009 (1 spare port!)</span></td><td>Head servo distribution (<code>ServoHubMount</code>, -35&deg;)</td><td>AliExpress &rarr; ~&euro;4</td></tr>
+            <tr><td><input type="checkbox" /></td><td><strong>2</strong></td><td><a href="https://eu.mouser.com/ProductDetail/Adafruit/959" target="_blank" rel="noopener">Adafruit Mini 8&times;8 Blue LED Matrix w/ HT16K33 I2C Backpack (#959)</a><br><span class="sub">20&times;20 blue matrix + 20&times;28&times;4 I2C backpack (12&times;22 M2 holes, 0x70 / 0x71)</span></td><td>Direct Pi 4 I2C1 eyes (4 thin wires &mdash; no Pico / DIP / MAX7219!)</td><td>Mouser EU (&euro;10.28 ea) &rarr; ~&euro;21</td></tr>
+            <tr><td><input type="checkbox" /></td><td><strong>1</strong></td><td><a href="https://www.reichelt.com/ie/en/shop/product/respeaker_lite_2-mic_integrated_ai_algorithms-387219" target="_blank" rel="noopener">Seeed Studio ReSpeaker Lite (SKU 107990273, XMOS XU316)</a><br><span class="sub">35&times;86 mm, 64 dBA SNR, USB-C UAC2 + built-in 5 W amp</span></td><td>2-mic far-field AEC/NS/AGC + amp (<code>ParametricFoot</code>)</td><td>Reichelt EU &rarr; ~&euro;25</td></tr>
+            <tr><td><input type="checkbox" /></td><td><strong>1</strong></td><td><a href="https://www.reichelt.com/de/en/shop/product/visaton_full-range_speaker_5_cm_8_ohm-100238" target="_blank" rel="noopener">Visaton FRS 5 X, 8 &Omega; (art. 2235) + JST-PH 2.0 2-pin pigtail</a><br><span class="sub">&Oslash;52.5 mm, 60 mm M4 lug pitch; driven by ReSpeaker Lite 5 W amp</span></td><td>Front chest speaker (<code>NativeSpeakerCradle</code>)</td><td>Reichelt EU &rarr; ~&euro;12</td></tr>
+            <tr><td><input type="checkbox" /></td><td><strong>1</strong></td><td><a href="https://rpishop.cz/aktivni/3244-raspberry-pi-4-case-fan.html" target="_blank" rel="noopener">Official Raspberry Pi 4 Case Fan Kit (25&times;25 fan + 18&times;18&times;10 heatsink)</a><br><span class="sub">Bare 25&times;25 fan in <code>NativeFanShroud</code> + heatsink on Pi 4 SoC</span></td><td>Active Pi 4 SoC cooling</td><td>RPishop.cz &rarr; ~&euro;6</td></tr>
+            <tr><td><input type="checkbox" /></td><td><strong>1</strong></td><td><a href="https://www.kugellager-express.de/deep-groove-ball-bearing-6817-61817-2rs-85x110x13-mm" target="_blank" rel="noopener">Thin-Section Ball Bearing 6817-2RS (85&times;110&times;13 mm)</a><br><span class="sub">85 ID &times; 110 OD &times; 13 W mm; generic (do NOT buy &euro;200 SKF)</span></td><td>Main body-yaw bearing</td><td>Kugellager-Express DE &rarr; ~&euro;24</td></tr>
+            <tr><td><input type="checkbox" /></td><td><strong>6</strong></td><td><a href="https://www.aliexpress.com/item/1005006494242707.html" target="_blank" rel="noopener">85.00 mm Adjustable M3 Metal Ball-End Link Rods</a><br><span class="sub">Exact 85.00 mm C-to-C, &Oslash;8 mm ball, M3 bore (+ 2 mm M3 spacer if width &lt; 8.25 mm)</span></td><td>6-DOF Stewart linkage rods</td><td>AliExpress &rarr; ~&euro;12</td></tr>
+            <tr><td><input type="checkbox" /></td><td><strong>1 set</strong></td><td><strong>Rear Panel (5.5&times;2.1 DC Jack, Main Switch, 5 mm LED), Latching E-Stop, 5 A Fuse, Wire, Filament &amp; Fasteners</strong><br><span class="sub">~450 g PETG/PLA across 31 STLs (818.5 cm&sup3;) + metric M2&ndash;M4 screws &amp; hex nuts</span></td><td>Safety, harness &amp; chassis fabrication</td><td>EU / TME &rarr; ~&euro;35</td></tr>
+          </tbody>
         </table>
       </div>
       <div style="margin-top:12px;padding:10px 14px;border-radius:10px;background:var(--green-soft);border:1px solid #bbf7d0;font-size:13.5px;color:#14532d">
-        <strong>Estimated Total (incl. EU VAT, excl. shipping, Pi 4 &amp; Camera owned): ~&euro;225&ndash;&euro;250</strong> &mdash; less than half the ~&euro;550 EU price of Reachy Mini Wireless!
+        <strong>Estimated Total (Pi 4 &amp; Camera owned): ~&euro;255&ndash;&euro;295</strong> with Pololu fixed bucks (or <strong>~&euro;240</strong> with budget fixed 5 V / 6 V UBECs) &mdash; single wall cable, zero DIP chips, zero missing ports!
       </div>
     </div>
 
     <div id="bom-print" class="bom-panel" style="display:none">
-      <p class="sub" style="margin-top:0">All <strong>31 watertight STLs</strong> fit the Prusa CORE One+ (<code>250 &times; 220 &times; 270 mm</code>, <code>0.4 mm</code> nozzle). Total solid volume: <strong>825.8 cm&sup3;</strong> (~380&ndash;450 g PETG/PLA at 20% infill). Complete solid STEP: <a href="../cad/reachy-mini-printable.step"><code>reachy-mini-printable.step</code></a>.</p>
+      <p class="sub" style="margin-top:0">All <strong>31 watertight STLs</strong> fit the Prusa CORE One+ (<code>250 &times; 220 &times; 270 mm</code>, <code>0.4 mm</code> nozzle). Total solid volume: <strong>818.5 cm&sup3;</strong> (~380&ndash;450 g PETG/PLA at 20% infill). Complete solid STEP: <a href="../cad/reachy-mini-printable.step"><code>reachy-mini-printable.step</code></a>.</p>
       <div class="tbl-wrap">
         <table>
           <thead><tr><th></th><th>STL File</th><th>Step</th><th>Material</th><th>Printed Size (X &times; Y &times; Z)</th><th>Volume</th></tr></thead>
-          <tbody><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/ParametricFoot.stl"><code>ParametricFoot.stl</code></a></td><td>Step 02</td><td>PETG</td><td>136.8 &times; 151.2 &times; 23.5 mm</td><td>80.15 cm&sup3;</td></tr><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/ParametricBodyLower.stl"><code>ParametricBodyLower.stl</code></a></td><td>Step 03</td><td>PETG</td><td>184.5 &times; 187.2 &times; 68.0 mm</td><td>142.93 cm&sup3;</td></tr><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/ParametricBodyUpper.stl"><code>ParametricBodyUpper.stl</code></a></td><td>Step 07</td><td>PLA/PETG</td><td>185.0 &times; 187.3 &times; 132.0 mm</td><td>154.77 cm&sup3;</td></tr><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/ParametricHeadRear.stl"><code>ParametricHeadRear.stl</code></a></td><td>Step 10</td><td>PLA/PETG</td><td>86.4 &times; 181.7 &times; 114.9 mm</td><td>122.88 cm&sup3;</td></tr><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/ParametricHeadFront.stl"><code>ParametricHeadFront.stl</code></a></td><td>Step 09</td><td>PLA/PETG</td><td>28.2 &times; 181.1 &times; 114.4 mm</td><td>62.52 cm&sup3;</td></tr><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/ParametricGlasses.stl"><code>ParametricGlasses.stl</code></a></td><td>Step 09</td><td>PLA/PETG</td><td>5.2 &times; 131.0 &times; 59.0 mm</td><td>9.04 cm&sup3;</td></tr><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/EyeBezelLeft.stl"><code>EyeBezelLeft.stl</code></a></td><td>Step 09</td><td>PLA</td><td>3.0 &times; 47.5 &times; 47.5 mm</td><td>4.07 cm&sup3;</td></tr><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/EyeDiffuserLeft.stl"><code>EyeDiffuserLeft.stl</code></a></td><td>Step 09</td><td>Translucent PLA/PETG</td><td>0.8 &times; 46.4 &times; 46.5 mm</td><td>1.36 cm&sup3;</td></tr><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/MatrixLeftCassette.stl"><code>MatrixLeftCassette.stl</code></a></td><td>Step 09</td><td>PETG</td><td>7.4 &times; 58.0 &times; 58.0 mm</td><td>6.27 cm&sup3;</td></tr><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/MatrixLeftBackRetainer.stl"><code>MatrixLeftBackRetainer.stl</code></a></td><td>Step 09</td><td>PETG</td><td>12.1 &times; 38.8 &times; 36.0 mm</td><td>3.89 cm&sup3;</td></tr><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/EyeBezelRight.stl"><code>EyeBezelRight.stl</code></a></td><td>Step 09</td><td>PLA</td><td>3.0 &times; 35.5 &times; 35.5 mm</td><td>1.72 cm&sup3;</td></tr><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/EyeDiffuserRight.stl"><code>EyeDiffuserRight.stl</code></a></td><td>Step 09</td><td>Translucent PLA/PETG</td><td>0.8 &times; 34.5 &times; 34.5 mm</td><td>0.75 cm&sup3;</td></tr><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/MatrixRightCassette.stl"><code>MatrixRightCassette.stl</code></a></td><td>Step 09</td><td>PETG</td><td>7.4 &times; 45.9 &times; 46.0 mm</td><td>3.92 cm&sup3;</td></tr><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/MatrixRightBackRetainer.stl"><code>MatrixRightBackRetainer.stl</code></a></td><td>Step 09</td><td>PETG</td><td>12.1 &times; 38.8 &times; 36.0 mm</td><td>3.89 cm&sup3;</td></tr><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/CameraBackRetainer.stl"><code>CameraBackRetainer.stl</code></a></td><td>Step 09</td><td>PETG</td><td>2.2 &times; 31.0 &times; 18.0 mm</td><td>0.97 cm&sup3;</td></tr><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/AudioEdgeClampL.stl"><code>AudioEdgeClampL.stl</code></a></td><td>Step 02</td><td>PETG</td><td>8.0 &times; 10.5 &times; 2.2 mm</td><td>0.17 cm&sup3;</td></tr><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/AudioEdgeClampR.stl"><code>AudioEdgeClampR.stl</code></a></td><td>Step 02</td><td>PETG</td><td>8.0 &times; 10.5 &times; 2.2 mm</td><td>0.17 cm&sup3;</td></tr><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/FixedTurnHub.stl"><code>FixedTurnHub.stl</code></a></td><td>Step 03</td><td>PETG</td><td>89.8 &times; 89.8 &times; 9.6 mm</td><td>28.17 cm&sup3;</td></tr><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/BearingClip0.stl"><code>BearingClip0.stl</code></a></td><td>Step 03</td><td>PETG</td><td>8.0 &times; 10.0 &times; 2.4 mm</td><td>0.17 cm&sup3;</td></tr><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/BearingClip120.stl"><code>BearingClip120.stl</code></a></td><td>Step 03</td><td>PETG</td><td>11.2 &times; 10.5 &times; 2.4 mm</td><td>0.17 cm&sup3;</td></tr><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/BearingClip240.stl"><code>BearingClip240.stl</code></a></td><td>Step 03</td><td>PETG</td><td>11.2 &times; 10.5 &times; 2.4 mm</td><td>0.17 cm&sup3;</td></tr><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/BearingCarrierRiser.stl"><code>BearingCarrierRiser.stl</code></a></td><td>Step 04</td><td>PETG</td><td>124.8 &times; 132.0 &times; 37.2 mm</td><td>33.29 cm&sup3;</td></tr><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/YawMotorCassette.stl"><code>YawMotorCassette.stl</code></a></td><td>Step 04</td><td>PETG</td><td>106.0 &times; 17.6 &times; 10.1 mm</td><td>6.08 cm&sup3;</td></tr><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/NativeMainplate.stl"><code>NativeMainplate.stl</code></a></td><td>Step 06</td><td>PETG</td><td>139.1 &times; 142.2 &times; 29.5 mm</td><td>43.84 cm&sup3;</td></tr><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/NativeTricap.stl"><code>NativeTricap.stl</code></a></td><td>Step 06</td><td>PETG</td><td>123.2 &times; 142.2 &times; 20.2 mm</td><td>22.06 cm&sup3;</td></tr><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/NativeNeckCarrier.stl"><code>NativeNeckCarrier.stl</code></a></td><td>Step 08</td><td>PETG</td><td>50.3 &times; 103.4 &times; 28.4 mm</td><td>36.84 cm&sup3;</td></tr><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/NativeSpeakerCradle.stl"><code>NativeSpeakerCradle.stl</code></a></td><td>Step 06</td><td>PETG</td><td>26.0 &times; 54.0 &times; 75.0 mm</td><td>9.75 cm&sup3;</td></tr><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/Pi4FanCarrier.stl"><code>Pi4FanCarrier.stl</code></a></td><td>Step 05</td><td>PETG</td><td>60.4 &times; 45.5 &times; 69.9 mm</td><td>13.22 cm&sup3;</td></tr><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/NativeFanShroud.stl"><code>NativeFanShroud.stl</code></a></td><td>Step 05</td><td>PETG</td><td>43.7 &times; 37.6 &times; 50.6 mm</td><td>6.16 cm&sup3;</td></tr><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/LowerBoardTray.stl"><code>LowerBoardTray.stl</code></a></td><td>Step 05</td><td>PETG</td><td>47.6 &times; 42.5 &times; 72.0 mm</td><td>13.36 cm&sup3;</td></tr><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/HeadElectronicsTray.stl"><code>HeadElectronicsTray.stl</code></a></td><td>Step 10</td><td>PETG</td><td>15.0 &times; 64.0 &times; 58.0 mm</td><td>13.01 cm&sup3;</td></tr></tbody>
+          <tbody><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/ParametricFoot.stl"><code>ParametricFoot.stl</code></a></td><td>Step 02</td><td>PETG</td><td>142.8 &times; 151.2 &times; 22.8 mm</td><td>77.66 cm&sup3;</td></tr><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/ParametricBodyLower.stl"><code>ParametricBodyLower.stl</code></a></td><td>Step 03</td><td>PETG</td><td>184.9 &times; 187.4 &times; 74.3 mm</td><td>152.14 cm&sup3;</td></tr><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/ParametricBodyUpper.stl"><code>ParametricBodyUpper.stl</code></a></td><td>Step 07</td><td>PLA/PETG</td><td>230.6 &times; 230.5 &times; 152.3 mm</td><td>154.76 cm&sup3;</td></tr><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/ParametricHeadRear.stl"><code>ParametricHeadRear.stl</code></a></td><td>Step 10</td><td>PLA/PETG</td><td>98.7 &times; 182.1 &times; 115.6 mm</td><td>122.88 cm&sup3;</td></tr><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/ParametricHeadFront.stl"><code>ParametricHeadFront.stl</code></a></td><td>Step 09</td><td>PLA/PETG</td><td>40.7 &times; 182.1 &times; 115.6 mm</td><td>62.27 cm&sup3;</td></tr><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/ParametricGlasses.stl"><code>ParametricGlasses.stl</code></a></td><td>Step 09</td><td>PLA/PETG</td><td>5.2 &times; 131.0 &times; 59.0 mm</td><td>9.04 cm&sup3;</td></tr><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/EyeBezelLeft.stl"><code>EyeBezelLeft.stl</code></a></td><td>Step 09</td><td>PLA</td><td>3.0 &times; 47.5 &times; 47.5 mm</td><td>4.07 cm&sup3;</td></tr><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/EyeDiffuserLeft.stl"><code>EyeDiffuserLeft.stl</code></a></td><td>Step 09</td><td>Translucent PLA/PETG</td><td>0.8 &times; 46.5 &times; 46.5 mm</td><td>1.36 cm&sup3;</td></tr><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/MatrixLeftCassette.stl"><code>MatrixLeftCassette.stl</code></a></td><td>Step 09</td><td>PETG</td><td>6.2 &times; 56.8 &times; 56.8 mm</td><td>5.74 cm&sup3;</td></tr><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/MatrixLeftBackRetainer.stl"><code>MatrixLeftBackRetainer.stl</code></a></td><td>Step 09</td><td>PETG</td><td>6.2 &times; 32.0 &times; 30.0 mm</td><td>2.07 cm&sup3;</td></tr><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/EyeBezelRight.stl"><code>EyeBezelRight.stl</code></a></td><td>Step 09</td><td>PLA</td><td>3.0 &times; 35.5 &times; 35.5 mm</td><td>1.72 cm&sup3;</td></tr><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/EyeDiffuserRight.stl"><code>EyeDiffuserRight.stl</code></a></td><td>Step 09</td><td>Translucent PLA/PETG</td><td>0.8 &times; 34.5 &times; 34.5 mm</td><td>0.75 cm&sup3;</td></tr><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/MatrixRightCassette.stl"><code>MatrixRightCassette.stl</code></a></td><td>Step 09</td><td>PETG</td><td>6.2 &times; 44.8 &times; 44.8 mm</td><td>3.44 cm&sup3;</td></tr><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/MatrixRightBackRetainer.stl"><code>MatrixRightBackRetainer.stl</code></a></td><td>Step 09</td><td>PETG</td><td>6.2 &times; 32.0 &times; 30.0 mm</td><td>2.07 cm&sup3;</td></tr><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/CameraBackRetainer.stl"><code>CameraBackRetainer.stl</code></a></td><td>Step 09</td><td>PETG</td><td>2.2 &times; 31.0 &times; 18.0 mm</td><td>0.97 cm&sup3;</td></tr><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/AudioEdgeClampL.stl"><code>AudioEdgeClampL.stl</code></a></td><td>Step 02</td><td>PETG</td><td>8.0 &times; 10.5 &times; 2.2 mm</td><td>0.17 cm&sup3;</td></tr><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/AudioEdgeClampR.stl"><code>AudioEdgeClampR.stl</code></a></td><td>Step 02</td><td>PETG</td><td>8.0 &times; 10.5 &times; 2.2 mm</td><td>0.17 cm&sup3;</td></tr><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/FixedTurnHub.stl"><code>FixedTurnHub.stl</code></a></td><td>Step 03</td><td>PETG</td><td>89.8 &times; 89.8 &times; 9.6 mm</td><td>28.17 cm&sup3;</td></tr><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/BearingClip0.stl"><code>BearingClip0.stl</code></a></td><td>Step 03</td><td>PETG</td><td>8.0 &times; 10.0 &times; 2.4 mm</td><td>0.17 cm&sup3;</td></tr><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/BearingClip120.stl"><code>BearingClip120.stl</code></a></td><td>Step 03</td><td>PETG</td><td>12.7 &times; 11.9 &times; 2.4 mm</td><td>0.17 cm&sup3;</td></tr><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/BearingClip240.stl"><code>BearingClip240.stl</code></a></td><td>Step 03</td><td>PETG</td><td>12.7 &times; 11.9 &times; 2.4 mm</td><td>0.17 cm&sup3;</td></tr><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/BearingCarrierRiser.stl"><code>BearingCarrierRiser.stl</code></a></td><td>Step 04</td><td>PETG</td><td>141.9 &times; 135.7 &times; 42.2 mm</td><td>34.14 cm&sup3;</td></tr><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/YawMotorCassette.stl"><code>YawMotorCassette.stl</code></a></td><td>Step 04</td><td>PETG</td><td>106.0 &times; 17.6 &times; 10.1 mm</td><td>6.08 cm&sup3;</td></tr><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/NativeMainplate.stl"><code>NativeMainplate.stl</code></a></td><td>Step 06</td><td>PETG</td><td>139.6 &times; 144.0 &times; 32.1 mm</td><td>37.53 cm&sup3;</td></tr><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/NativeTricap.stl"><code>NativeTricap.stl</code></a></td><td>Step 06</td><td>PETG</td><td>124.7 &times; 144.0 &times; 17.1 mm</td><td>18.21 cm&sup3;</td></tr><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/NativeNeckCarrier.stl"><code>NativeNeckCarrier.stl</code></a></td><td>Step 08</td><td>PETG</td><td>50.3 &times; 103.4 &times; 28.4 mm</td><td>36.84 cm&sup3;</td></tr><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/NativeSpeakerCradle.stl"><code>NativeSpeakerCradle.stl</code></a></td><td>Step 06</td><td>PETG</td><td>26.0 &times; 54.0 &times; 75.0 mm</td><td>9.75 cm&sup3;</td></tr><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/Pi4FanCarrier.stl"><code>Pi4FanCarrier.stl</code></a></td><td>Step 05</td><td>PETG</td><td>61.1 &times; 47.5 &times; 69.9 mm</td><td>12.75 cm&sup3;</td></tr><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/NativeFanShroud.stl"><code>NativeFanShroud.stl</code></a></td><td>Step 05</td><td>PETG</td><td>45.2 &times; 39.4 &times; 58.7 mm</td><td>6.16 cm&sup3;</td></tr><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/LowerBoardTray.stl"><code>LowerBoardTray.stl</code></a></td><td>Step 05</td><td>PETG</td><td>52.7 &times; 43.8 &times; 72.0 mm</td><td>16.87 cm&sup3;</td></tr><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/ServoHubMount.stl"><code>ServoHubMount.stl</code></a></td><td>Step 05</td><td>PETG</td><td>43.0 &times; 50.8 &times; 39.4 mm</td><td>10.22 cm&sup3;</td></tr></tbody>
         </table>
       </div>
     </div>
@@ -240,10 +254,10 @@
             <tr><td><input type="checkbox" /></td><td><strong>M3 &times; 18 mm</strong> + M3 hex nuts</td><td>6</td><td>Upper Stewart ball joints &rarr; <code>NativeNeckCarrier</code> (Step 08)</td></tr>
             <tr><td><input type="checkbox" /></td><td><strong>M4 &times; 12 mm</strong> + M4 hex nuts</td><td>2</td><td>Visaton FRS 5 X speaker lugs &rarr; <code>NativeSpeakerCradle</code> (Step 06)</td></tr>
             <tr><td><input type="checkbox" /></td><td><strong>M2.5 &times; 16 mm</strong> + M2.5 hex nuts</td><td>3</td><td><code>FixedTurnHub</code> &rarr; <code>ParametricFoot</code> (Step 03)</td></tr>
-            <tr><td><input type="checkbox" /></td><td><strong>M2.5 &times; 10 mm</strong> + M2.5 hex nuts</td><td>15</td><td>Bearing clips (3), Riser bottom/top (6), Yaw cassette (2), HeadRear/Tray &rarr; NeckCarrier (4)</td></tr>
+            <tr><td><input type="checkbox" /></td><td><strong>M2.5 &times; 10 mm</strong> + M2.5 hex nuts</td><td>15</td><td>Bearing clips (3), Riser bottom/top (6), Yaw cassette (2), HeadRear &rarr; NeckCarrier (4)</td></tr>
             <tr><td><input type="checkbox" /></td><td><strong>M2.5 &times; 8 mm</strong> + M2.5 hex nuts</td><td>18</td><td>ReSpeaker Lite clamps (2), Pi 4 (4), Tricap (6), Speaker cradle (2), Body seam (4)</td></tr>
             <tr><td><input type="checkbox" /></td><td><strong>M2.5 &times; 6 mm</strong> (countersunk)</td><td>2</td><td><code>ParametricHeadFront</code> &rarr; <code>ParametricHeadRear</code> underside lip (Step 10)</td></tr>
-            <tr><td><input type="checkbox" /></td><td><strong>M2 &times; 12 / 10 / 8 / 6 / 4 mm</strong></td><td>22+</td><td>Glasses (4), Matrix cassettes/retainers (8), SCS0009 ears/horns/shafts, Pico 2 (4), Camera (2)</td></tr>
+            <tr><td><input type="checkbox" /></td><td><strong>M2 &times; 12 / 10 / 8 / 6 / 4 mm</strong></td><td>22+</td><td>Glasses (4), Matrix cassettes/retainers (8), 14&times; SCS0009 ears, POM horn, Camera (2)</td></tr>
           </tbody>
         </table>
       </div>
@@ -371,7 +385,7 @@
   <!-- STEP 5 -->
   <article class="step-card" id="step5">
     <div class="step-head">
-      <div class="step-title"><span class="step-num">05</span><h2>Rotating Body Electronics (Pi 4, Case Fan &amp; Unified Servo Adapter)</h2></div>
+      <div class="step-title"><span class="step-num">05</span><h2>Rotating Body Electronics (Pi 4, Fan, Dual Bucks, Servo Adapter &amp; 8-Port Hub)</h2></div>
       <label class="step-done"><input type="checkbox" onchange="toggleDone(this)" /> Done</label>
     </div>
     <div class="step-body">
@@ -384,17 +398,18 @@
           <span class="pill">Pi4FanCarrier</span>
           <span class="pill">NativeFanShroud</span>
           <span class="pill">LowerBoardTray</span>
+          <span class="pill">ServoHubMount</span>
           <span class="pill hw">Raspberry Pi 4 + Case Fan</span>
-          <span class="pill hw">Waveshare Adapter (A) (Unified Bus)</span>
-          <span class="pill fast">8&times; M2.5&times;8 + 2&times; M2&times;10</span>
+          <span class="pill hw">Pololu 5 V &amp; 6 V Bucks + Adapter A</span>
+          <span class="pill hw">8-Port 5264-3P Hub</span>
         </div>
         <ol>
-          <li>Stick the <code>18&times;18&times;10 mm</code> heatsink onto the Pi 4 SoC and bolt the <strong>Raspberry Pi 4</strong> vertically onto <code>Pi4FanCarrier</code> (ports &amp; heatsink facing inward) using <code>2&times; M2.5&times;8</code> screws + nuts.</li>
-          <li>Slide the bare <code>25&times;25</code> Official Case Fan into <code>NativeFanShroud</code> and fasten it to the two top tabs of <code>Pi4FanCarrier</code> (<code>2&times; M2&times;10</code>). Bolt the carrier onto the <code>+120&deg;</code> riser pad (<code>2&times; M2.5&times;8</code>).</li>
-          <li>Bolt the single <strong>Waveshare Bus Servo Adapter (A)</strong> onto the 4 standoffs of <code>LowerBoardTray</code> (no U2D2 required!). Bolt <code>LowerBoardTray</code> onto the <code>-120&deg;</code> riser pad (<code>2&times; M2.5&times;8</code>).</li>
-          <li>Connect short USB leads from Pi 4 to Waveshare Adapter (A) and ReSpeaker Lite (leaving 1 USB-A port spare!), plus the fan GPIO wires and regulated <code>5 V</code> yaw motor power.</li>
+          <li>Apply the heatsink and bolt <strong>Raspberry Pi 4</strong> onto <code>Pi4FanCarrier</code>'s asymmetric <code>58&times;49 mm</code> M2.5 standoffs (ports facing inward), attach <code>NativeFanShroud</code> with the bare <code>25&times;25</code> Case Fan, and bolt onto the <code>+120&deg;</code> riser pad.</li>
+          <li>On <code>LowerBoardTray</code> (<code>-120&deg;</code>): bolt <strong>Waveshare Bus Servo Adapter (A)</strong> to the top <code>37&times;28 mm</code> M2.5 standoffs, seat <strong>Buck 1 (Pololu D36V28F5, 5 V 3.2 A)</strong> &amp; <strong>Buck 2 (Pololu D36V50F6, 6 V 5.5 A)</strong> in the lower cradles, and bolt to the riser pad.</li>
+          <li>Seat the <strong>8-Port 5264-3P Passive Servo Hub</strong> in <code>ServoHubMount</code> and bolt onto the <code>-35&deg;</code> riser pad.</li>
+          <li>Wire <code>12 V</code> &rarr; Buck 1 (<code>5.0 V</code> &rarr; Pi 4 USB-C) and <code>12 V</code> &rarr; E-stop + <code>5 A</code> fuse &rarr; Buck 2 (<code>6.0 V</code> &rarr; Waveshare screw terminal). Connect Pi 4 <code>USB-A #1</code> &rarr; Waveshare Adapter, <code>USB-A #2</code> &rarr; ReSpeaker Lite (2 USB-A ports stay free!), Adapter Port 1 &rarr; Yaw SCS0009 (ID 7), and Adapter Port 2 &rarr; 8-Port Hub Port 1.</li>
         </ol>
-        <div class="tip"><strong>Serviceability:</strong> Because every body PCB mounts to the internal structural riser rather than the outer wall, the exterior shell has zero protruding bosses and lifts off cleanly for maintenance.</div>
+        <div class="tip"><strong>Serviceability:</strong> Every body PCB mounts to the internal structural riser, so the outer shell has zero protruding bosses and lifts off cleanly.</div>
       </div>
     </div>
   </article>
@@ -415,15 +430,15 @@
           <span class="pill">NativeMainplate</span>
           <span class="pill">NativeTricap</span>
           <span class="pill">NativeSpeakerCradle</span>
-          <span class="pill hw">6&times; FEETECH SCS0009 (Head) + Arms</span>
+          <span class="pill hw">6&times; FEETECH SCS0009 (IDs 1&ndash;6)</span>
           <span class="pill hw">Visaton FRS 5 X (8 &Omega;)</span>
-          <span class="pill fast">3&times; M2.5&times;10 + 8&times; M2.5&times;8 + 2&times; M4&times;12</span>
+          <span class="pill fast">12&times; M2&times;8 Ears + 6&times; M2.5&times;8 + 2&times; M4&times;12</span>
         </div>
         <ol>
-          <li>Bolt <code>NativeMainplate</code> onto the 3 top ears of <code>BearingCarrierRiser</code> (<code>0&deg;, 150&deg;, -150&deg;</code>) with <code>3&times; M2.5&times;10</code> screws + captive nuts. Confirm its <code>120&deg;</code> relief notch clears <code>NativeFanShroud</code>.</li>
-          <li>Drop all <strong>6&times; FEETECH SCS0009 (Head)</strong> motors into the 3 paired capture slots, routing daisy-chained 3-pin TTL leads out the side wire channels to the U2D2 and the regulated <code>5 V</code> head-motor power branch.</li>
-          <li>Place <code>NativeTricap</code> over the motors and tighten <code>6&times; M2.5&times;8</code> screws. Fit the 6 horns &amp; crank arms at their neutral zero angles.</li>
-          <li>Bolt the <strong>Visaton FRS 5 X</strong> speaker (cone facing <code>+X</code> front) into <code>NativeSpeakerCradle</code> with <code>2&times; M4×12</code> screws + nuts, wire it to the ReSpeaker amp output, and mount the cradle to the front Tricap ears (<code>2&times; M2.5&times;8</code>).</li>
+          <li>Bolt <code>NativeMainplate</code> onto the 3 top ears of <code>BearingCarrierRiser</code> (<code>0&deg;, 150&deg;, -150&deg;</code>) with <code>3&times; M2.5&times;10</code> screws.</li>
+          <li>Seat all <strong>6&times; FEETECH SCS0009 (IDs 1&ndash;6)</strong> radially inward (shafts facing center), secure lower ears (<code>6&times; M2&times;8</code>), and plug all six stock <code>15 cm</code> <code>5264-3P</code> leads straight down into <strong>Ports 2&ndash;7 of the 8-Port Servo Hub</strong> (zero extension wires!).</li>
+          <li>Fasten <code>NativeTricap</code> (<code>6&times; M2.5&times;8</code> + <code>6&times; M2&times;8</code> upper ears) and fit the 6 compact <code>25 mm</code> crank arms at neutral zero.</li>
+          <li>Bolt <strong>Visaton FRS 5 X</strong> into <code>NativeSpeakerCradle</code> (<code>2&times; M4&times;12</code>, cone facing <code>+X</code>), connect its <code>JST-PH 2.0</code> lead from ReSpeaker Lite, and bolt cradle to <code>NativeTricap</code>.</li>
         </ol>
       </div>
     </div>
@@ -432,7 +447,7 @@
   <!-- STEP 7 -->
   <article class="step-card" id="step7">
     <div class="step-head">
-      <div class="step-title"><span class="step-num">07</span><h2>Upper Body Shell Closure &amp; Head Cable Harness</h2></div>
+      <div class="step-title"><span class="step-num">07</span><h2>Upper Body Shell Closure &amp; Minimal Head Harness</h2></div>
       <label class="step-done"><input type="checkbox" onchange="toggleDone(this)" /> Done</label>
     </div>
     <div class="step-body">
@@ -443,12 +458,12 @@
       <div class="step-info">
         <div class="parts-pills">
           <span class="pill">ParametricBodyUpper</span>
-          <span class="pill fast">2&times; M2.5&times;8 Seam Screws</span>
+          <span class="pill fast">4&times; M2.5&times;8 Seam Screws</span>
         </div>
         <ol>
-          <li>Route the three head leads upward through the center of <code>NativeTricap</code>: the <strong>15-pin CSI camera ribbon</strong>, a flexible <strong>USB cable</strong> from Pi 4 to Pico 2, and a dedicated <strong>regulated 5 V / GND twisted pair</strong> for the eye LED matrices.</li>
-          <li>Align <code>ParametricBodyUpper</code> with its front circular speaker grille facing <code>+X</code> and its 4 cooling vent slots over the <code>+120&deg;</code> Pi 4 / Fan bay.</li>
-          <li>Slide <code>ParametricBodyUpper</code> down onto <code>ParametricBodyLower</code>'s interlocking step-lip until flush and fasten the 4 internal seam bosses (<code>30&deg;, 150&deg;, 210&deg;, 330&deg;</code>) with <code>2&times; M2.5&times;8</code> screws.</li>
+          <li>Route <strong>only 2 lightweight cables</strong> up through the center of <code>NativeTricap</code>: the <strong>30 cm 15-pin CSI camera ribbon</strong> and a thin <strong>4-wire 28 AWG silicone I2C harness</strong> (<code>3.3 V, GND, SDA, SCL</code> from Pi 4 GPIO pins 1, 6, 3, 5).</li>
+          <li>Align <code>ParametricBodyUpper</code> with its front circular speaker grille facing <code>+X</code> and rear cooling vents over the <code>+120&deg;</code> Pi 4 / Fan bay.</li>
+          <li>Seat flush onto <code>ParametricBodyLower</code>'s interlocking step-lip and tighten the 4 seam screws.</li>
         </ol>
       </div>
     </div>
@@ -468,16 +483,14 @@
       <div class="step-info">
         <div class="parts-pills">
           <span class="pill">NativeNeckCarrier</span>
-          <span class="pill hw">6&times; 85 mm Link Rods + 12 Ball Joints</span>
+          <span class="pill hw">6&times; 85.00 mm M3 Link Rods</span>
           <span class="pill fast">6&times; M3&times;18 + 6&times; Captive M3 Nuts</span>
         </div>
         <ol>
-          <li>Slide all <code>6&times; M3</code> captive hex nuts upward into the bottom-access slots inside <code>NativeNeckCarrier</code>.</li>
-          <li>Connect the lower ends of all 6 link rods to the 6 crank-arm lower ball joints.</li>
-          <li>Feed the CSI ribbon, Pico USB cable, and 5 V eye power pair up through <code>NativeNeckCarrier</code>'s central <code>&Oslash;22 mm</code> bore with smooth slack for full head pitch/roll/yaw.</li>
-          <li>Seat all 6 upper spherical ball inserts against <code>NativeNeckCarrier</code>'s 3 paired flats and tighten all <code>6&times; M3&times;18</code> retaining screws cleanly into their captive M3 nuts.</li>
+          <li>Insert all <code>6&times; M3</code> captive hex nuts into the bottom-access slots inside <code>NativeNeckCarrier</code>.</li>
+          <li>Connect the lower rod ends to the 6 crank-arm ball joints and feed the CSI ribbon + 4-wire I2C harness smoothly up through the <code>&Oslash;22 mm</code> bore with full articulation slack.</li>
+          <li>Fasten all 6 upper ball joints against <code>NativeNeckCarrier</code>'s 3 paired flats with <code>6&times; M3&times;18</code> screws (add a <code>2 mm</code> M3 washer if commercial rod-end ball width is <code>6.0&ndash;6.5 mm</code>).</li>
         </ol>
-        <div class="tip"><strong>Articulation Check:</strong> Gently tilt and rotate <code>NativeNeckCarrier</code> by hand to confirm smooth 6-DOF motion with zero rod binding or cable tension.</div>
       </div>
     </div>
   </article>
@@ -485,7 +498,7 @@
   <!-- STEP 9 -->
   <article class="step-card" id="step9">
     <div class="step-head">
-      <div class="step-title"><span class="step-num">09</span><h2>Head Front Optics, Blue 8&times;8 LED Eyes &amp; Pi Camera</h2></div>
+      <div class="step-title"><span class="step-num">09</span><h2>Head Front Optics, Direct I2C Blue Eyes &amp; Pi Camera</h2></div>
       <label class="step-done"><input type="checkbox" onchange="toggleDone(this)" /> Done</label>
     </div>
     <div class="step-body">
@@ -500,15 +513,14 @@
           <span class="pill">EyeBezel + EyeDiffuser (L/R)</span>
           <span class="pill">MatrixCassette + BackRetainer (L/R)</span>
           <span class="pill">CameraBackRetainer</span>
-          <span class="pill hw">2&times; KWM-20882CBA + 2&times; MAX7219</span>
+          <span class="pill hw">2&times; Adafruit 959 Blue 8&times;8 I2C Eyes</span>
           <span class="pill hw">Pi Camera rev 1.3</span>
         </div>
         <ol>
-          <li>Seat <code>ParametricGlasses</code> into the recessed front pocket of <code>ParametricHeadFront</code> and secure from behind with <code>4&times; M2&times;12</code> screws.</li>
-          <li>Install <code>EyeBezelLeft/Right</code> and the <code>0.8 mm</code> translucent <code>EyeDiffuserLeft/Right</code> lenses cleanly inside the eye openings.</li>
-          <li>Seat both <strong>LuckyLight KWM-20882CBA</strong> blue 8&times;8 matrices into <code>MatrixLeft/RightCassette</code> (matching pin-1 orientation to <code>firmware/eyes/max7219.py</code>) and bolt to the internal backing rings (<code>4&times; M2&times;10</code>).</li>
-          <li>Attach <code>MatrixLeft/RightBackRetainer</code> (<code>4&times; M2&times;8</code>), slide the two <strong>MAX7219</strong> driver boards into their rear rails, and connect the matrix pins &amp; daisy-chain wires.</li>
-          <li>Seat the <strong>Pi Camera rev 1.3</strong> into the chin pocket, route its CSI ribbon cleanly through the lower FFC slot, and lock with <code>CameraBackRetainer</code> + <code>2&times; M2&times;6</code> screws.</li>
+          <li>Fasten <code>ParametricGlasses</code> into <code>ParametricHeadFront</code> (<code>4&times; M2&times;12</code>), then seat <code>EyeBezelLeft/Right</code> and the <code>0.8 mm</code> translucent <code>EyeDiffuserLeft/Right</code> lenses.</li>
+          <li>Solder both <strong>Adafruit 959</strong> blue 8&times;8 matrices onto their HT16K33 I2C backpacks (bridge jumper <code>A0</code> on the right eye so Left = <code>0x70</code>, Right = <code>0x71</code>), seat them in <code>MatrixLeft/RightCassette</code>, and clamp cleanly with <code>MatrixLeft/RightBackRetainer</code> (open rear windows expose the 4-pin I2C headers!).</li>
+          <li>Daisy-chain the 4 thin I2C wires (<code>3.3 V, GND, SDA, SCL</code>) between left and right backpacks.</li>
+          <li>Seat <strong>Pi Camera rev 1.3</strong> into the chin pocket (true <code>9.46 mm</code> lens offset centers dead-on in the aperture), connect the CSI ribbon, and lock with <code>CameraBackRetainer</code> (<code>2&times; M2&times;6</code>).</li>
         </ol>
       </div>
     </div>
@@ -517,7 +529,7 @@
   <!-- STEP 10 -->
   <article class="step-card" id="step10">
     <div class="step-head">
-      <div class="step-title"><span class="step-num">10</span><h2>Head Electronics Tray, Flush Head Mount &amp; Final Closure</h2></div>
+      <div class="step-title"><span class="step-num">10</span><h2>Flush Head Mount &amp; Final Closure</h2></div>
       <label class="step-done"><input type="checkbox" onchange="toggleDone(this)" /> Done</label>
     </div>
     <div class="step-body">
@@ -527,17 +539,12 @@
       </div>
       <div class="step-info">
         <div class="parts-pills">
-          <span class="pill">HeadElectronicsTray</span>
           <span class="pill">ParametricHeadRear</span>
-          <span class="pill hw">Raspberry Pi Pico 2</span>
-          <span class="pill hw">74AHCT125 Level Shifter</span>
-          <span class="pill fast">4&times; M2&times;6 + 2&times; M2.5&times;10 + 2&times; M2.5&times;6 CSK</span>
+          <span class="pill fast">4&times; M2.5&times;10 + 2&times; M2.5&times;6 CSK</span>
         </div>
         <ol>
-          <li>Mount the <strong>Raspberry Pi Pico 2</strong> onto the left vertical standoffs of <code>HeadElectronicsTray</code> (<code>4&times; M2&times;6</code>) and slide the <strong>74AHCT125</strong> level shifter into the right cradle.</li>
-          <li>Wire Pico 2 SPI0 (<code>GPIO18 SCK</code>, <code>GPIO19 MOSI</code>, <code>GPIO17 CS</code>) &rarr; <strong>74AHCT125</strong> (3.3 V &rarr; 5 V) &rarr; Left (near) MAX7219 &rarr; Right (far) MAX7219. Feed both MAX7219 boards from the dedicated regulated <code>5 V</code> rail (not Pico 3.3 V!).</li>
-          <li>Seat <code>HeadElectronicsTray</code> onto the rear posts of <code>NativeNeckCarrier</code>, lower the smooth, antenna-free <code>ParametricHeadRear</code> <strong>flush</strong> onto <code>NativeNeckCarrier</code>, and fasten with <code>2&times; M2.5&times;10</code> screws.</li>
-          <li>Plug in the Pico 2 USB cable and Camera CSI ribbon, engage <code>ParametricHeadFront</code> onto the continuous interlocking lip, and tighten the <strong>2 hidden underside <code>M2.5&times;6</code> countersunk screws</strong>.</li>
+          <li>Lower the smooth, antenna-free <code>ParametricHeadRear</code> <strong>flush</strong> onto <code>NativeNeckCarrier</code>'s 4 posts (zero exposed stilts and a wide-open rear head cavity with zero extra boards!) and fasten with <code>4&times; M2.5&times;10</code> screws.</li>
+          <li>Connect the CSI ribbon and 4-wire I2C eye harness cleanly inside the head, engage <code>ParametricHeadFront</code> onto the continuous interlocking lip, and tighten the <strong>2 hidden underside <code>M2.5&times;6</code> countersunk screws</strong>.</li>
         </ol>
       </div>
     </div>
@@ -546,7 +553,7 @@
 
   <!-- ELECTRONIC ASSEMBLY, WIRING & PINOUTS -->
   <section class="ref-card" id="electronics">
-    <h2>Electronic Assembly, Wiring Diagram &amp; Pinouts</h2>
+    <h2>Electronic Assembly, Wiring Diagram &amp; Pinouts (Port-Verified)</h2>
     <p class="sub" style="margin-top:0">Wire and bench-test every subsystem <strong>before closing the outer shells</strong>. Click the schematic to view full size.</p>
     <div style="border:1px solid var(--line);border-radius:12px;padding:10px;background:#fff;margin-bottom:18px;text-align:center">
       <img src="images/wiring-architecture.svg" alt="Electrical and Signal Wiring Architecture" style="max-width:100%;height:auto;cursor:zoom-in" onclick="zoom(this)" />
@@ -556,51 +563,50 @@
     <div class="callout" style="margin-bottom:18px">
       <strong>Critical Electrical Safety Rules:</strong>
       <ul style="margin:6px 0 0;padding-left:20px">
-        <li><strong>Never parallel power sources:</strong> Pi 4 logic power (powered USB 3 Hub) and motor <code>5.0 V</code> rails (Mean Well GST60A05-P1J 5 V 6 A supply) share <strong>GND only</strong>—never bridge their <code>+5 V</code> lines.</li>
-        <li><strong>Never power motors through Pi USB:</strong> All 7 FEETECH SCS0009 servos can draw up to <code>~5.6&ndash;6.0 A</code> combined peak stall combined stall current; inject <code>5.0 V</code> Rail A directly at the servo power distribution bus.</li>
-        <li><strong>Never power MAX7219 LEDs from Pico 3.3 V or GPIO:</strong> Supply the dual MAX7219 drivers and 74AHCT125 <code>VCC</code> from a dedicated regulated <code>5 V</code> rail with local decoupling capacitors, and verify the <code>RSET</code> current-setting resistor before power-on.</li>
-        <li><strong>Keep mains external:</strong> Mean Well <code>5 V 6 A</code> PSU, USB-C PSU, latching hardware motor-stop, and fused Mean Well GST60A05-P1J 5 V 6 A supply live outside the robot.</li>
+        <li><strong>Single external 12 V brick only:</strong> Mean Well <code>GST60A12-P1J</code> (12 V / 5 A) keeps mains AC completely outside the robot with one barrel cable on the desk.</li>
+        <li><strong>Never bridge 5.0 V and 6.0 V outputs:</strong> Buck 1 (Pololu <code>D36V28F5</code>, 5 V Pi 4 logic) and Buck 2 (Pololu <code>D36V50F6</code>, 6 V servo rail) share <strong>GND only</strong> &mdash; isolating them prevents servo spikes from rebooting the Pi 4.</li>
+        <li><strong>Never power servos through Pi USB:</strong> All 7 FEETECH SCS0009 draw <code>6.0 V</code> solely from Buck 2 through the Waveshare Adapter (A) screw terminal &amp; 8-Port Hub.</li>
+        <li><strong>3.3 V safe I2C eyes:</strong> Power both Adafruit 959 backpacks from Pi 4 <code>3.3 V</code> (Pin 1) &mdash; zero DIP level shifter required and 100% safe for Pi 4 GPIO.</li>
       </ul>
     </div>
 
-    <h3 style="margin:14px 0 8px">A. Raspberry Pi 4 Port &amp; Fan GPIO Map</h3>
+    <h3 style="margin:14px 0 8px">A. Raspberry Pi 4 Port &amp; GPIO Map</h3>
     <div class="tbl-wrap" style="margin-bottom:16px">
       <table>
         <thead><tr><th>Pi 4 Port / Pin</th><th>Connected To</th><th>Cable / Notes</th></tr></thead>
         <tbody>
-          <tr><td><strong>USB-C Power / Gadget</strong></td><td>Rear Foot USB-C Bulkhead &rarr; External Powered RPi USB 3 Hub</td><td>Data-capable USB-C cable; carries Pi power + Mac/PC service link</td></tr>
-          <tr><td><strong>USB-A #1</strong></td><td>Waveshare Bus Servo Adapter (A) &mdash; ALL 7 SCS0009 servos</td><td>Short flexible USB cable; TTL DYNAMIXEL data bus (IDs 1&ndash;6)</td></tr>
-          <tr><td><strong>USB-A #2</strong></td><td>Waveshare Bus Servo Adapter (A) (LowerBoardTray)</td><td>Short flexible USB cable; dedicated FEETECH SC/SCS bus (yaw)</td></tr>
-          <tr><td><strong>USB-A #3</strong></td><td>Seeed ReSpeaker Lite (XMOS XU316) (ParametricFoot)</td><td>Flexible USB cable routed through <code>FixedTurnHub</code> &plusmn;60&deg; S-loop</td></tr>
-          <tr><td><strong>USB-A #4</strong></td><td>Raspberry Pi Pico 2 (Moving Head)</td><td>Thin flexible USB cable routed up through <code>NeckCarrier</code> &Oslash;22 mm bore</td></tr>
-          <tr><td><strong>CSI Camera Port</strong></td><td>Original Pi Camera rev 1.3 (OV5647)</td><td>Standard 15-pin CSI FFC ribbon; smooth loop through <code>NeckCarrier</code> bore</td></tr>
-          <tr><td><strong>GPIO Pin 4 / 6 / 8</strong></td><td>Official Pi 4 Case Fan (Red / Black / Blue)</td><td>Pin 4 = <code>5 V</code>, Pin 6 = <code>GND</code>, Pin 8 = <code>GPIO14</code> (enable fan control in <code>raspi-config</code>)</td></tr>
+          <tr><td><strong>USB-C (Power)</strong></td><td>Buck 1 (Pololu <code>D36V28F5</code>, <code>5.0 V / 3.2 A</code>)</td><td>Dedicated isolated logic power (short USB-C power pigtail)</td></tr>
+          <tr><td><strong>USB-A #1</strong></td><td>Waveshare Bus Servo Adapter (A) (<code>USB-C</code>)</td><td>Unified 1 Mbps TTL bus for all <code>7&times;</code> FEETECH SCS0009 (IDs 1&ndash;7)</td></tr>
+          <tr><td><strong>USB-A #2</strong></td><td>Seeed ReSpeaker Lite (<code>USB-C</code>)</td><td>Flexible USB cable through <code>FixedTurnHub</code> &plusmn;60&deg; S-loop (audio + 5 V)</td></tr>
+          <tr><td><strong>USB-A #3 &amp; #4</strong></td><td><strong>Free Spares</strong></td><td>Available for future expansion / debug</td></tr>
+          <tr><td><strong>CSI Camera Port</strong></td><td>Original Pi Camera rev 1.3 (OV5647)</td><td><code>30 cm</code> 15-pin CSI FFC ribbon through <code>NeckCarrier</code> &Oslash;22 mm bore</td></tr>
+          <tr><td><strong>GPIO Pin 1 / 3 / 5 / 6</strong></td><td>2&times; Adafruit 959 Blue 8&times;8 I2C Eyes</td><td><code>3.3 V</code> (Pin 1), <code>SDA1</code> (Pin 3), <code>SCL1</code> (Pin 5), <code>GND</code> (Pin 6) &mdash; <code>0x70</code> / <code>0x71</code></td></tr>
+          <tr><td><strong>GPIO Pin 4 / 8 / 9</strong></td><td>Official Pi 4 Case Fan</td><td><code>5 V</code> (Pin 4), <code>GPIO14</code> (Pin 8), <code>GND</code> (Pin 9) &mdash; enable in <code>raspi-config</code></td></tr>
         </tbody>
       </table>
     </div>
 
-    <h3 style="margin:14px 0 8px">B. Moving Head Eye Wiring (Pico 2 &rarr; 74AHCT125 &rarr; Dual MAX7219)</h3>
+    <h3 style="margin:14px 0 8px">B. Moving Head I2C Eye Wiring (4 Thin Silicone Wires Total!)</h3>
     <div class="tbl-wrap" style="margin-bottom:16px">
       <table>
-        <thead><tr><th>Signal</th><th>Pico 2 Pin (3.3 V)</th><th>74AHCT125 Translator</th><th>Left MAX7219 (Near)</th><th>Right MAX7219 (Far)</th></tr></thead>
+        <thead><tr><th>Signal</th><th>Pi 4 Header Pin</th><th>Left Adafruit 959 (<code>0x70</code>)</th><th>Right Adafruit 959 (<code>0x71</code>, bridge <code>A0</code>)</th></tr></thead>
         <tbody>
-          <tr><td><strong>SPI Clock (SCK)</strong></td><td><code>GPIO18</code> (Pin 24)</td><td><code>1A</code> &rarr; <code>1Y</code> (5 V)</td><td><code>CLK</code></td><td><code>CLK</code> (shared)</td></tr>
-          <tr><td><strong>SPI Data (MOSI)</strong></td><td><code>GPIO19</code> (Pin 25)</td><td><code>2A</code> &rarr; <code>2Y</code> (5 V)</td><td><code>DIN</code></td><td><code>DIN</code> &larr; Left <code>DOUT</code> (daisy-chained!)</td></tr>
-          <tr><td><strong>Chip Select (CS)</strong></td><td><code>GPIO17</code> (Pin 22)</td><td><code>3A</code> &rarr; <code>3Y</code> (5 V)</td><td><code>CS / LOAD</code></td><td><code>CS / LOAD</code> (shared)</td></tr>
-          <tr><td><strong>Output Enable</strong></td><td>&mdash;</td><td><code>1OE, 2OE, 3OE &rarr; GND</code></td><td>&mdash;</td><td>&mdash;</td></tr>
-          <tr><td><strong>Power &amp; Ground</strong></td><td>USB <code>5 V</code> (logic only) + <code>GND</code></td><td><code>VCC = 5 V</code>, <code>GND</code> + <code>0.1 &mu;F</code> cap</td><td>Dedicated <code>5 V</code> + <code>GND</code> + <code>10 &mu;F / 0.1 &mu;F</code></td><td>Dedicated <code>5 V</code> + <code>GND</code> + <code>10 &mu;F / 0.1 &mu;F</code></td></tr>
+          <tr><td><strong>3.3 V Power</strong></td><td>Pin 1 (<code>3V3</code>)</td><td><code>+</code> / <code>VCC</code></td><td><code>+</code> / <code>VCC</code></td></tr>
+          <tr><td><strong>Ground</strong></td><td>Pin 6 (<code>GND</code>)</td><td><code>-</code> / <code>GND</code></td><td><code>-</code> / <code>GND</code></td></tr>
+          <tr><td><strong>I2C Data</strong></td><td>Pin 3 (<code>GPIO2 / SDA1</code>)</td><td><code>D</code> / <code>SDA</code></td><td><code>D</code> / <code>SDA</code></td></tr>
+          <tr><td><strong>I2C Clock</strong></td><td>Pin 5 (<code>GPIO3 / SCL1</code>)</td><td><code>C</code> / <code>SCL</code></td><td><code>C</code> / <code>SCL</code></td></tr>
         </tbody>
       </table>
     </div>
 
-    <h3 style="margin:14px 0 8px">C. Motor Buses &amp; Audio Wiring</h3>
+    <h3 style="margin:14px 0 8px">C. Servo Bus &amp; Audio Wiring</h3>
     <div class="tbl-wrap">
       <table>
         <thead><tr><th>Subsystem</th><th>Signal Bus</th><th>Power Supply</th><th>Critical Checks</th></tr></thead>
         <tbody>
-          <tr><td><strong>6&times; FEETECH SCS0009 (Head) Head</strong></td><td>U2D2 3-pin TTL &rarr; daisy-chained IDs <code>1&ndash;6</code></td><td>Fused 5 V Branch A (5 A) (<code>5.0 V</code>, fused)</td><td>Verify 3-pin JST polarity; never feed motor power back into U2D2 USB</td></tr>
-          <tr><td><strong>FEETECH SCS0009 Yaw</strong></td><td>Waveshare Bus Servo Adapter (A) SC TTL</td><td>Fused 5 V Branch B (2 A) (<code>5.0 V</code>, fused)</td><td>Maintain <code>&ge;4.8 V</code> at servo under load; configure <code>60&deg;/s</code>, <code>90&deg;/s&sup2;</code> soft limits</td></tr>
-          <tr><td><strong>Audio (Mic + Speaker)</strong></td><td>ReSpeaker Lite (XMOS XU316) USB &rarr; Pi 4 USB-A #3</td><td>USB bus powered</td><td>Connect Visaton FRS 5 X (<code>8 &Omega;</code>) to XVF3800 2-pin speaker amp terminal</td></tr>
+          <tr><td><strong>6&times; Head SCS0009 (IDs 1&ndash;6)</strong></td><td>Waveshare Adapter Port 2 &rarr; <strong>8-Port 5264-3P Hub</strong> (Ports 2&ndash;7)</td><td>Buck 2 (<code>6.0 V / 5.5 A</code>, E-stop + 5 A fuse)</td><td>Stock <code>15 cm</code> servo cables reach directly with zero extensions</td></tr>
+          <tr><td><strong>1&times; Yaw SCS0009 (ID 7)</strong></td><td>Waveshare Adapter Port 1 (<code>5264-3P</code>)</td><td>Buck 2 (<code>6.0 V / 5.5 A</code>)</td><td>Configure <code>60&deg;/s</code>, <code>90&deg;/s&sup2;</code> soft limits within <code>&plusmn;60&deg;</code></td></tr>
+          <tr><td><strong>Audio (Mic + Speaker)</strong></td><td>ReSpeaker Lite USB-C &rarr; Pi 4 <code>USB-A #2</code></td><td>Pi USB 5 V</td><td>Connect Visaton FRS 5 X (<code>8 &Omega;</code>) to ReSpeaker <code>JST-PH 2.0</code> speaker socket</td></tr>
         </tbody>
       </table>
     </div>
@@ -609,24 +615,16 @@
   <!-- 7-STAGE PROGRESSIVE BENCH TESTING -->
   <section class="ref-card" id="testing">
     <h2>7-Stage Progressive Electronic &amp; Bench Testing</h2>
-    <p class="sub" style="margin-top:0">Complete each stage in order <strong>before enclosing the shells</strong>. Never power motors before logic and rail voltages are verified.</p>
+    <p class="sub" style="margin-top:0">Complete each stage in order <strong>before enclosing the shells</strong>. Never power motors before logic and buck voltages are verified.</p>
     <div class="callout safe">
       <ol style="margin:0;padding-left:20px">
-        <li style="margin-bottom:8px"><strong>Cold Continuity &amp; Power-Rail Trim (Motors &amp; Pi Unplugged):</strong> Measure resistance with a multimeter—confirm zero shorts between <code>12 V</code>, <code>5 V Rail A</code>, <code>5 V Rail B</code>, and <code>GND</code>, and verify common star <code>GND</code> continuity. Power the external Mean Well <code>5 V 6 A</code> supply and confirm both Mean Well <code>GST60A05-P1J</code> fused Branch A &amp; B outputs read <code>5.00 V &plusmn; 0.1 V</code>. Press the latching hardware motor-stop and confirm both motor rails drop cleanly to <code>0 V</code>.</li>
-        <li style="margin-bottom:8px"><strong>Pi 4, Case Fan, USB-C Service &amp; Camera Bring-Up:</strong> Power Pi 4 solely via the powered RPi USB 3 Hub. Confirm SSH/USB-C access from Mac/PC, enable temperature fan control on <code>GPIO14</code> (<code>sudo raspi-config &rarr; Performance &rarr; Fan</code>), and verify <code>Pi Camera rev 1.3</code> focus &amp; orientation with <code>rpicam-still -o test.jpg</code> before locking the head closed.</li>
-        <li style="margin-bottom:8px"><strong>Audio Loopback (ReSpeaker Lite (XMOS XU316) + Visaton FRS 5 X):</strong> Confirm USB enumeration (<code>arecord -l</code> and <code>aplay -l</code>). Play a test tone (<code>speaker-test -t sine -f 440 -c 1</code>) through the Visaton speaker, then record a 5-second voice clip (<code>arecord -d 5 test.wav</code>) to verify clean 4-mic pickup through the foot acoustic slots.</li>
-        <li style="margin-bottom:8px"><strong>LED Eye Firmware Flash &amp; Serial Verification (Pico 2 + 74AHCT125 + Dual MAX7219):</strong>
-          <ul style="margin:4px 0">
-            <li>Install official Pico 2 MicroPython UF2, then copy <code>firmware/eyes/main.py</code>, <code>eye_patterns.py</code>, and <code>max7219.py</code> onto the Pico.</li>
-            <li>Verify <code>5.0 V</code> at MAX7219/74AHCT125, confirm <code>0 V</code> backfeed onto Pico <code>3.3 V</code> pins, and check <code>RSET</code> value &amp; current draw at <code>brightness: 2</code> and <code>5</code>.</li>
-            <li>Open the Pico USB serial port and send test JSON lines (confirming <code>{"type":"ready"}</code> on boot and <code>{"type":"accepted"}</code> per command):<br>
-            <code>{"version":1,"type":"eyes","expression":"curious","gaze":[-0.5,0],"brightness":2,"blink":true}</code></li>
-            <li>Verify left/right eye orientation (no rotated/mirrored matrix), smooth automatic blinking every <code>3.5 s</code>, and automatic fallback to <code>idle</code> after <code>3 s</code> without commands.</li>
-          </ul>
-        </li>
-        <li style="margin-bottom:8px"><strong>Head Servo Bus Bring-Up (U2D2 + 6&times; FEETECH SCS0009 (Head)):</strong> Connect one SCS0009 at a time to assign IDs <code>1&ndash;6</code> and baud rate. Verify neutral zero alignment <em>before</em> snapping on the 6 arms/rods. Connect all 6 on the daisy-chain with low torque limit enabled first and test smooth sync-read/write while monitoring Rail A voltage.</li>
-        <li style="margin-bottom:8px"><strong>Yaw Servo &amp; Drag Validation (Waveshare Adapter A + FEETECH SCS0009):</strong> Center SCS0009 to <code>0&deg;</code> <em>before</em> bolting the trimmed POM horn to <code>FixedTurnHub</code>. Verify servo terminal voltage stays <code>&ge;4.8 V</code> under load, measure combined bearing + cable-loop drag across <code>&plusmn;60&deg;</code> (must stay <code>&le;0.01916 N&middot;m</code> / <code>~39 gf</code> at a 50 mm lever for 2&times; torque margin), and test conservative <code>60&deg;/s</code>, <code>90&deg;/s&sup2;</code> sweeps stopping cleanly before the <code>&plusmn;62&deg;</code> physical stops.</li>
-        <li><strong>Integrated 20-Minute Thermal &amp; Safety Soak:</strong> Run camera + audio + eye animations + gentle combined head/body motion simultaneously for 15&ndash;30 minutes. Check Pi 4 CPU temp, Pololu regulator temps, servo temps, service-loop slack at extreme combined poses, hardware motor-stop response, and safe Pi shutdown.</li>
+        <li style="margin-bottom:8px"><strong>Cold Continuity &amp; Dual-Buck Trim (Pi 4 &amp; Servos Unplugged):</strong> Verify zero shorts across <code>12 V</code>, <code>5 V</code>, <code>6 V</code>, and <code>GND</code>. Power Mean Well <code>GST60A12-P1J</code> (<code>12 V</code>) and confirm <strong>Buck 1 = <code>5.00 V &plusmn; 0.15 V</code></strong> and <strong>Buck 2 = <code>6.00 V &plusmn; 0.15 V</code></strong>. Press the latching E-stop and verify Buck 2 drops cleanly to <code>0 V</code> while Buck 1 stays steady at <code>5.0 V</code>.</li>
+        <li style="margin-bottom:8px"><strong>Pi 4, Case Fan &amp; Camera Bring-Up:</strong> Connect Buck 1 to Pi 4. Enable <strong>I2C</strong> and <strong>GPIO14 Fan</strong> in <code>sudo raspi-config</code>, and verify <code>Pi Camera rev 1.3</code> focus &amp; orientation with <code>rpicam-still -o test.jpg</code>.</li>
+        <li style="margin-bottom:8px"><strong>Direct Pi 4 I2C Blue Eyes Verification:</strong> Run <code>i2cdetect -y 1</code> and confirm both <strong><code>0x70</code></strong> (left) and <strong><code>0x71</code></strong> (right) respond. Test animations with <code>firmware/eyes/ht16k33.py</code> + <code>eye_patterns.py</code> (confirm orientation, brightness cap <code>0&ndash;5</code>, and zero flicker).</li>
+        <li style="margin-bottom:8px"><strong>Audio Loopback (ReSpeaker Lite + Visaton FRS 5 X):</strong> Confirm USB enumeration (<code>arecord -l</code> / <code>aplay -l</code>), play a test tone (<code>speaker-test -t sine -f 440 -c 1</code>), and record a 5 s clip (<code>arecord -d 5 test.wav</code>).</li>
+        <li style="margin-bottom:8px"><strong>Head Servo Bus Bring-Up (Waveshare Adapter A + 8-Port Hub + 6&times; SCS0009):</strong> Confirm IDs <code>1&ndash;6</code> respond at <code>1 Mbps</code>, zero all 6 horns before fitting rods, then sweep gentle poses while monitoring Buck 2 <code>6.0 V</code> rail.</li>
+        <li style="margin-bottom:8px"><strong>Yaw Servo &amp; Drag Validation (SCS0009 ID 7):</strong> Center ID <code>7</code> before bolting the trimmed POM horn to <code>FixedTurnHub</code>. Verify smooth <code>&plusmn;60&deg;</code> sweeps at <code>60&deg;/s, 90&deg;/s&sup2;</code> with low bearing + cable drag.</li>
+        <li><strong>Integrated 20-Minute Thermal &amp; Safety Soak:</strong> Run camera + audio + I2C eyes + combined 6-DOF &amp; yaw motion simultaneously; verify Pi 4 CPU temp, both Pololu buck temps, servo temps, hardware E-stop cut, and safe Pi shutdown.</li>
       </ol>
     </div>
   </section>

@@ -8,23 +8,16 @@
       "verified_entries_missing_source": [],
       "explicitly_provisional_components": [
         {
+          "component": "HW_ServoBusHub8P",
+          "provisional_fields": [
+            "pcb_outline_mm",
+            "connector_shroud_depth_mm"
+          ]
+        },
+        {
           "component": "HW_OfficialCaseFan",
           "provisional_fields": [
             "bare_fan_depth_mm"
-          ]
-        },
-        {
-          "component": "HW_MAX7219_Driver",
-          "provisional_fields": [
-            "pcb_outline_mm",
-            "connector_height_mm"
-          ]
-        },
-        {
-          "component": "HW_LevelShifter_74AHCT125",
-          "provisional_fields": [
-            "pcb_outline_mm",
-            "pin_header_height_mm"
           ]
         },
         {
@@ -75,12 +68,15 @@
       "pass": true,
       "lug_pitch_mm": 60.0
     },
-    "pico2_47x11_4_standoffs": {
+    "adafruit959_12x22_i2c_backpacks": {
       "pass": true,
       "pitch_mm": [
-        47.0,
-        11.4
+        12.0,
+        22.0
       ]
+    },
+    "single_12v_dual_buck_and_8p_servo_hub": {
+      "pass": true
     },
     "camera_9_46mm_lens_alignment": {
       "pass": true,

@@ -4,16 +4,17 @@ An open-source, **fully parameterized, 3D-printable Raspberry Pi 4 desktop compa
 
 ![Open Reachy — Three-Quarter CAD Render](outputs/cad/renders/three-quarter.png)
 
-> **Status:** Validated digital engineering candidate (**9/9 CAD checks**, **8/8 mechanical hardware-mount checks**, **39/39 pytest**, **50 Hz MuJoCo simulation**). Print fit coupons on your printer and perform bench power/horn/thermal checks before bulk fabrication. *(Independent open DIY project; not affiliated with Pollen Robotics or Hugging Face. References Pollen Robotics' Apache-2.0 `reachy_mini` SDK.)*
+> **Status:** Validated digital engineering candidate (**9/9 CAD checks**, **8/8 mechanical hardware-mount checks**, **47/47 pytest**, **50 Hz MuJoCo simulation**). Print fit coupons on your printer and perform bench power/horn/thermal checks before bulk fabrication. *(Independent open DIY project; not affiliated with Pollen Robotics or Hugging Face. References Pollen Robotics' Apache-2.0 `reachy_mini` SDK.)*
 
 ---
 
 ## Key Features
 
-- **Full 6-DOF Closed-Chain Stewart Head + ±60° Powered Body Yaw:** Smooth, continuous expressive motion driven by **7× FEETECH SCS0009** serial bus servos on a **single Waveshare Bus Servo Adapter (A)** (one protocol, no U2D2 required).
-- **Master-Parameterized 3D-Printable CAD (`cad_v2/` → `outputs/cad/`):** Genuine B-Rep parameter-driven FreeCAD 1.1.4 model (`MasterParameters` drives `ExteriorScale = 1.20`, `ShellWall = 2.4 mm`, `FitClearance`, `YawLimitDeg`)—31 watertight manifold STLs (`~820 cm³`) fitting a **Prusa CORE One+** (`250 × 220 × 270 mm`), plus complete solid STEP.
+- **Full 6-DOF Closed-Chain Stewart Head + ±60° Powered Body Yaw:** Smooth, continuous expressive motion driven by **7× FEETECH SCS0009** serial bus servos (`6.0 V`) through **1× Waveshare Bus Servo Adapter (A)** + **1× 8-Port `5264-3P` Passive Servo Bus Hub** (one protocol, all 6 stock `15 cm` head servo leads reach directly).
+- **Single-Cable 12 V Power Architecture:** One external **Mean Well `GST60A12-P1J`** (`12 V / 5 A`) brick feeds **2 internal fixed DC-DC bucks** on `LowerBoardTray` — **Pololu `D36V28F5` (`5.0 V / 3.2 A`)** for Pi 4 logic (zero servo brownouts) and **Pololu `D36V50F6` (`6.0 V / 5.5 A`)** behind E-stop + `5 A` fuse for all 7 servos (`+25%` more torque at `6.0 V`).
+- **Master-Parameterized 3D-Printable CAD (`cad_v2/` → `outputs/cad/`):** Genuine B-Rep parameter-driven FreeCAD 1.1.4 model (`MasterParameters` drives `ExteriorScale = 1.20`, `ShellWall = 2.4 mm`, `FitClearance`, `YawLimitDeg`) — **31 watertight manifold STLs (`818.5 cm³`)** fitting a **Prusa CORE One+** (`250 × 220 × 270 mm`), plus complete solid STEP.
 - **Smooth Antenna-Free Exterior & Zero Stilts:** Mirror-symmetric analytic superellipsoid head (`0.44 mm` median fidelity to the antenna-free silhouette), Stewart mechanism elevated cleanly on `BearingCarrierRiser` so the head seats flush on `NativeNeckCarrier`, 360°-sealed underside behind the compact rear foot interface, and zero outer-shell boss protrusions.
-- **Animated Blue 8×8 LED Eyes (`firmware/eyes/`):** Dedicated Raspberry Pi Pico 2 + 74AHCT125 level shifter + dual MAX7219 drivers + LuckyLight KWM-20882CBA blue 8×8 matrices behind dark bezels and `0.8 mm` translucent diffusers (`idle`, `happy`, `curious`, `surprised`, `sleepy`, `listening`, `thinking`, auto-blink).
+- **Direct Pi 4 I2C Blue 8×8 LED Eyes (`firmware/eyes/ht16k33.py`):** **2× Adafruit Mini 8×8 Blue LED Matrices w/ HT16K33 I2C Backpacks (`ADA959`, `0x70` / `0x71`)** connected with just 4 thin silicone wires straight to Pi 4 `I2C1` (`3.3 V, GND, SDA, SCL`) behind dark bezels and `0.8 mm` translucent diffusers — **zero Pico 2, zero bare DIP chip, zero MAX7219 boards**, and zero flicker!
 - **Far-Field Voice & Active Cooling:** Seeed **ReSpeaker Lite** (XMOS XU316 hardware AEC/NS/AGC + built-in 5 W amp, `~€25` EU) behind dual front foot acoustic slots, **Visaton FRS 5 X** front chest speaker, vertical **Raspberry Pi 4** with Official Case Fan + rear vents, and **Pi Camera rev 1.3** chin camera.
 - **50 Hz MuJoCo Physics Simulation (`outputs/simulation/`):** Closed-chain 24-second expressive choreography (`0.83 µm` max closure error, `0.36 mm / 0.52°` tracking, `0.34 ms` mean cycle time, explicit SCS0009 torque audit).
 
@@ -33,7 +34,7 @@ An open-source, **fully parameterized, 3D-printable Raspberry Pi 4 desktop compa
 | **Verified EU / CZ Shopping List & Rod Specs** | [`docs/SHOPPING_LIST.md`](docs/SHOPPING_LIST.md) *(exact clickable CZ/EU/AliExpress sample links + measured 85 mm rod & ball dimensions)* |
 | **BOM & Validation Reports** | [`outputs/cad/bom.json`](outputs/cad/bom.json), [`outputs/cad/validation-report.json`](outputs/cad/validation-report.json), [`outputs/cad/hardware-mount-audit.json`](outputs/cad/hardware-mount-audit.json) |
 | **MuJoCo Motion Video & Diagnostics** | [`outputs/simulation/motion.mp4`](outputs/simulation/motion.mp4), [`outputs/simulation/motion.gif`](outputs/simulation/motion.gif), [`outputs/simulation/diagnostics.json`](outputs/simulation/diagnostics.json) |
-| **Pico 2 LED Eye Firmware** | [`firmware/eyes/`](firmware/eyes/) |
+| **Direct Pi 4 I2C LED Eye Driver** | [`firmware/eyes/ht16k33.py`](firmware/eyes/ht16k33.py) & [`firmware/eyes/eye_patterns.py`](firmware/eyes/eye_patterns.py) |
 | **50 Hz Motion Planner & MuJoCo Backend** | [`robot_runtime/`](robot_runtime/) |
 | **Polyglot Interaction & Socratic Tutor** | [`interaction/`](interaction/) & [`docs/INTERACTION_ARCHITECTURE.md`](docs/INTERACTION_ARCHITECTURE.md) *(RU/CS/EN standby/wake, Layers A+B+D chatter filter, Piper TTS + WALL-E chirps, dual child-safety guard)* |
 | **Hardware Spec Registry & CAD Guardrails** | [`cad_v2/hardware_specs.json`](cad_v2/hardware_specs.json), [`.github/copilot-instructions.md`](.github/copilot-instructions.md) |

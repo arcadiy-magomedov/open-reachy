@@ -96,9 +96,9 @@
     {
       "name": "MatrixLeftCassette",
       "material": "PETG",
-      "volume_cm3": 6.01,
+      "volume_cm3": 5.74,
       "size_xyz_mm": [
-        7.4,
+        6.2,
         56.8,
         56.8
       ],
@@ -107,11 +107,11 @@
     {
       "name": "MatrixLeftBackRetainer",
       "material": "PETG",
-      "volume_cm3": 3.89,
+      "volume_cm3": 2.07,
       "size_xyz_mm": [
-        12.1,
-        38.8,
-        36.0
+        6.15,
+        32.0,
+        30.0
       ],
       "fits_core_one_plus": true
     },
@@ -140,9 +140,9 @@
     {
       "name": "MatrixRightCassette",
       "material": "PETG",
-      "volume_cm3": 3.72,
+      "volume_cm3": 3.44,
       "size_xyz_mm": [
-        7.4,
+        6.2,
         44.8,
         44.8
       ],
@@ -151,11 +151,11 @@
     {
       "name": "MatrixRightBackRetainer",
       "material": "PETG",
-      "volume_cm3": 3.89,
+      "volume_cm3": 2.07,
       "size_xyz_mm": [
-        12.1,
-        38.8,
-        36.0
+        6.15,
+        32.0,
+        30.0
       ],
       "fits_core_one_plus": true
     },
@@ -239,7 +239,7 @@
     {
       "name": "BearingCarrierRiser",
       "material": "PETG",
-      "volume_cm3": 32.64,
+      "volume_cm3": 34.14,
       "size_xyz_mm": [
         141.94,
         135.68,
@@ -327,29 +327,29 @@
     {
       "name": "LowerBoardTray",
       "material": "PETG",
-      "volume_cm3": 13.36,
+      "volume_cm3": 16.87,
       "size_xyz_mm": [
-        47.64,
-        42.52,
+        52.72,
+        43.77,
         72.0
       ],
       "fits_core_one_plus": true
     },
     {
-      "name": "HeadElectronicsTray",
+      "name": "ServoHubMount",
       "material": "PETG",
-      "volume_cm3": 13.01,
+      "volume_cm3": 10.22,
       "size_xyz_mm": [
-        15.0,
-        64.0,
-        58.0
+        42.97,
+        50.76,
+        39.4
       ],
       "fits_core_one_plus": true
     }
   ],
-  "total_print_volume_cm3": 820.5,
-  "electronics_count": 28,
-  "fastener_count": 62,
+  "total_print_volume_cm3": 818.5,
+  "electronics_count": 29,
+  "fastener_count": 60,
   "electronics": [
     {
       "name": "HW_RaspberryPi4",
@@ -414,6 +414,45 @@
         -13.81,
         -44.93,
         109.5
+      ]
+    },
+    {
+      "name": "HW_Buck5V_D36V28F5",
+      "frame": "RotatingBody",
+      "basis": "Pololu D36V28F5 fixed 5V 3.2A step-down buck (12V -> 5V Pi 4 logic rail; 17.8x20.3x8.8 mm)",
+      "bbox_mm": [
+        -59.53,
+        -65.0,
+        46.0,
+        -39.71,
+        -48.48,
+        66.3
+      ]
+    },
+    {
+      "name": "HW_Buck6V_D36V50F6",
+      "frame": "RotatingBody",
+      "basis": "Pololu D36V50F6 fixed 6V 5.5A step-down buck (12V -> 6V SCS0009 servo rail; 25.4x25.4x9.5 mm)",
+      "bbox_mm": [
+        -40.04,
+        -80.05,
+        46.0,
+        -13.29,
+        -59.13,
+        71.4
+      ]
+    },
+    {
+      "name": "HW_ServoBusHub8P",
+      "frame": "RotatingBody",
+      "basis": "8-port 5264-3P passive serial bus servo hub (TTL-5264 8P Hub A, 44x21x14 mm; fans out 6x Head SCS0009)",
+      "bbox_mm": [
+        37.64,
+        -61.24,
+        53.0,
+        74.34,
+        -17.17,
+        74.0
       ]
     },
     {
@@ -599,35 +638,9 @@
       ]
     },
     {
-      "name": "HW_RaspberryPi_Pico2",
-      "frame": "MovingHead",
-      "basis": "Official Raspberry Pi Pico 2 STEP (RP-009061-CA-2), 47x11.4 M2 holes on HeadElectronicsTray",
-      "bbox_mm": [
-        -19.07,
-        -22.5,
-        243.6,
-        -15.31,
-        -1.5,
-        295.9
-      ]
-    },
-    {
-      "name": "HW_LevelShifter_74AHCT125",
-      "frame": "MovingHead",
-      "basis": "Provisional 20x15x6 74AHCT125 3.3V-to-5V translator seated in HeadElectronicsTray cradle",
-      "bbox_mm": [
-        -21.5,
-        5.5,
-        257.1,
-        -15.5,
-        20.5,
-        277.1
-      ]
-    },
-    {
       "name": "HW_BlueMatrix_Left",
       "frame": "MovingHead",
-      "basis": "LuckyLight KWM-20882CBA / Adafruit 956 blue common-cathode 8x8 matrix (20x20x5.9, 2.5mm pitch)",
+      "basis": "Adafruit Mini 8x8 Blue LED Matrix (ADA959 front emitter: 20x20x5.9 mm, 2.5mm pitch)",
       "bbox_mm": [
         39.27,
         -49.0,
@@ -651,22 +664,22 @@
       ]
     },
     {
-      "name": "HW_MAX7219_Driver_Left",
+      "name": "HW_EyeI2CBackpack_Left",
       "frame": "MovingHead",
-      "basis": "Provisional 32x32 MAX7219 driver PCB held by MatrixBackRetainer rails",
+      "basis": "Adafruit 959 HT16K33 I2C Backpack (20x28x4.0 mm, 12x22 M2 holes, direct Pi 4 I2C1)",
       "bbox_mm": [
-        27.87,
-        -55.0,
-        259.4,
-        29.47,
-        -23.0,
-        291.4
+        35.12,
+        -49.0,
+        261.4,
+        39.12,
+        -29.0,
+        289.4
       ]
     },
     {
       "name": "HW_BlueMatrix_Right",
       "frame": "MovingHead",
-      "basis": "LuckyLight KWM-20882CBA / Adafruit 956 blue common-cathode 8x8 matrix (20x20x5.9, 2.5mm pitch)",
+      "basis": "Adafruit Mini 8x8 Blue LED Matrix (ADA959 front emitter: 20x20x5.9 mm, 2.5mm pitch)",
       "bbox_mm": [
         39.27,
         29.0,
@@ -690,16 +703,16 @@
       ]
     },
     {
-      "name": "HW_MAX7219_Driver_Right",
+      "name": "HW_EyeI2CBackpack_Right",
       "frame": "MovingHead",
-      "basis": "Provisional 32x32 MAX7219 driver PCB held by MatrixBackRetainer rails",
+      "basis": "Adafruit 959 HT16K33 I2C Backpack (20x28x4.0 mm, 12x22 M2 holes, direct Pi 4 I2C1)",
       "bbox_mm": [
-        27.87,
-        23.0,
-        259.4,
-        29.47,
-        55.0,
-        291.4
+        35.12,
+        29.0,
+        261.4,
+        39.12,
+        49.0,
+        289.4
       ]
     },
     {
@@ -1240,7 +1253,7 @@
     {
       "name": "Fast_HeadNeckM25x10_1",
       "size": "M2.5x10",
-      "purpose": "HeadRear/HeadTray to NeckCarrier post",
+      "purpose": "HeadRear to NeckCarrier post",
       "seat_mm": [
         -18.0,
         -26.0,
@@ -1250,7 +1263,7 @@
     {
       "name": "Fast_HeadNeckM25x10_2",
       "size": "M2.5x10",
-      "purpose": "HeadRear/HeadTray to NeckCarrier post",
+      "purpose": "HeadRear to NeckCarrier post",
       "seat_mm": [
         -18.0,
         26.0,
@@ -1260,7 +1273,7 @@
     {
       "name": "Fast_HeadNeckM25x10_3",
       "size": "M2.5x10",
-      "purpose": "HeadRear/HeadTray to NeckCarrier post",
+      "purpose": "HeadRear to NeckCarrier post",
       "seat_mm": [
         13.0,
         -44.0,
@@ -1270,7 +1283,7 @@
     {
       "name": "Fast_HeadNeckM25x10_4",
       "size": "M2.5x10",
-      "purpose": "HeadRear/HeadTray to NeckCarrier post",
+      "purpose": "HeadRear to NeckCarrier post",
       "seat_mm": [
         13.0,
         44.0,
@@ -1278,43 +1291,23 @@
       ]
     },
     {
-      "name": "Fast_Pico2M2x6_1",
-      "size": "M2x6",
-      "purpose": "Pico 2 to HeadElectronicsTray",
+      "name": "Fast_ServoHubM25x8_L",
+      "size": "M2.5x8",
+      "purpose": "ServoHubMount to BearingCarrierRiser",
       "seat_mm": [
-        -18.0,
-        -17.7,
-        245.6
+        43.66,
+        -44.0,
+        42.1
       ]
     },
     {
-      "name": "Fast_Pico2M2x6_2",
-      "size": "M2x6",
-      "purpose": "Pico 2 to HeadElectronicsTray",
+      "name": "Fast_ServoHubM25x8_R",
+      "size": "M2.5x8",
+      "purpose": "ServoHubMount to BearingCarrierRiser",
       "seat_mm": [
-        -18.0,
-        -17.7,
-        292.6
-      ]
-    },
-    {
-      "name": "Fast_Pico2M2x6_3",
-      "size": "M2x6",
-      "purpose": "Pico 2 to HeadElectronicsTray",
-      "seat_mm": [
-        -18.0,
-        -6.3,
-        245.6
-      ]
-    },
-    {
-      "name": "Fast_Pico2M2x6_4",
-      "size": "M2x6",
-      "purpose": "Pico 2 to HeadElectronicsTray",
-      "seat_mm": [
-        -18.0,
-        -6.3,
-        292.6
+        56.28,
+        -25.98,
+        42.1
       ]
     },
     {

@@ -1,9 +1,9 @@
-# Open Reachy — Illustrated Assembly Guide (~€238 Budget Edition)
+# Open Reachy — Illustrated Assembly Guide (Single 12 V Dual-Buck Edition)
 
-> **Design Status:** Fully parameterized CAD v2 (`outputs/cad/reachy-mini-parametric.FCStd`, uniform scale `k = 1.20`, `186 × 186 × 331 mm`, `33` printable parts, `9/9` automated geometric checks passed).
-> **Before bulk printing:** Print fit test coupons on your Prusa CORE One+ (`0.4 mm` nozzle) to verify `FitClearance` (`0.25 mm` nominal) for the `85×110×13` bearing seat, M2/M2.5/M3 nut pockets, and shell seam lips. Verify exact delivered hardware revisions before freezing final purchases.
+> **Design Status:** Fully parameterized CAD v2 (`outputs/cad/reachy-mini-parametric.FCStd`, uniform scale `k = 1.20`, `186 × 186 × 331 mm`, **`31` printable parts, `818.5 cm³`**, **`9/9` CAD validation checks + `8/8` hardware-mount checks passed**).
+> **Before bulk printing:** Print fit test coupons on your Prusa CORE One+ (`0.4 mm` nozzle) to verify `FitClearance` (`0.25 mm` nominal) for the `85×110×13` bearing seat, M2/M2.5/M3 nut pockets, and shell seam lips. Measure delivered provisional parts (`ServoBusHub8P`, rear panel cutouts, bare Case Fan depth) before printing their brackets.
 
-![Step 01 — Completed Reachy Mini Pi-4 Overview](images/step01_overview.png)
+![Step 01 — Completed Open Reachy Overview](images/step01_overview.png)
 
 **Color Legend in Step Illustrations:**
 - **Blue** = Newly installed 3D-printed parts for this step
@@ -16,43 +16,45 @@
 ## 1. Tools, Print Settings & Pre-Build Checklist
 
 ### Recommended Prusa CORE One+ Print Settings (`0.4 mm` stock nozzle)
-- **Structural / Load-Bearing / Heat-Adjacent Parts (PETG recommended):** `ParametricFoot`, `ParametricBodyLower`, `FixedTurnHub`, `BearingClip0/120/240`, `BearingCarrierRiser`, `YawMotorCassette`, `NativeMainplate`, `NativeTricap`, `NativeNeckCarrier`, `NativeSpeakerCradle`, `Pi4FanCarrier`, `NativeFanShroud`, `LowerBoardTray`, `HeadElectronicsTray`, `AudioEdgeClamp1–4`, `Matrix*Cassette`, `Matrix*BackRetainer`, `CameraBackRetainer`
+- **Structural / Load-Bearing / Heat-Adjacent Parts (PETG recommended):** `ParametricFoot`, `ParametricBodyLower`, `FixedTurnHub`, `BearingClip0/120/240`, `BearingCarrierRiser`, `YawMotorCassette`, `NativeMainplate`, `NativeTricap`, `NativeNeckCarrier`, `NativeSpeakerCradle`, `Pi4FanCarrier`, `NativeFanShroud`, `LowerBoardTray`, `ServoHubMount`, `AudioEdgeClampL/R`, `Matrix*Cassette`, `Matrix*BackRetainer`, `CameraBackRetainer`
   - `0.20 mm` layer height, `3–4` perimeters, `20–25%` gyroid infill.
 - **Cosmetic Shells & Bezels (PLA or PETG):** `ParametricBodyUpper`, `ParametricHeadRear`, `ParametricHeadFront`, `ParametricGlasses`, `EyeBezelLeft/Right`
   - `0.16–0.20 mm` layer height, `3` perimeters, `15%` gyroid infill, organic supports only where overhanging rims require them.
 - **Eye Diffusers (Translucent / Natural PLA or PETG):** `EyeDiffuserLeft`, `EyeDiffuserRight`
   - `0.8 mm` total thickness (`0.16 mm` layers × `5` solid layers, `100%` concentric infill) for soft, even blue LED pixel glow.
-- **Total Print Volume:** `~825.8 cm³` across `33` watertight STL files in `outputs/cad/stl/`. Every part fits the `250 × 220 × 270 mm` CORE One+ build volume.
+- **Total Print Volume:** **`818.5 cm³`** across **`31` watertight STL files** in `outputs/cad/stl/`. Every part fits the `250 × 220 × 270 mm` CORE One+ build volume.
 
 ### Required Tools
 - Hex drivers / Allen keys for **M2**, **M2.5**, **M3**, and **M4** socket/countersunk screws
 - Tweezers / needle-nose pliers (for seating captive hex nuts into pockets)
 - Flush cutters & small file (for trimming the included FEETECH SCS0009 POM cross horn)
-- Multimeter (verify `5.0 V` regulated motor rails and polarity **before** plugging in servos or Pi!)
+- Multimeter (verify **`5.0 V`** Buck 1 and **`6.0 V`** Buck 2 outputs and polarity **before** plugging in Pi 4 or servos!)
+- Soldering iron (for soldering the 2× Adafruit 959 matrices onto their I2C backpacks + bridging `A0` on the right eye, plus DC buck leads)
 
 ---
 
 ## 2. Bill of Materials
 
-### A. Purchased Mechanical & Electronic Hardware
-| Qty | Component | Role / Location | Notes / Sourcing |
+> For live clickable Czechia / EU / AliExpress purchase links and exact measured `85.00 mm` rod dimensions, see [`docs/SHOPPING_LIST.md`](../../docs/SHOPPING_LIST.md).
+
+### A. Purchased Mechanical & Electronic Hardware (Port-Verified)
+| Qty | Component | Role / Location | Notes |
 |---:|---|---|---|
-| 1 | **Raspberry Pi 4 Model B** | Main computer (rotating torso) | Vertical on `Pi4FanCarrier` |
-| 1 | **Official Pi 4 Case Fan Kit** (25×25 fan + 18×18×10 heatsink) | Pi 4 active cooling | Bare fan in `NativeFanShroud` (no Pi plastic lid) |
-| 1 | **Seeed ReSpeaker Lite (XMOS XU316, 35×86 mm, ~€24.76) USB 4-Mic Array (no XIAO)** | 360° far-field audio + amp | Clamped in `ParametricFoot` behind 4 acoustic slots |
-| 1 | **Visaton FRS 5 X, 8 Ω** (art. 2235) | Front-facing torso speaker | Bolted into `NativeSpeakerCradle` |
-| 6 | **ROBOTIS FEETECH SCS0009 (~€10.90 EU, compact 25 mm crank arms)** + horns, arms, 6× 85 mm rods & ball joints | 6-DOF Stewart head actuators | Real-size geometry inside `NativeMainplate` / `NativeTricap` |
-| 1 | **Waveshare Bus Servo Adapter (A) (~€5.75, unified bus for all 7 SCS0009 servos)** | TTL DYNAMIXEL bus USB interface | Lower shelf of `LowerBoardTray` |
-| 1 | **FEETECH SCS0009** + included POM cross horn | Body yaw actuator (`±60°`) | EU (GoTronic) / AliExpress; conservative `60°/s, 90°/s²` limits |
-| 1 | **Waveshare Bus Servo Adapter (A)** | Dedicated SC/SCS USB serial bus | Upper standoffs of `LowerBoardTray` |
-| 1 | **Thin-Section Ball Bearing 85×110×13 mm** (`61817` / `6817`) | Body rotation platform bearing | Seated between `ParametricFoot` & `ParametricBodyLower` |
-| 1 | **Original Raspberry Pi Camera Module rev 1.3** (OV5647) + 15-pin CSI ribbon | Head chin camera | Seated in `ParametricHeadFront` + `CameraBackRetainer` |
-| 1 | **Raspberry Pi Pico 2** (non-wireless) | Local animated eye controller | Mounted on `HeadElectronicsTray` (`firmware/eyes/`) |
-| 2 | **LuckyLight KWM-20882CBA** (Adafruit 956) blue 8×8 LED matrix | Left & right eye displays | Common-cathode, `20×20×5.9 mm`, `2.5 mm` pitch |
-| 2 | **MAX7219** LED matrix driver PCBs (`≤32×32 mm`) | Eye LED matrix drivers | Slide into `MatrixLeft/RightBackRetainer` rails |
-| 1 | **74AHCT125** 3.3 V → 5 V logic level shifter breakout | Pico → MAX7219 SPI translation | Seated in `HeadElectronicsTray` cradle |
-| 1 set | **Rear Panel Interface:** USB-C bulkhead, rated DC power jack, on/off switch, 5 mm status LED | Stationary rear foot panel | Verify current rating; on/off switch is separate from motor-power stop |
-| Ext. | **External Power & Hub:** Mean Well GST60A05-P1J (5 V 6 A, ~€19.26) + dual fused branches, powered RPi USB 3 Hub + 15 W USB-C PSU, latching motor-stop | External desk power box | No mains inside robot; never parallel USB & external power |
+| 1 | **Raspberry Pi 4 Model B** | Main computer (rotating torso) | Vertical on `Pi4FanCarrier` (`58×49 mm` asymmetric M2.5 holes) |
+| 1 | **Official Pi 4 Case Fan Kit** (`25×25` fan + `18×18×10` heatsink) | Pi 4 active cooling | Bare fan in `NativeFanShroud` (no Pi plastic lid) |
+| 1 | **Mean Well GST60A12-P1J** (`12 V / 5 A`, 60 W) | **Single external desk wall brick** | One barrel cable (`5.5×2.1 mm`) into rear foot panel |
+| 1 | **Pololu D36V28F5** (`5.0 V / 3.2 A` fixed buck, `#3782`) | **Buck 1:** Pi 4 logic rail | Seated in `LowerBoardTray` lower-left cradle (`-120°`) |
+| 1 | **Pololu D36V50F6** (`6.0 V / 5.5 A` fixed buck, `#4092`) | **Buck 2:** Servo power rail (behind E-stop + `5 A` fuse) | Seated in `LowerBoardTray` lower-right cradle (`-120°`) |
+| 7 | **FEETECH SCS0009** (`6 V / 2.3 kg·cm`) + stock POM cross horns | `6×` Stewart head (`25 mm` arms) + `1×` body yaw (`±60°`) | Unified SC/SCS bus; `28.50 mm` M2 ear pitch on all 7 |
+| 1 | **Waveshare Bus Servo Adapter (A)** (`42×33 mm`) | Unified USB-to-TTL bus controller | Upper `37×28 mm` M2.5 standoffs on `LowerBoardTray` |
+| 1 | **8-Port `5264-3P` Passive Servo Bus Hub** (`~44×21×14 mm`) | Fans out Waveshare Port 2 to all `6×` head SCS0009 | Seated in `ServoHubMount` (`-35°`); all 6 stock `15 cm` leads reach! |
+| 2 | **Adafruit Mini 8×8 Blue LED Matrix w/ I2C Backpack (`ADA959`)** | Direct Pi 4 `I2C1` animated blue eyes (`0x70` / `0x71`) | `20×20` matrix + `20×28×4` HT16K33 backpack (`12×22` M2 holes) — **zero Pico 2 / DIP / MAX7219!** |
+| 1 | **Original Raspberry Pi Camera Module rev 1.3** (OV5647) + `30 cm` CSI FFC | Head chin camera (`9.46 mm` true lens offset) | Seated in `ParametricHeadFront` + `CameraBackRetainer` |
+| 1 | **Seeed Studio ReSpeaker Lite** (`SKU 107990273`, XMOS XU316, `35×86 mm`) | Far-field 2-mic AEC/NS/AGC + onboard `5 W` speaker amp | Edge-clamped in front half of `ParametricFoot` (`AudioEdgeClampL/R`) |
+| 1 | **Visaton FRS 5 X, 8 Ω** (art. `2235`) + `JST-PH 2.0` 2-pin pigtail | Front-facing torso speaker | Bolted into `NativeSpeakerCradle` (`60 mm` M4 lugs) |
+| 1 | **Thin-Section Ball Bearing `6817-2RS`** (`85 × 110 × 13 mm`) | Body rotation platform bearing | Seated between `ParametricFoot` & `ParametricBodyLower` |
+| 6 | **`85.00 mm` M3 Ball-End Link Rods** (`Ø8.0 mm` ball, `Ø3.0 mm` bore) | 6-DOF Stewart linkage rods | Exact `85.00 mm` C-to-C (+ `2 mm` M3 spacer if ball width `< 8.25 mm`) |
+| 1 set | **Rear Foot Panel & Safety Hardware** | `5.5×2.1 mm` DC jack (`≥6 A`), main rocker switch, latching E-stop + `5 A` fuse, `5 mm` LED + `330 Ω`, optional debug USB-C | Stationary rear flat of `ParametricFoot` |
 
 ### B. Fastener Summary
 | Size | Qty | Where Used |
@@ -60,187 +62,173 @@
 | **M3 × 18 mm** + M3 hex nuts | 6 | Upper Stewart ball joints → `NativeNeckCarrier` |
 | **M4 × 12 mm** + M4 hex nuts | 2 | Visaton FRS 5 X speaker lugs → `NativeSpeakerCradle` |
 | **M2.5 × 16 mm** + M2.5 hex nuts | 3 | `FixedTurnHub` → `ParametricFoot` bearing core |
-| **M2.5 × 10 mm** + M2.5 hex nuts | 15 | `BearingClip` (3), `BearingCarrierRiser` bottom (3) & top (3), `YawMotorCassette` (2), `HeadRear`/`HeadTray` → `NeckCarrier` (4) |
-| **M2.5 × 8 mm** + M2.5 hex nuts | 20 | `AudioEdgeClamp` (4), `Pi4FanCarrier` (4), `NativeTricap` (6), `NativeSpeakerCradle` (2), `BodyLower↔BodyUpper` seam (4) |
+| **M2.5 × 10 mm** + M2.5 hex nuts | 15 | `BearingClip` (3), `BearingCarrierRiser` bottom (3) & top (3), `YawMotorCassette` (2), `HeadRear` → `NeckCarrier` (4) |
+| **M2.5 × 8 mm** + M2.5 hex nuts | 24 | `AudioEdgeClampL/R` (2), `Pi4FanCarrier` (4 + 2), `LowerBoardTray` (2 + 4), `ServoHubMount` (2), `NativeTricap` (6), `NativeSpeakerCradle` (2) |
 | **M2.5 × 6 mm** (countersunk) | 2 | `ParametricHeadFront` → `ParametricHeadRear` underside seam |
 | **M2 × 12 mm / M2 × 10 mm** | 8 | `ParametricGlasses` & `MatrixCassette` → `ParametricHeadFront` |
-| **M2 × 8 mm** + M2 nuts | 7 | `SCS0009` ears (2), POM horn arm coupling + washer (1), `MatrixBackRetainer` (4) |
-| **M2 × 6 mm** | 6 | `Pico 2` → `HeadElectronicsTray` (4), `CameraBackRetainer` (2) |
-| **M2 × 4 mm** | 1 | `SCS0009` central output shaft screw (supplied with servo) |
+| **M2 × 8 mm** + M2 nuts | 19 | `6×` Head SCS0009 ears (12), Yaw SCS0009 ears (2), POM horn arm coupling + washer (1), `MatrixBackRetainer` (4) |
+| **M2 × 6 mm** | 2 | `CameraBackRetainer` (2) |
+| **M2 × 4 mm** | 7 | `7×` SCS0009 central output shaft screws (supplied with servos) |
 
-### C. Complete 3D-Printed Parts BOM (33 STLs — All Fit Prusa CORE One+)
+### C. Complete 3D-Printed Parts BOM (`31` STLs — All Fit Prusa CORE One+)
 
 | STL File | Assembly Step | Material | Printed Size (X × Y × Z mm) | Solid Volume |
 |---|---|---|---|---:|
-| `../cad/stl/ParametricFoot.stl` | Step 02 | PETG | 136.8 × 151.2 × 23.5 | 80.72 cm³ |
-| `../cad/stl/ParametricBodyLower.stl` | Step 03 | PETG | 184.5 × 187.2 × 68.0 | 142.93 cm³ |
-| `../cad/stl/ParametricBodyUpper.stl` | Step 07 | PLA/PETG | 185.0 × 187.3 × 132.0 | 154.80 cm³ |
-| `../cad/stl/ParametricHeadRear.stl` | Step 10 | PLA/PETG | 86.4 × 181.7 × 114.9 | 122.88 cm³ |
-| `../cad/stl/ParametricHeadFront.stl` | Step 09 | PLA/PETG | 28.2 × 181.1 × 114.4 | 62.52 cm³ |
-| `../cad/stl/ParametricGlasses.stl` | Step 09 | PLA/PETG | 5.2 × 131.0 × 59.0 | 9.04 cm³ |
-| `../cad/stl/EyeBezelLeft.stl` | Step 09 | PLA | 3.0 × 47.5 × 47.5 | 4.07 cm³ |
-| `../cad/stl/EyeDiffuserLeft.stl` | Step 09 | Translucent PLA/PETG | 0.8 × 46.4 × 46.5 | 1.36 cm³ |
-| `../cad/stl/MatrixLeftCassette.stl` | Step 09 | PETG | 7.4 × 58.0 × 58.0 | 6.27 cm³ |
-| `../cad/stl/MatrixLeftBackRetainer.stl` | Step 09 | PETG | 12.1 × 38.8 × 36.0 | 3.89 cm³ |
-| `../cad/stl/EyeBezelRight.stl` | Step 09 | PLA | 3.0 × 35.5 × 35.5 | 1.72 cm³ |
-| `../cad/stl/EyeDiffuserRight.stl` | Step 09 | Translucent PLA/PETG | 0.8 × 34.5 × 34.5 | 0.75 cm³ |
-| `../cad/stl/MatrixRightCassette.stl` | Step 09 | PETG | 7.4 × 45.9 × 46.0 | 3.92 cm³ |
-| `../cad/stl/MatrixRightBackRetainer.stl` | Step 09 | PETG | 12.1 × 38.8 × 36.0 | 3.89 cm³ |
-| `../cad/stl/CameraBackRetainer.stl` | Step 09 | PETG | 2.2 × 31.0 × 18.0 | 0.97 cm³ |
-| `../cad/stl/AudioEdgeClamp1.stl` | Step 02 | PETG | 10.0 × 8.5 × 2.2 | 0.10 cm³ |
-| `../cad/stl/AudioEdgeClamp2.stl` | Step 02 | PETG | 8.5 × 10.0 × 2.2 | 0.10 cm³ |
-| `../cad/stl/AudioEdgeClamp3.stl` | Step 02 | PETG | 9.4 × 10.4 × 2.2 | 0.10 cm³ |
-| `../cad/stl/AudioEdgeClamp4.stl` | Step 02 | PETG | 10.4 × 9.4 × 2.2 | 0.10 cm³ |
+| `../cad/stl/ParametricFoot.stl` | Step 02 | PETG | 142.8 × 151.2 × 22.8 | 77.66 cm³ |
+| `../cad/stl/AudioEdgeClampL.stl` | Step 02 | PETG | 8.0 × 10.5 × 2.2 | 0.17 cm³ |
+| `../cad/stl/AudioEdgeClampR.stl` | Step 02 | PETG | 8.0 × 10.5 × 2.2 | 0.17 cm³ |
+| `../cad/stl/ParametricBodyLower.stl` | Step 03 | PETG | 184.9 × 187.4 × 74.3 | 152.14 cm³ |
 | `../cad/stl/FixedTurnHub.stl` | Step 03 | PETG | 89.8 × 89.8 × 9.6 | 28.17 cm³ |
 | `../cad/stl/BearingClip0.stl` | Step 03 | PETG | 8.0 × 10.0 × 2.4 | 0.17 cm³ |
-| `../cad/stl/BearingClip120.stl` | Step 03 | PETG | 11.2 × 10.5 × 2.4 | 0.17 cm³ |
-| `../cad/stl/BearingClip240.stl` | Step 03 | PETG | 11.2 × 10.5 × 2.4 | 0.17 cm³ |
-| `../cad/stl/BearingCarrierRiser.stl` | Step 04 | PETG | 124.8 × 132.0 × 37.2 | 33.29 cm³ |
+| `../cad/stl/BearingClip120.stl` | Step 03 | PETG | 12.7 × 11.9 × 2.4 | 0.17 cm³ |
+| `../cad/stl/BearingClip240.stl` | Step 03 | PETG | 12.7 × 11.9 × 2.4 | 0.17 cm³ |
+| `../cad/stl/BearingCarrierRiser.stl` | Step 04 | PETG | 141.9 × 135.7 × 42.2 | 34.14 cm³ |
 | `../cad/stl/YawMotorCassette.stl` | Step 04 | PETG | 106.0 × 17.6 × 10.1 | 6.08 cm³ |
-| `../cad/stl/NativeMainplate.stl` | Step 06 | PETG | 139.5 × 149.3 × 26.3 | 47.55 cm³ |
-| `../cad/stl/NativeTricap.stl` | Step 06 | PETG | 129.3 × 149.3 × 27.8 | 32.28 cm³ |
-| `../cad/stl/NativeNeckCarrier.stl` | Step 08 | PETG | 50.3 × 103.4 × 28.4 | 36.84 cm³ |
+| `../cad/stl/Pi4FanCarrier.stl` | Step 05 | PETG | 61.1 × 47.5 × 69.9 | 12.75 cm³ |
+| `../cad/stl/NativeFanShroud.stl` | Step 05 | PETG | 45.2 × 39.4 × 58.7 | 6.16 cm³ |
+| `../cad/stl/LowerBoardTray.stl` | Step 05 | PETG | 52.7 × 43.8 × 72.0 | 16.87 cm³ |
+| `../cad/stl/ServoHubMount.stl` | Step 05 | PETG | 43.0 × 50.8 × 39.4 | 10.22 cm³ |
+| `../cad/stl/NativeMainplate.stl` | Step 06 | PETG | 139.6 × 144.0 × 32.1 | 37.53 cm³ |
+| `../cad/stl/NativeTricap.stl` | Step 06 | PETG | 124.7 × 144.0 × 17.1 | 18.21 cm³ |
 | `../cad/stl/NativeSpeakerCradle.stl` | Step 06 | PETG | 26.0 × 54.0 × 75.0 | 9.75 cm³ |
-| `../cad/stl/Pi4FanCarrier.stl` | Step 05 | PETG | 60.4 × 45.5 × 69.9 | 13.22 cm³ |
-| `../cad/stl/NativeFanShroud.stl` | Step 05 | PETG | 43.7 × 37.6 × 50.6 | 6.16 cm³ |
-| `../cad/stl/LowerBoardTray.stl` | Step 05 | PETG | 59.2 × 48.0 × 72.0 | 18.39 cm³ |
-| `../cad/stl/HeadElectronicsTray.stl` | Step 10 | PETG | 15.0 × 64.0 × 58.0 | 13.01 cm³ |
+| `../cad/stl/ParametricBodyUpper.stl` | Step 07 | PLA/PETG | 230.6 × 230.5 × 152.3 | 154.76 cm³ |
+| `../cad/stl/NativeNeckCarrier.stl` | Step 08 | PETG | 50.3 × 103.4 × 28.4 | 36.84 cm³ |
+| `../cad/stl/ParametricHeadFront.stl` | Step 09 | PLA/PETG | 40.7 × 182.1 × 115.6 | 62.27 cm³ |
+| `../cad/stl/ParametricGlasses.stl` | Step 09 | PLA/PETG | 5.2 × 131.0 × 59.0 | 9.04 cm³ |
+| `../cad/stl/EyeBezelLeft.stl` | Step 09 | PLA | 3.0 × 47.5 × 47.5 | 4.07 cm³ |
+| `../cad/stl/EyeDiffuserLeft.stl` | Step 09 | Translucent PLA/PETG | 0.8 × 46.5 × 46.5 | 1.36 cm³ |
+| `../cad/stl/MatrixLeftCassette.stl` | Step 09 | PETG | 6.2 × 56.8 × 56.8 | 5.74 cm³ |
+| `../cad/stl/MatrixLeftBackRetainer.stl` | Step 09 | PETG | 6.2 × 32.0 × 30.0 | 2.07 cm³ |
+| `../cad/stl/EyeBezelRight.stl` | Step 09 | PLA | 3.0 × 35.5 × 35.5 | 1.72 cm³ |
+| `../cad/stl/EyeDiffuserRight.stl` | Step 09 | Translucent PLA/PETG | 0.8 × 34.5 × 34.5 | 0.75 cm³ |
+| `../cad/stl/MatrixRightCassette.stl` | Step 09 | PETG | 6.2 × 44.8 × 44.8 | 3.44 cm³ |
+| `../cad/stl/MatrixRightBackRetainer.stl` | Step 09 | PETG | 6.2 × 32.0 × 30.0 | 2.07 cm³ |
+| `../cad/stl/CameraBackRetainer.stl` | Step 09 | PETG | 2.2 × 31.0 × 18.0 | 0.97 cm³ |
+| `../cad/stl/ParametricHeadRear.stl` | Step 10 | PLA/PETG | 98.7 × 182.1 × 115.6 | 122.88 cm³ |
 
-**Total solid volume:** `845.4 cm³` (`33` watertight manifold STLs; complete solid STEP at `outputs/cad/reachy-mini-printable.step`).
+**Total solid volume:** **`818.5 cm³`** (`31` watertight manifold STLs; complete solid STEP at `outputs/cad/reachy-mini-printable.step`).
 
 ---
 
 ## 3. Step-by-Step Assembly Instructions
 
-### Step 1 — Print Verification & Subassembly Prep
+### Step 1 — Print Verification & Servo ID Pre-Config
 ![Step 01 — Overview](images/step01_overview.png)
-1. Print all `33` STLs from `outputs/cad/stl/` and clean any support material from internal registration lips and captive hex nut slots.
-2. Pre-seat all captive M2.5 and M3 hex nuts into their pockets (`ParametricFoot`, `ParametricBodyLower`, `BearingCarrierRiser`, `NativeTricap`, `NativeNeckCarrier`, `Pi4FanCarrier`) before beginning assembly—verify each screw threads smoothly without cross-threading.
-3. **Pre-configure servo IDs on the bench** before installation: assign unique IDs `1–6` to the six XL330 head motors (via U2D2) and center the **FEETECH SCS0009** yaw servo to `0°` (via Waveshare Bus Servo Adapter A).
+1. Print all `31` STLs from `outputs/cad/stl/` and clean any support material from internal registration lips and captive hex nut slots.
+2. Pre-seat all captive M2.5 and M3 hex nuts into their pockets (`ParametricFoot`, `ParametricBodyLower`, `BearingCarrierRiser`, `NativeNeckCarrier`, `Pi4FanCarrier`).
+3. **Pre-configure ALL 7 FEETECH SCS0009 servo IDs on the bench** (connect one at a time to **Waveshare Bus Servo Adapter A** powered at `6.0 V`): assign IDs **`1–6`** to the 6 head servos and ID **`7`** to the body yaw servo, and center every servo to its neutral midpoint (`512`).
+4. Solder both **Adafruit 959** blue 8×8 matrices onto their HT16K33 I2C backpacks; **bridge jumper `A0`** on the **right-eye** backpack so Left = `0x70` and Right = `0x71`.
 
 ---
 
-### Step 2 — Stationary Foot, Rear Interface & ReSpeaker Lite (XMOS XU316, 35×86 mm, ~€24.76) Audio Deck
+### Step 2 — Stationary Foot, Rear Interface & Seeed ReSpeaker Lite
 ![Step 02 — Stationary Foot & Audio Deck](images/step02_foot_audio.png)
 
-**Parts:** `ParametricFoot`, `AudioEdgeClamp1–4`, `HW_ReSpeaker_XVF3800` (no-XIAO), Rear panel USB-C / DC jack / power switch / status LED, `4× M2.5×8` screws + `4× M2.5` captive nuts.
+**Parts:** `ParametricFoot`, `AudioEdgeClampL/R`, `Seeed ReSpeaker Lite (107990273)`, Rear panel `5.5×2.1` DC jack / main rocker switch / `5 mm` status LED (+ `330 Ω`) / optional USB-C, `2× M2.5×8` screws + captive nuts.
 
-1. Install the **USB-C bulkhead**, **rated DC power jack**, **on/off switch**, and **5 mm status LED** into the flat rear panel of `ParametricFoot`. Connect their internal leads with generous slack to route upward through the central bore.
-2. Seat the **4× M2.5 captive nuts** into the perimeter clamp pads inside `ParametricFoot`.
-3. Drop the **ReSpeaker Lite (XMOS XU316, 35×86 mm, ~€24.76)** (component side down, 4 MEMS microphones facing **up**) into the foot cavity—shifted `+6.5 mm` forward toward the front skirt so the rear interface connectors have full plug clearance. Confirm the 4 MEMS microphones align with the 4 radial acoustic slots around the foot perimeter (`45°, 135°, 225°, 315°`).
-4. Pre-plug the short flexible USB-C data cable and 2-pin speaker lead into the underside of the XVF3800, routing both cables toward the center.
-5. Secure the board perimeter using `AudioEdgeClamp1–4` and `4× M2.5×8` screws—snug gently without flexing the PCB.
+1. Install the **DC `5.5×2.1 mm` panel socket**, **main rocker switch**, **status LED**, and optional debug USB-C into the flat rear panel of `ParametricFoot`. Wire `12 V` through the main rocker switch with `18 AWG` silicone leads routed up through the center bore.
+2. Seat the **Seeed ReSpeaker Lite** (`35 × 86 mm`) into the front half of `ParametricFoot`, with its two digital MEMS microphones facing forward toward the `±30°` front acoustic slots.
+3. Pre-plug a flexible **USB-C data cable** and a **2-pin `JST-PH 2.0` speaker pigtail** into ReSpeaker Lite, routing both toward the central hub bore.
+4. Secure both ends of the PCB cleanly using `AudioEdgeClampL` and `AudioEdgeClampR` (`2× M2.5×8` screws).
 
 ---
 
 ### Step 3 — Bearing Platform, FixedTurnHub & Lower Rotating Body
 ![Step 03 — Bearing Base & Lower Body](images/step03_bearing_base.png)
 
-**Parts:** `85×110×13` (`61817/6817`) bearing, `FixedTurnHub`, `ParametricBodyLower`, `BearingClip0/120/240`, `3× M2.5×16` + `3× M2.5` nuts, `3× M2.5×10` screws.
+**Parts:** `6817-2RS` (`85×110×13 mm`) bearing, `FixedTurnHub`, `ParametricBodyLower`, `BearingClip0/120/240`, `3× M2.5×16` + nuts, `3× M2.5×10` screws.
 
-1. Press the **85×110×13 thin-section bearing** squarely onto the `Ø84.9 mm` stationary inner-race collar of `ParametricFoot` until it seats cleanly on the axial land (`Z = 16.8 mm`).
-2. Route the stationary power, USB-C, ReSpeaker USB, and speaker wires upward through the open twin channels of `FixedTurnHub`.
-3. Place `FixedTurnHub` onto the top of the bearing inner race, aligning its 3 bolt bosses (`0°, 120°, 240°`) with the captive M2.5 nuts in `ParametricFoot`, and tighten `3× M2.5×16` screws evenly to clamp the inner race.
-4. Lower `ParametricBodyLower` over the bearing outer race (`Ø110.3 mm` pocket), orienting its underside stop lug (`0°` front) squarely between the two `±62°` hard-stop sectors on `ParametricFoot`.
-5. Attach `BearingClip0`, `BearingClip120`, and `BearingClip240` underneath the bearing pocket using `3× M2.5×10` screws to retain the outer race axially.
-6. **Check:** Spin `ParametricBodyLower` gently by hand—verify smooth low-friction rotation across the full `±60°` (`120°` total) sweep and crisp positive contact against both hard stops without rubbing `ParametricFoot`.
+1. Press the **`85×110×13` thin-section bearing** squarely onto the `Ø84.9 mm` stationary inner-race collar of `ParametricFoot`.
+2. Route the `12 V` power pair, ReSpeaker USB-C lead, and 2-pin speaker lead upward through the open twin channels of `FixedTurnHub`, then bolt `FixedTurnHub` onto `ParametricFoot` (`3× M2.5×16` screws + captive nuts).
+3. Lower `ParametricBodyLower` (with its 360°-sealed underside floor) over the bearing outer race (`Ø110.3 mm`), aligning its hidden underside stop lug (`0°` front) squarely between the two `±62°` hard-stop sectors inside `ParametricFoot`.
+4. Install `BearingClip0`, `BearingClip120`, and `BearingClip240` (`3× M2.5×10` screws) to capture the outer race axially, and hand-test smooth `±60°` rotation.
 
 ---
 
 ### Step 4 — BearingCarrierRiser & FEETECH SCS0009 Yaw Drive
 ![Step 04 — Riser & SCS0009 Yaw Drive](images/step04_yaw_drive.png)
 
-**Parts:** `BearingCarrierRiser`, `YawMotorCassette`, `FEETECH SCS0009`, trimmed stock POM cross horn, `3× M2.5×10` + nuts, `2× M2.5×10` + nuts, `2× M2×8` + nuts, `1× M2×4` shaft screw, `1× M2×8` + washer + nut.
+**Parts:** `BearingCarrierRiser`, `YawMotorCassette`, `FEETECH SCS0009` (ID `7`), trimmed stock POM cross horn, `3× M2.5×10` + nuts, `2× M2.5×10` + nuts, `2× M2×8` + nuts, `1× M2×4` shaft screw, `1× M2×8` + washer + nut.
 
-1. Bolt `BearingCarrierRiser` to the 3 lower mounting bosses inside `ParametricBodyLower` (`0°, 120°, 240°`) using `3× M2.5×10` screws and captive M2.5 nuts.
-2. **Prepare the SCS0009 POM horn** (following the Pollen AmazingHand method): trim the included stock cross horn cleanly to a single drive arm and ream/tap the `R = 5.0 mm` hole for `M2` hardware. **Do not 3D-print the fine 20T spline.**
-3. With the **FEETECH SCS0009** electrically centered (`0°`), mount it shaft-down into `YawMotorCassette` using `2× M2×8` screws and M2 nuts.
-4. Attach the trimmed POM horn to the SCS0009 output shaft with the supplied `M2×4` center screw, aligning the arm along `-X` (`(-5, 0)`).
-5. Lower `YawMotorCassette` onto the `X = ±48 mm` pads of `BearingCarrierRiser`, align the POM horn's `R = 5.0 mm` hole over the `FixedTurnHub` anchor bore at `(-5, 0)`, secure the horn coupling (`M2×8` + `0.3 mm` washer + M2 nut), and bolt `YawMotorCassette` down with `2× M2.5×10` screws.
-6. Leave a loose **S-shaped cable service loop** (`±60°` slack) for all wires crossing from `FixedTurnHub` up into the rotating lower bay.
+1. Bolt `BearingCarrierRiser` to the 3 lower bosses of `ParametricBodyLower` (`0°, 120°, 240°`) using `3× M2.5×10` screws.
+2. Trim the stock POM cross horn (Pollen AmazingHand method) to a single arm and fit an `M2` hole at `R = 5.0 mm` (**never 3D-print the 20T spline**).
+3. With **SCS0009 ID `7`** centered, bolt it shaft-down into `YawMotorCassette` (`2× M2×8` ear bolts), attach the POM horn (`M2×4`), couple the arm to `FixedTurnHub` at `(-5, 0)` (`M2×8` + washer + nut), and bolt `YawMotorCassette` down (`2× M2.5×10`).
+4. Leave a loose **S-shaped `±60°` service loop** in the wires crossing through `FixedTurnHub`.
 
 ---
 
-### Step 5 — Rotating Body Electronics (Pi 4, Case Fan, U2D2 & Servo Adapter)
+### Step 5 — Rotating Body Electronics (Pi 4, Fan, Dual Bucks, Servo Adapter & 8-Port Hub)
 ![Step 05 — Rotating Body Electronics](images/step05_body_electronics.png)
 
-**Parts:** `Pi4FanCarrier`, `NativeFanShroud`, `LowerBoardTray`, `Raspberry Pi 4`, `18×18×10` heatsink, `Official 25×25 Case Fan`, `Waveshare Bus Servo Adapter (A) (~€5.75, unified bus for all 7 SCS0009 servos)`, `Waveshare Bus Servo Adapter (A)`, `4× M2.5×8` + nuts, `4× M2.5×8` riser bolts, `2× M2×10` shroud screws.
+**Parts:** `Pi4FanCarrier`, `NativeFanShroud`, `LowerBoardTray`, `ServoHubMount`, `Raspberry Pi 4`, `18×18×10` heatsink, `Official 25×25 Case Fan`, `Waveshare Bus Servo Adapter (A)`, `Pololu D36V28F5 (5 V 3.2 A)`, `Pololu D36V50F6 (6 V 5.5 A)`, `8-Port 5264-3P Servo Hub`.
 
-1. Apply the thermal pad and press the **`18×18×10 mm` heatsink** firmly onto the Raspberry Pi 4 SoC.
-2. Mount the **Raspberry Pi 4** vertically onto `Pi4FanCarrier`'s 4 M2.5 standoffs (ports & heatsink facing **inward**, microSD accessible, USB-C at the lower edge) using `4× M2.5×8` screws and captive M2.5 nuts.
-3. Slide the bare **`25×25` Official Case Fan** (removed from its plastic Pi lid) into `NativeFanShroud` (airflow blowing toward the heatsink/rear vents) and bolt `NativeFanShroud` to the two top tabs of `Pi4FanCarrier` (`2× M2×10` screws).
-4. Bolt the assembled `Pi4FanCarrier` onto the `+120°` lower pad of `BearingCarrierRiser` (`2× M2.5×8` screws).
-5. Seat the **Waveshare Bus Servo Adapter (A) (~€5.75, unified bus for all 7 SCS0009 servos)** into the lower shelf of `LowerBoardTray` and mount the **Waveshare Bus Servo Adapter (A)** onto the upper standoffs (`4× M2.5` screws). Bolt `LowerBoardTray` onto the `-120°` lower pad of `BearingCarrierRiser` (`2× M2.5×8` screws).
-6. Connect short flexible USB leads from the Pi 4 USB-A ports to the **U2D2**, **Waveshare Bus Servo Adapter (A)**, and **ReSpeaker Lite (XMOS XU316, 35×86 mm, ~€24.76)** (keeping one USB-A port free for the head Pico 2), connect the fan leads to Pi GPIO, and wire the `5 V` body-yaw power branch to the Waveshare Adapter & SCS0009.
+1. Apply the heatsink to Pi 4, bolt Pi 4 onto `Pi4FanCarrier`'s asymmetric `58 × 49 mm` M2.5 standoffs (`4× M2.5×8`, ports facing inward), slide the bare `25×25` Case Fan into `NativeFanShroud`, attach shroud to `Pi4FanCarrier`, and bolt the assembly onto `BearingCarrierRiser`'s `+120°` pad (`2× M2.5×8`).
+2. On `LowerBoardTray` (`-120°`):
+   - Bolt **Waveshare Bus Servo Adapter (A)** onto the top `37 × 28 mm` M2.5 standoffs.
+   - Slide **Buck 1 (`Pololu D36V28F5`, `5.0 V / 3.2 A`)** into the lower-left cradle and **Buck 2 (`Pololu D36V50F6`, `6.0 V / 5.5 A`)** into the lower-right cradle.
+   - Bolt `LowerBoardTray` onto `BearingCarrierRiser`'s `-120°` pad (`2× M2.5×8`).
+3. Slide the **8-Port `5264-3P` Passive Servo Hub** into `ServoHubMount` and bolt `ServoHubMount` onto `BearingCarrierRiser`'s `-35°` pad (`2× M2.5×8`).
+4. Wire power & USB inside the torso:
+   - `12 V` (from rear main switch) → **Buck 1 `VIN`** (`5.0 V` out → Pi 4 `USB-C` power pigtail) AND via **latching E-stop + `5 A` inline fuse** → **Buck 2 `VIN`** (`6.0 V` out → Waveshare Adapter green screw terminal).
+   - Pi 4 `USB-A #1` → Waveshare Adapter `USB-C`; Pi 4 `USB-A #2` → ReSpeaker Lite `USB-C` (**2× USB-A ports stay free!**).
+   - Waveshare Adapter `Port 1` → Yaw SCS0009 (ID `7`); Waveshare Adapter `Port 2` → **8-Port Hub `Port 1`**.
+   - Pi 4 `GPIO 4 / 8 / 9` (`5 V / GPIO14 / GND`) → Case Fan.
 
 ---
 
 ### Step 6 — 6-Actuator Stewart Motor Cage & Visaton Speaker
 ![Step 06 — Stewart Motor Cage & Speaker](images/step06_stewart_cage_speaker.png)
 
-**Parts:** `NativeMainplate`, `NativeTricap`, `NativeSpeakerCradle`, `6× FEETECH SCS0009 (~€10.90 EU, compact 25 mm crank arms)` motors + horns/arms, `Visaton FRS 5 X` speaker, `3× M2.5×10` + nuts, `6× M2.5×8`, `2× M2.5×8`, `2× M4×12` + M4 nuts.
+**Parts:** `NativeMainplate`, `NativeTricap`, `NativeSpeakerCradle`, `6× FEETECH SCS0009` (IDs `1–6`) + compact `25 mm` crank arms, `Visaton FRS 5 X`, `3× M2.5×10`, `12× M2×8` ear bolts, `6× M2.5×8`, `2× M4×12` + nuts.
 
-1. Bolt `NativeMainplate` onto the 3 top mounting ears of `BearingCarrierRiser` (`0°, 150°, -150°`) using `3× M2.5×10` screws and captive M2.5 nuts—verify the `120°` radial notch clears `NativeFanShroud`.
-2. Seat all **6× FEETECH SCS0009 (~€10.90 EU, compact 25 mm crank arms)** motors into the 3 paired capture slots (`180°, +60°, -60°`), routing each motor's 3-pin TTL daisy-chain cable cleanly out through the side wire slots toward the U2D2 and the regulated `5 V` head-motor power branch.
-3. Lower `NativeTricap` over the top of all 6 motors (verifying the open arm relief windows face inward) and fasten with `6× M2.5×8` screws.
-4. Attach the 6 Stewart servo horns & crank arms (`mp01062_stewart_arm_3`) at their calibrated neutral zero angles, checking free swing with zero arm-to-Tricap contact.
-5. Mount the **Visaton FRS 5 X** speaker into `NativeSpeakerCradle` (cone facing **`+X` front**) using `2× M4×12` screws and captive M4 nuts, connect its 2-pin speaker wire to the ReSpeaker amplifier output, and bolt `NativeSpeakerCradle` to the front ears of `NativeTricap` (`2× M2.5×8` screws).
+1. Bolt `NativeMainplate` onto the 3 top ears of `BearingCarrierRiser` (`0°, 150°, -150°`) using `3× M2.5×10` screws.
+2. Insert all **6× FEETECH SCS0009** (IDs `1–6`) radially inward (`shaft facing center`), securing lower ears into `NativeMainplate` (`6× M2×8`), and plug all six stock `15 cm` `5264-3P` cables straight down into **Ports 2–7 of the 8-Port Servo Hub** (zero extensions required!).
+3. Lower `NativeTricap` over the 6 motors, fasten the upper ears (`6× M2×8`) and Tricap clamping bolts (`6× M2.5×8`), then attach the 6 crank arms at calibrated neutral zero.
+4. Bolt **Visaton FRS 5 X** into `NativeSpeakerCradle` (`2× M4×12` + nuts, cone facing `+X`), connect its `JST-PH 2.0` lead from ReSpeaker Lite, and mount `NativeSpeakerCradle` onto `NativeTricap` (`2× M2.5×8`).
 
 ---
 
 ### Step 7 — Upper Body Shell Closure & Head Harness Routing
 ![Step 07 — Upper Body Shell Closure](images/step07_body_upper.png)
 
-**Parts:** `ParametricBodyUpper`, `4× M2.5×8` seam screws (with captive nuts in `ParametricBodyLower`).
+**Parts:** `ParametricBodyUpper`, `4× M2.5×8` seam screws.
 
-1. Feed the three moving-head leads upward through the central Tricap opening before closing the shell:
-   - **15-pin CSI camera ribbon** (from Pi 4 CSI port, gently folded without sharp creases)
-   - **Flexible USB micro/C cable** (from Pi 4 USB-A to head Pico 2)
-   - **Regulated 5 V / GND twisted pair** (for the two MAX7219 LED matrices—never powered from Pico 3.3 V or GPIO!)
-2. Align `ParametricBodyUpper` so its front perforated speaker grille faces `+X` (directly in front of the Visaton speaker) and its 4 rear-side cooling vents align with the `+120°` Pi 4 / Case Fan bay.
-3. Slide `ParametricBodyUpper` cleanly down onto `ParametricBodyLower`'s interlocking registration step-lip until the seam sits flush all around, and fasten the 4 internal seam bosses (`30°, 150°, 210°, 330°`) with `4× M2.5×8` screws.
-4. *(Service tip: because all body electronics mount to the internal frame, you can lift `ParametricBodyUpper` straight off anytime for Pi 4 servicing without disconnecting any boards.)*
+1. Route **just 2 lightweight harnesses** upward through the central Tricap opening before closing the shell:
+   - **`30 cm` 15-pin CSI camera ribbon** (from Pi 4 CSI port)
+   - **4-wire thin `28 AWG` silicone I2C harness** (`3.3 V, GND, SDA, SCL` from Pi 4 GPIO pins `1, 6, 3, 5` for both Adafruit 959 eyes!)
+2. Align `ParametricBodyUpper`'s front speaker grille (`+X`) and rear cooling vents (`+120°`), seat flush onto `ParametricBodyLower`'s interlocking lip, and tighten the 4 seam screws.
 
 ---
 
 ### Step 8 — Stewart Linkages & NeckCarrier Assembly
 ![Step 08 — Stewart Linkages & NeckCarrier](images/step08_neck_linkages.png)
 
-**Parts:** `NativeNeckCarrier`, `6× 85 mm` Stewart link rods, `6×` lower ball joints, `6×` upper spherical ball inserts, `6× M3×18` screws + `6× M3` captive hex nuts.
+**Parts:** `NativeNeckCarrier`, `6× 85.00 mm` M3 ball-end link rods, `6× M3×18` screws + `6× M3` captive hex nuts (+ `2 mm` M3 washers if ball width `< 8.25 mm`).
 
-1. Insert all **6× M3 captive hex nuts** upward into the bottom-access hex nut slots of `NativeNeckCarrier`.
-2. Snap or thread the lower rod ends onto the 6 lower crank-arm ball joints (`stewart_link_ball`).
-3. Route the CSI ribbon, Pico USB cable, and 5 V eye power leads cleanly up through `NativeNeckCarrier`'s central `Ø22 mm` cable bore, leaving enough service-loop slack for full `±20°` pitch/roll/yaw head articulation.
-4. Seat all **6 upper spherical ball inserts** (`stewart_link_ball__2`) against the 3 paired flats of `NativeNeckCarrier` and fasten every joint with an **`M3×18` screw** threading cleanly into its captive M3 nut.
-5. **Check:** Move `NativeNeckCarrier` gently by hand through pitch, roll, yaw, and heave—confirm all 6 ball joints articulate smoothly without binding or pinching cables.
+1. Seat all `6× M3` captive hex nuts into `NativeNeckCarrier`.
+2. Connect the lower rod ends to the 6 crank arms, feed the CSI ribbon and 4-wire I2C harness cleanly through `NativeNeckCarrier`'s `Ø22 mm` central bore with articulation slack, and fasten all 6 upper ball joints (`6× M3×18`).
 
 ---
 
-### Step 9 — Head Front Optical Subassembly (Blue 8×8 Eyes & Pi Camera)
+### Step 9 — Head Front Optical Subassembly (Direct I2C Blue Eyes & Pi Camera)
 ![Step 09 — Head Optical Subassembly](images/step09_head_optics.png)
 
-**Parts:** `ParametricHeadFront`, `ParametricGlasses`, `EyeBezelLeft/Right`, `EyeDiffuserLeft/Right`, `MatrixLeft/RightCassette`, `MatrixLeft/RightBackRetainer`, `2× LuckyLight KWM-20882CBA` blue 8×8 matrices, `2× MAX7219` driver boards, `Pi Camera rev 1.3`, `CameraBackRetainer`, M2 screws.
+**Parts:** `ParametricHeadFront`, `ParametricGlasses`, `EyeBezelLeft/Right`, `EyeDiffuserLeft/Right`, `MatrixLeft/RightCassette`, `MatrixLeft/RightBackRetainer`, `2× Adafruit 959 Blue 8×8 I2C Matrices` (`0x70` left / `0x71` right), `Pi Camera rev 1.3`, `CameraBackRetainer`, M2 screws.
 
-1. Seat `ParametricGlasses` into the recessed front pocket of `ParametricHeadFront` and fasten from inside using `4× M2×12` screws into the backing rings.
-2. Press `EyeBezelLeft` and `EyeBezelRight` cleanly into the left (`Ø48 mm`) and right (`Ø36 mm`) apertures, followed by the `0.8 mm` translucent `EyeDiffuserLeft` and `EyeDiffuserRight` lenses flush behind the bezels.
-3. Insert each **LuckyLight KWM-20882CBA** blue 8×8 LED matrix into `MatrixLeftCassette` and `MatrixRightCassette` (note pin-1 orientation so left/right matrices match `firmware/eyes/max7219.py`!), and bolt both cassettes to the internal backing rings (`4× M2×10` screws).
-4. Fasten `MatrixLeftBackRetainer` and `MatrixRightBackRetainer` behind the cassettes (`4× M2×8` screws), letting the `2×8` matrix pins pass cleanly through the central cutout, then slide the two **MAX7219** driver PCBs into the rear retainer rails and wire each matrix + daisy-chain interconnect.
-5. Seat the **Original Pi Camera rev 1.3** into the chin guide pocket of `ParametricHeadFront` (lens centered in the front aperture), connect the 15-pin CSI ribbon cleanly through the lower FFC slot, and retain with `CameraBackRetainer` + `2× M2×6` screws.
+1. Fasten `ParametricGlasses` into `ParametricHeadFront` (`4× M2×12`), then seat `EyeBezelLeft/Right` and `0.8 mm` `EyeDiffuserLeft/Right`.
+2. Seat the two **Adafruit 959** assemblies (`20×20` front matrix + `20×28` I2C backpack behind) into `MatrixLeftCassette` and `MatrixRightCassette`, bolt cassettes to `ParametricHeadFront` (`4× M2×10`), and clamp behind with `MatrixLeftBackRetainer` & `MatrixRightBackRetainer` (`4× M2×8` — open rear windows expose the 4-pin I2C headers!).
+3. Daisy-chain the 4 thin I2C wires (`3.3 V, GND, SDA, SCL`) between the left (`0x70`) and right (`0x71`) backpacks.
+4. Seat **Pi Camera rev 1.3** into the chin guide pocket (`9.46 mm` lens offset matches aperture dead-center!), connect the CSI ribbon, and lock with `CameraBackRetainer` (`2× M2×6`).
 
 ---
 
-### Step 10 — Head Electronics Tray, Head Closure & First Bring-Up
-![Step 10 — Head Electronics & Final Closure](images/step10_head_final.png)
+### Step 10 — Head Closure & First Bring-Up
+![Step 10 — Head Final Closure](images/step10_head_final.png)
 
-**Parts:** `HeadElectronicsTray`, `ParametricHeadRear`, `Raspberry Pi Pico 2`, `74AHCT125` level shifter, `4× M2×6` screws, `4× M2.5×10` screws, `2× M2.5×6` countersunk seam screws.
+**Parts:** `ParametricHeadRear`, `4× M2.5×10` neck bolts, `2× M2.5×6` countersunk seam screws.
 
-1. Bolt the **Raspberry Pi Pico 2** onto the left vertical standoffs of `HeadElectronicsTray` (`4× M2×6` screws) and slide the **74AHCT125** logic translator into the right cradle.
-2. Wire the short head harness:
-   - Pico 2 SPI0 (`GPIO18 SCK`, `GPIO19 MOSI`, `GPIO17 CS`) → **74AHCT125** (`3.3 V → 5 V`) → Left (`near`) MAX7219 → Right (`far`) MAX7219.
-   - Regulated `5 V` / GND rail → both MAX7219 boards + 74AHCT125 `VCC` (verify `RSET` current limit before power-on!).
-   - Pi 4 USB cable → Pico 2 USB port (flashed with `firmware/eyes/main.py`, `max7219.py`, `eye_patterns.py`).
-3. Seat `HeadElectronicsTray` onto the rear posts of `NativeNeckCarrier`, lower `ParametricHeadRear` **flush** over `NativeNeckCarrier` (zero exposed stilts!), and secure with `4× M2.5×10` screws into the captive nuts.
-4. Connect the CSI ribbon and eye SPI leads cleanly inside the head cavity, slide `ParametricHeadFront` onto `ParametricHeadRear`'s continuous interlocking registration lip, and fasten the **2 hidden underside `M2.5×6` countersunk screws**.
+1. Lower `ParametricHeadRear` **flush** onto `NativeNeckCarrier`'s 4 posts (zero exposed stilts, empty rear cavity with effortless cable routing!) and bolt with `4× M2.5×10` screws.
+2. Plug the CSI ribbon and 4-wire I2C harness cleanly inside the head, slide `ParametricHeadFront` onto `ParametricHeadRear`'s interlocking lip, and fasten the **2 hidden underside `M2.5×6` countersunk screws**.
 
 ---
 
@@ -249,30 +237,30 @@
 ![Electrical & Signal Architecture](images/wiring-architecture.svg)
 
 ### Critical Electrical Safety Rules
-- **Never parallel power sources:** Pi 4 USB-C power (from the powered USB 3 Hub) and the two regulated `5.0 V` motor rails (Pololu D42V110F5) share **GND only**—never bridge their `+5 V` lines.
-- **Never power servos through U2D2 or Pi USB:** Six FEETECH SCS0009 (~€10.90 EU, compact 25 mm crank arms) servos can draw up to `~8.8 A` combined stall current; inject `5.0 V` Rail A directly at the servo power distribution bus.
-- **Never power MAX7219 LEDs from Pico 3.3 V or GPIO:** Supply both MAX7219 drivers and the 74AHCT125 `VCC` from a dedicated regulated `5 V` rail with local decoupling capacitors, and verify `RSET` current-setting resistors before power-on.
-- **Keep mains external:** Mean Well `12 V` PSU, USB-C PSU, latching hardware motor-stop, and fused Pololu regulators stay in an external ventilated desk power box.
+- **Single external `12 V` brick only:** Keep mains AC completely outside the robot (`Mean Well GST60A12-P1J`).
+- **Verify buck outputs before connecting loads:** Measure Buck 1 (`5.00 V ± 0.15 V`) and Buck 2 (`6.00 V ± 0.15 V`) with a multimeter before plugging in Pi 4 or the servo bus.
+- **Never bridge `5.0 V` and `6.0 V` outputs:** Buck 1 and Buck 2 share **GND only** — isolating them prevents servo acceleration spikes from browning out the Raspberry Pi 4.
+- **Never power servos from Pi USB:** All `7×` SCS0009 draw `6.0 V` exclusively from Buck 2 through the Waveshare Adapter (A) screw terminal & 8-Port Hub.
+- **3.3 V safe I2C eyes:** Power both Adafruit 959 backpacks from Pi 4 **`3.3 V` (Pin 1)** — zero level shifter required, 100% safe for Pi 4 GPIO, and soft kid-friendly brightness behind the `0.8 mm` diffusers.
 
 ### A. Raspberry Pi 4 Port & GPIO Map
 | Pi 4 Port / Pin | Connected To | Notes |
 |---|---|---|
-| **USB-C** | Rear Foot USB-C Bulkhead → Powered RPi USB 3 Hub | Data-capable cable (Pi logic power + Mac/PC service link) |
-| **USB-A #1** | Waveshare Bus Servo Adapter (A) (~€5.75, unified bus for all 7 SCS0009 servos) | Half-duplex TTL data bus for 6× FEETECH SCS0009 (~€10.90 EU, compact 25 mm crank arms) (IDs `1–6`) |
-| **USB-A #2** | Waveshare Bus Servo Adapter (A) | Dedicated FEETECH SC/SCS bus for SCS0009 body yaw |
-| **USB-A #3** | Seeed ReSpeaker Lite (XMOS XU316, 35×86 mm, ~€24.76) | Flexible USB cable through `FixedTurnHub` `±60°` S-loop |
-| **USB-A #4** | Raspberry Pi Pico 2 | Thin flexible USB cable through `NeckCarrier` `Ø22 mm` bore |
-| **CSI Port** | Original Pi Camera rev 1.3 (OV5647) | 15-pin CSI FFC ribbon routed smoothly through `NeckCarrier` |
-| **GPIO Pins 4 / 6 / 8** | Official Pi 4 Case Fan (Red / Black / Blue) | Pin 4 = `5 V`, Pin 6 = `GND`, Pin 8 = `GPIO14` (enable in `raspi-config`) |
+| **USB-C (Power)** | **Buck 1 (`Pololu D36V28F5`, `5.0 V / 3.2 A`)** | Short USB-C power pigtail (dedicated isolated logic rail) |
+| **USB-A #1** | **Waveshare Bus Servo Adapter (A)** (`USB-C`) | Unified 1 Mbps TTL bus for all `7×` FEETECH SCS0009 (IDs `1–7`) |
+| **USB-A #2** | **Seeed ReSpeaker Lite** (`USB-C`) | Flexible USB cable through `FixedTurnHub` `±60°` S-loop (audio + 5 V power) |
+| **USB-A #3 & #4** | **Free Spares** | Available for future expansion / debug |
+| **CSI Port** | **Pi Camera rev 1.3** (`30 cm` 15-pin FFC) | Routed cleanly through `NativeNeckCarrier` `Ø22 mm` bore |
+| **GPIO Pin 1 / 3 / 5 / 6** | **2× Adafruit 959 Blue 8×8 I2C Eyes** | `3.3 V` (Pin 1), `SDA1` (Pin 3), `SCL1` (Pin 5), `GND` (Pin 6) — `0x70` left, `0x71` right |
+| **GPIO Pin 4 / 8 / 9** | **Official Pi 4 Case Fan** | `5 V` (Pin 4), `GPIO14` (Pin 8), `GND` (Pin 9) — enable in `raspi-config` |
 
-### B. Moving Head Eye Wiring (`Pico 2 → 74AHCT125 → Dual MAX7219`)
-| Signal | Pico 2 (3.3 V) | 74AHCT125 Translator | Left MAX7219 (Near) | Right MAX7219 (Far) |
-|---|---|---|---|---|
-| **SPI Clock (SCK)** | `GPIO18` (Pin 24) | `1A → 1Y` (5 V) | `CLK` | `CLK` (shared) |
-| **SPI Data (MOSI)** | `GPIO19` (Pin 25) | `2A → 2Y` (5 V) | `DIN` | `DIN ←` Left `DOUT` (daisy-chained) |
-| **Chip Select (CS)** | `GPIO17` (Pin 22) | `3A → 3Y` (5 V) | `CS / LOAD` | `CS / LOAD` (shared) |
-| **Output Enable** | — | `1OE, 2OE, 3OE → GND` | — | — |
-| **Power & Ground** | USB `5 V` + `GND` | `VCC = 5 V`, `GND`, `0.1 µF` | Dedicated `5 V` + `GND` + caps | Dedicated `5 V` + `GND` + caps |
+### B. Moving Head I2C Eye Wiring (4 Thin Wires Total!)
+| Wire | Pi 4 Header Pin | Left Adafruit 959 (`0x70`) | Right Adafruit 959 (`0x71`, bridge `A0`) |
+|---|---|---|---|
+| **3.3 V Power** | Pin 1 (`3V3`) | `+` / `VCC` | `+` / `VCC` |
+| **Ground** | Pin 6 (`GND`) | `-` / `GND` | `-` / `GND` |
+| **I2C Data** | Pin 3 (`GPIO2 / SDA1`) | `D` / `SDA` | `D` / `SDA` |
+| **I2C Clock** | Pin 5 (`GPIO3 / SCL1`) | `C` / `SCL` | `C` / `SCL` |
 
 ---
 
@@ -280,14 +268,10 @@
 
 Complete every stage **before closing the outer shells**:
 
-1. **Cold Continuity & Power-Rail Trim (Motors & Pi Unplugged):** Verify zero shorts across `12 V`, `5 V Rail A`, `5 V Rail B`, and `GND`; verify common star `GND`. Power Mean Well `12 V` and confirm both Pololu `D42V110F5` outputs read `5.00 V ± 0.1 V`. Verify the latching hardware motor-stop cuts both motor rails cleanly to `0 V`.
-2. **Pi 4, Fan, USB-C Service & Camera:** Power Pi 4 via the powered USB 3 Hub. Confirm SSH/USB-C service access, enable `GPIO14` fan control in `raspi-config`, and verify `Pi Camera rev 1.3` image clarity (`rpicam-still -o test.jpg`).
-3. **Audio Loopback (ReSpeaker Lite (XMOS XU316, 35×86 mm, ~€24.76) + Visaton FRS 5 X):** Check `arecord -l` / `aplay -l`, play a test tone (`speaker-test -t sine -f 440 -c 1`), and record a 5 s clip (`arecord -d 5 test.wav`) through the 4 foot acoustic slots.
-4. **LED Eye Firmware Flash & Serial Test:** Flash official Pico 2 MicroPython UF2 and copy `firmware/eyes/main.py`, `eye_patterns.py`, `max7219.py`. Verify `5 V` on MAX7219/74AHCT125, `0 V` backfeed to Pico `3.3 V`, check `RSET` and current draw, then test JSON commands over USB serial:
-   ```json
-   {"version":1,"type":"eyes","expression":"curious","gaze":[-0.5,0],"brightness":2,"blink":true}
-   ```
-   Confirm `ready` / `accepted` replies, correct left/right pixel orientation, auto-blink (`3.5 s`), and `3 s` idle timeout.
-5. **Head Servo Bus (U2D2 + 6× FEETECH SCS0009 (~€10.90 EU, compact 25 mm crank arms)):** Connect one motor at a time to assign IDs `1–6`, zero all 6 horns before fitting arms/rods, then daisy-chain all 6 with low torque limit enabled first while monitoring Rail A voltage.
-6. **Yaw Servo & Drag Check (Waveshare Adapter A + FEETECH SCS0009):** Center SCS0009 at `0°` before bolting the trimmed POM horn to `FixedTurnHub`. Verify servo voltage stays `≥ 4.8 V` under load, confirm combined bearing + cable drag is `≤ 0.01916 N·m` (`~39 gf` at 50 mm lever for `2×` torque margin), and verify smooth `60°/s`, `90°/s²` sweeps within `±60°`.
-7. **20-Minute Integrated Thermal & Safety Soak:** Run camera, audio, eyes, and gentle combined head/body motion simultaneously; check Pi CPU, Pololu regulator, and servo temperatures, cable slack at extreme poses, hardware motor-stop cut, and safe Pi shutdown.
+1. **Cold Continuity & Dual-Buck Trim (Pi 4 & Servos Unplugged):** Confirm zero shorts across `12 V`, `5 V`, `6 V`, and `GND`. Power `Mean Well GST60A12-P1J` (`12 V`) and verify **Buck 1 = `5.00 V ± 0.15 V`** and **Buck 2 = `6.00 V ± 0.15 V`**. Verify the **latching E-stop** drops Buck 2 cleanly to `0 V` while Buck 1 stays steady at `5.0 V`.
+2. **Pi 4, Fan & Camera:** Connect Buck 1 to Pi 4. Enable **I2C** and **GPIO14 Fan** in `raspi-config`. Verify `Pi Camera rev 1.3` (`rpicam-still -o test.jpg`).
+3. **Direct Pi 4 I2C Blue Eyes Test:** Run `i2cdetect -y 1` and confirm BOTH **`0x70`** (left eye) and **`0x71`** (right eye) appear immediately. Test expressions using `firmware/eyes/ht16k33.py` + `eye_patterns.py` (`idle`, `happy`, `curious`, `sleepy`, auto-blink).
+4. **Audio Loopback (ReSpeaker Lite + Visaton FRS 5 X):** Check `arecord -l` / `aplay -l`, play a test tone (`speaker-test -t sine -f 440 -c 1`), and record a 5 s clip (`arecord -d 5 test.wav`).
+5. **Head Servo Bus (`Waveshare Adapter A` + `8-Port Hub` + `6× SCS0009`):** Verify IDs `1–6` respond at `1 Mbps`, zero all 6 horns before fitting rods, then sweep gentle poses while monitoring Buck 2 `6.0 V` rail.
+6. **Yaw Servo & Drag Check (`SCS0009` ID `7`):** Center ID `7` before bolting the trimmed POM horn to `FixedTurnHub`. Verify smooth `±60°` sweeps at `60°/s, 90°/s²` and verify bearing + cable drag stays low with zero cable pinch.
+7. **20-Minute Integrated Thermal & Safety Soak:** Run camera, ReSpeaker audio, I2C blue eyes, and combined 6-DOF + yaw motion simultaneously; verify Pi 4 CPU temp, both Pololu buck temps, servo temps, hardware E-stop cut, and safe Pi shutdown.

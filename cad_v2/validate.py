@@ -156,17 +156,18 @@ def run_validation():
         "ParametricBodyLower", "ParametricBodyUpper",
         "BearingCarrierRiser", "YawMotorCassette", "NativeMainplate", "NativeTricap",
         "NativeSpeakerCradle", "Pi4FanCarrier", "NativeFanShroud", "LowerBoardTray",
+        "ServoHubMount",
         "HW_RaspberryPi4", "HW_Pi4Heatsink", "HW_OfficialCaseFan", "HW_VisatonFRS5X",
-        "HW_WaveshareServoAdapterA", "HW_FEETECH_SCS0009",
+        "HW_WaveshareServoAdapterA", "HW_Buck5V_D36V28F5", "HW_Buck6V_D36V50F6",
+        "HW_ServoBusHub8P", "HW_FEETECH_SCS0009",
         "HW_HeadSCS0009_1", "HW_HeadSCS0009_2", "HW_HeadSCS0009_3",
         "HW_HeadSCS0009_4", "HW_HeadSCS0009_5", "HW_HeadSCS0009_6",
     ]
     internal_head_names = [
         "ParametricHeadRear", "ParametricHeadFront",
-        "HeadElectronicsTray", "MatrixLeftCassette", "MatrixRightCassette",
+        "MatrixLeftCassette", "MatrixRightCassette",
         "MatrixLeftBackRetainer", "MatrixRightBackRetainer", "CameraBackRetainer",
-        "HW_RaspberryPi_Pico2", "HW_LevelShifter_74AHCT125",
-        "HW_MAX7219_Driver_Left", "HW_MAX7219_Driver_Right",
+        "HW_EyeI2CBackpack_Left", "HW_EyeI2CBackpack_Right",
     ]
     protrusions = []
     for name in internal_body_names:
@@ -266,15 +267,15 @@ def run_validation():
             min(b1.ZMax, b2.ZMax) - max(b1.ZMin, b2.ZMin),
         ) > 1e-3
 
-    # Build clean exact-envelope boxes for the 2 giant multi-thousand-face manufacturer STEPs
-    # so static collision checks run in seconds without choking OCCT on 18,716 tiny SMD resistor faces!
+    # Build clean exact-envelope boxes for any giant multi-thousand-face manufacturer STEPs
     heavy_step_envelopes = {}
-    for nm in ("HW_RaspberryPi_Pico2",):
+    for nm in ():
         o = doc.getObject(nm)
-        bb = o.Shape.BoundBox
-        heavy_step_envelopes[nm] = Part.makeBox(
-            bb.XLength, bb.YLength, bb.ZLength, App.Vector(bb.XMin, bb.YMin, bb.ZMin)
-        )
+        if o is not None:
+            bb = o.Shape.BoundBox
+            heavy_step_envelopes[nm] = Part.makeBox(
+                bb.XLength, bb.YLength, bb.ZLength, App.Vector(bb.XMin, bb.YMin, bb.ZMin)
+            )
 
     def safe_overlap(o1, o2, m1=None, m2=None):
         s_a = heavy_step_envelopes.get(o1.Name, o1.Shape)

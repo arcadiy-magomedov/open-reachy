@@ -77,29 +77,51 @@
       "expected_mount_part": "NativeSpeakerCradle",
       "expected_fastener_prefix": "Fast_SpeakerM4x12_"
     },
-    "HW_RaspberryPi_Pico2": {
-      "model": "Raspberry Pi Pico 2 (non-wireless)",
-      "verification_status": "manufacturer_step_verified",
-      "source": "references/hardware/electronics/pico-2-official/rpi_pico2.step",
-      "dimensions_mm": [51.0, 21.0, 1.0],
-      "hole_pattern_mm": {
-        "pitch_length_mm": 47.0,
-        "pitch_width_mm": 11.4,
-        "hole_dia_mm": 2.1,
-        "fastener": "M2"
-      },
-      "expected_mount_part": "HeadElectronicsTray",
-      "expected_fastener_prefix": "Fast_Pico2M2x6_"
-    },
     "HW_BlueMatrix": {
-      "model": "LuckyLight KWM-20882CBA / Adafruit 956 Blue 8x8 LED Matrix",
+      "model": "Adafruit Mini 8x8 Blue LED Matrix (ADA959 front emitter module)",
       "quantity": 2,
       "verification_status": "datasheet_verified",
-      "source": "references/hardware/manufacturer/adafruit956-manufacturer-datasheet.pdf",
+      "source": "https://www.adafruit.com/product/959",
       "dimensions_mm": [5.9, 20.0, 20.0],
       "pixel_pitch_mm": 2.5,
-      "pin_row_pitch_mm": 15.0,
       "expected_mount_part": "MatrixLeftCassette"
+    },
+    "HW_EyeI2CBackpack": {
+      "model": "Adafruit Mini 8x8 HT16K33 I2C Backpack (ADA959, 0x70 / 0x71, direct Pi 4 I2C1)",
+      "quantity": 2,
+      "verification_status": "datasheet_verified",
+      "source": "https://www.adafruit.com/product/959",
+      "dimensions_mm": [4.0, 20.0, 28.0],
+      "hole_pattern_mm": {
+        "pitch_width_mm": 12.0,
+        "pitch_height_mm": 22.0,
+        "fastener": "M2"
+      },
+      "expected_mount_part": "MatrixLeftBackRetainer"
+    },
+    "HW_Buck5V_D36V28F5": {
+      "model": "Pololu D36V28F5 5V 3.2A Fixed Step-Down Buck Regulator (#3782, Pi 4 Logic Rail)",
+      "verification_status": "datasheet_verified",
+      "source": "https://www.pololu.com/product/3782/specs",
+      "dimensions_mm": [8.8, 17.8, 20.3],
+      "mount_method": "edge_cradled_on_LowerBoardTray",
+      "expected_mount_part": "LowerBoardTray"
+    },
+    "HW_Buck6V_D36V50F6": {
+      "model": "Pololu D36V50F6 6V 5.5A Fixed Step-Down Buck Regulator (#4092, SCS0009 Servo Rail)",
+      "verification_status": "datasheet_verified",
+      "source": "https://www.pololu.com/product/4092/resources",
+      "dimensions_mm": [9.5, 25.4, 25.4],
+      "mount_method": "edge_cradled_on_LowerBoardTray",
+      "expected_mount_part": "LowerBoardTray"
+    },
+    "HW_ServoBusHub8P": {
+      "model": "8-Port 5264-3P Passive Serial Bus Servo Hub (TTL-5264 8P Hub A, fans out 6x Head SCS0009)",
+      "verification_status": "provisional_measure_before_print",
+      "source": "https://lygionorganization.github.io/lygion-wiki/en/reference/bus-devices/hub-boards/ttl-5264-8p-hub-a/",
+      "dimensions_mm": [14.0, 44.0, 21.0],
+      "provisional_fields": ["pcb_outline_mm", "connector_shroud_depth_mm"],
+      "expected_mount_part": "ServoHubMount"
     },
     "HW_PiCamera_Rev13": {
       "model": "Original Raspberry Pi Camera Module rev 1.3 (OV5647)",
@@ -142,23 +164,6 @@
       "source": "Raspberry Pi 4 Case Fan product brief",
       "dimensions_mm": [10.0, 18.0, 18.0],
       "expected_mount_part": "HW_RaspberryPi4"
-    },
-    "HW_MAX7219_Driver": {
-      "model": "MAX7219 8x8 Driver Breakout (AliExpress / EU)",
-      "quantity": 2,
-      "verification_status": "provisional_measure_before_print",
-      "source": "https://www.analog.com/en/products/MAX7219.html (IC only; breakout PCB outline provisional)",
-      "dimensions_mm": [1.6, 32.0, 32.0],
-      "provisional_fields": ["pcb_outline_mm", "connector_height_mm"],
-      "expected_mount_part": "MatrixLeftBackRetainer"
-    },
-    "HW_LevelShifter_74AHCT125": {
-      "model": "74AHCT125 3.3V-to-5V Logic Level Shifter Breakout",
-      "verification_status": "provisional_measure_before_print",
-      "source": "Provisional breakout envelope; verify exact purchased breakout PCB before printing HeadElectronicsTray",
-      "dimensions_mm": [6.0, 15.0, 20.0],
-      "provisional_fields": ["pcb_outline_mm", "pin_header_height_mm"],
-      "expected_mount_part": "HeadElectronicsTray"
     },
     "HW_SCS0009_StockHorn_POM": {
       "model": "FEETECH SCS0009 Modified Stock POM Cross Horn (AmazingHand)",

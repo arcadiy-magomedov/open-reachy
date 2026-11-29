@@ -52,3 +52,32 @@ def test_driver_chain_order_and_release_on_failure():
     with pytest.raises(OSError, match="disconnected"):
         display.show((0,) * 8, (0,) * 8)
     assert selected[-1] == 1
+
+
+class FakeI2C:
+    def __init__(self):
+        self.cmds = []
+        self.blocks = []
+
+    def write_byte(self, addr, val):
+        self.cmds.append((addr, val))
+
+    def write_i2c_block_data(self, addr, cmd, data):
+        self.blocks.append((addr, cmd, list(data)))
+
+
+def test_ht16k33_direct_pi4_i2c_driver():
+    from firmware.eyes.ht16k33 import HT16K33DualMatrix
+
+    bus = FakeI2C()
+    eyes = HT16K33DualMatrix(bus, left_addr=0x70, right_addr=0x71, brightness=3)
+    assert (0x70, 0x21) in bus.cmds and (0x71, 0x21) in bus.cmds
+    assert (0x70, 0xE6) in bus.cmds and (0x71, 0xE6) in bus.cmds
+    bus.blocks.clear()
+    eyes.show((0x01,) * 8, (0x80,) * 8)
+    assert len(bus.blocks) == 2
+    assert bus.blocks[0][0] == 0x70 and bus.blocks[0][2][0] == 0x80
+    assert bus.blocks[1][0] == 0x71 and bus.blocks[1][2][0] == 0x40
+    with pytest.raises(ValueError):
+        eyes.set_brightness(10)
+

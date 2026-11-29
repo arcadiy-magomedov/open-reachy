@@ -60,13 +60,20 @@ DEFAULT_PARAMS = {
     "SCS0009EarSpan": 32.5,
     "SCS0009EarPitch": 28.5,
     "HeadCrankLength": 25.0,        # Compact 25mm crank arm for 1.8x SCS0009 rated head torque margin
-    "MatrixSize": 20.0,             # LuckyLight KWM-20882CBA / Adafruit 956
+    "MatrixSize": 20.0,             # Adafruit 959 blue 8x8 matrix (20x20x5.9 mm)
     "MatrixDepth": 5.9,
-    "MAX7219Size": 32.0,            # Compact 32x32 MAX7219 driver PCB (provisional)
-    "MAX7219Thickness": 1.6,
-    "LevelShifterLen": 20.0,        # 74AHCT125 breakout (provisional)
-    "LevelShifterWid": 15.0,
-    "LevelShifterH": 6.0,
+    "BackpackWidth": 20.0,          # Adafruit 959 HT16K33 I2C backpack PCB (20x28x4.0 mm, 12x22 M2 holes)
+    "BackpackHeight": 28.0,
+    "BackpackDepth": 4.0,
+    "Buck5VWidth": 17.8,            # Pololu D36V28F5 (5V 3.2A Pi 4 logic buck: 17.8x20.3x8.8 mm)
+    "Buck5VHeight": 20.3,
+    "Buck5VDepth": 8.8,
+    "Buck6VWidth": 25.4,            # Pololu D36V50F6 (6V 5.5A SCS0009 servo buck: 25.4x25.4x9.5 mm)
+    "Buck6VHeight": 25.4,
+    "Buck6VDepth": 9.5,
+    "ServoHubLen": 44.0,            # 8-port 5264-3P passive serial bus servo hub (44x21x14 mm)
+    "ServoHubWid": 21.0,
+    "ServoHubDepth": 14.0,
     "CameraPCBWidth": 25.0,         # Original Pi Camera rev 1.3 (OV5647)
     "CameraPCBHeight": 24.0,
     "CameraPCBThick": 1.6,

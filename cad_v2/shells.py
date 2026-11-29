@@ -545,32 +545,39 @@ class MatrixCassette:
             # Flange sits cleanly BEHIND HeadFront backing ring (X = x_front-10.6 .. x_front-8.2 -> ZERO overlap!)
             x_flange = x_front - 10.6
             flange = Part.makeCylinder(r_e + 4.4, 2.4, App.Vector(x_flange, y_e, hz), App.Vector(1, 0, 0))
-            box = Part.makeBox(x_mat_front - (x_mat_back - 1.5), ms + 4.8, ms + 4.8, App.Vector(x_mat_back - 1.5, y_e - (ms + 4.8) / 2.0, hz - (ms + 4.8) / 2.0))
+            box = Part.makeBox(x_mat_front - x_mat_back, ms + 4.8, ms + 4.8, App.Vector(x_mat_back, y_e - (ms + 4.8) / 2.0, hz - (ms + 4.8) / 2.0))
             sh = flange.fuse(box)
-            # Clear matrix pocket + front viewing aperture
+            # Clear matrix pocket + front viewing aperture + rear relief behind x_mat_back for 20x28 I2C backpack!
             sh = sh.cut(Part.makeBox(md + 2.0, ms + 2 * clr, ms + 2 * clr, App.Vector(x_mat_back - 2.0, y_e - (ms + 2 * clr) / 2.0, hz - (ms + 2 * clr) / 2.0)))
+            sh = sh.cut(Part.makeBox(3.0, float(p.BackpackWidth) + 2 * clr, float(p.BackpackHeight) + 2 * clr,
+                                     App.Vector(x_mat_back - 3.05, y_e - (float(p.BackpackWidth) + 2 * clr) / 2.0, hz - (float(p.BackpackHeight) + 2 * clr) / 2.0)))
             sh = sh.cut(Part.makeBox(6.0, ms - 0.8, ms - 0.8, App.Vector(x_mat_front - 3.0, y_e - (ms - 0.8) / 2.0, hz - (ms - 0.8) / 2.0)))
+            # Side M2.5 mounting holes at Y = y_e ± 13.5 outside the 20mm backpack width for MatrixBackRetainer!
             for sgn in (-1, 1):
                 sh = sh.cut(Part.makeCylinder(1.1, 8.0, App.Vector(x_flange - 2.0, y_e + sgn * (r_e + 3.0), hz), App.Vector(1, 0, 0)))
-                sh = sh.cut(Part.makeCylinder(0.95, 6.0, App.Vector(x_mat_back - 2.0, y_e + sgn * 13.5, hz), App.Vector(1, 0, 0)))
+                sh = sh.cut(Part.makeCylinder(0.95, 6.0, App.Vector(x_flange - 1.0, y_e + sgn * 13.5, hz), App.Vector(1, 0, 0)))
             obj.Shape = _ensure_solid(sh.removeSplitter(), f"Matrix{obj.Side}Cassette")
         else:
-            # Back retainer plate with 16-pin pass-through slot AND integrated MAX7219 driver board cradle!
-            drv = float(p.MAX7219Size)
-            x_back_plate = x_mat_back - 1.5 - 2.4
-            plate = Part.makeBox(2.2, 32.0, 26.0, App.Vector(x_back_plate, y_e - 16.0, hz - 13.0))
-            plate = plate.cut(Part.makeBox(5.0, 17.5, 20.5, App.Vector(x_back_plate - 1.0, y_e - 8.75, hz - 10.25)))
+            # Compact back retainer plate clamping Adafruit 959 HT16K33 I2C Backpack (20x28x4 mm)
+            # directly behind the 20x20 matrix — ZERO MAX7219, ZERO DIP level shifter, ZERO Pico 2!
+            x_flange = x_front - 10.6
+            bp_h = float(p.BackpackHeight)
+            bp_d = float(p.BackpackDepth)
+            x_back_plate = x_mat_back - bp_d - 2.6
+            plate = Part.makeBox(2.2, 32.0, bp_h + 2.0, App.Vector(x_back_plate, y_e - 16.0, hz - (bp_h + 2.0) / 2.0))
+            # Side standoffs bridging forward outside the 20mm backpack (Y = y_e ± 13.5) to x_flange - 0.15 (zero overlap!)
             for sgn in (-1, 1):
-                plate = plate.cut(Part.makeCylinder(1.1, 6.0, App.Vector(x_back_plate - 1.0, y_e + sgn * 13.5, hz), App.Vector(1, 0, 0)))
-            # Rear standoff rails holding the 32x32 MAX7219 driver PCB at x_drv (with 0.3mm clean slip clearance!)
-            x_drv = x_back_plate - 7.5
-            for sgn in (-1, 1):
-                y_r = y_e + sgn * (drv / 2.0 + 0.4) - (0 if sgn > 0 else 3.0)
-                rail = Part.makeBox(10.7, 3.0, drv + 4.0, App.Vector(x_drv - 2.4, y_r, hz - (drv + 4.0) / 2.0))
-                gus = Part.makeBox(2.2, 4.0, 26.0, App.Vector(x_back_plate, y_r - (1.0 if sgn > 0 else 0.0), hz - 13.0))
-                # Retaining lip strictly behind MAX7219 PCB (x_drv - 2.4 .. x_drv - 0.3 -> ZERO overlap with PCB!)
-                lip = Part.makeBox(2.1, 4.5, drv + 4.0, App.Vector(x_drv - 2.4, y_e + sgn * (drv / 2.0 - 1.5) - (0 if sgn > 0 else 4.5), hz - (drv + 4.0) / 2.0))
-                plate = plate.fuse(gus).fuse(rail).fuse(lip)
+                y_tab = y_e + sgn * 13.5 - 2.5
+                standoff = Part.makeBox((x_flange - 0.15) - (x_back_plate + 2.2), 5.0, 10.0,
+                                        App.Vector(x_back_plate + 2.2, y_tab, hz - 5.0))
+                plate = plate.fuse(standoff)
+                plate = plate.cut(Part.makeCylinder(1.1, 12.0, App.Vector(x_back_plate - 1.0, y_e + sgn * 13.5, hz), App.Vector(1, 0, 0)))
+            # Open central rear window for the 4-pin I2C cable (3.3V/GND/SDA/SCL) & A0 address jumper
+            plate = plate.cut(Part.makeBox(6.0, 10.0, 16.0, App.Vector(x_back_plate - 1.5, y_e - 5.0, hz - 8.0)))
+            # Exact Adafruit 959 12.0 x 22.0 mm M2 mounting holes!
+            for dy_h in (-6.0, 6.0):
+                for dz_h in (-11.0, 11.0):
+                    plate = plate.cut(Part.makeCylinder(1.1, 6.0, App.Vector(x_back_plate - 1.5, y_e + dy_h, hz + dz_h), App.Vector(1, 0, 0)))
             obj.Shape = _ensure_solid(plate.removeSplitter(), f"Matrix{obj.Side}BackRetainer")
 
     def dumps(self): return None

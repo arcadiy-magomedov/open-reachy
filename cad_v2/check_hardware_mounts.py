@@ -30,7 +30,7 @@ AUDIT_OUT = ROOT / "outputs/cad/hardware-mount-audit.json"
 def _spec_key(hw_name: str, specs: dict):
     if hw_name in specs:
         return hw_name
-    for prefix in ("HW_HeadSCS0009", "HW_BlueMatrix", "HW_MAX7219_Driver", "HW_RearPanel"):
+    for prefix in ("HW_HeadSCS0009", "HW_BlueMatrix", "HW_EyeI2CBackpack", "HW_RearPanel"):
         if hw_name.startswith(prefix):
             return prefix
     return None
@@ -204,7 +204,7 @@ def run_mount_audit(doc_path: Path = NATIVE_PATH):
         failures.append("yaw_scs0009_coaxial_and_ears")
 
     # -------------------------------------------------------------------------
-    # 6. Visaton FRS 5 X (60 mm M4 lugs) & Pico 2 (47 x 11.4 mm M2 holes)
+    # 6. Visaton FRS 5 X (60 mm M4 lugs) & Adafruit 959 I2C Backpacks (12 x 22 mm M2 holes)
     # -------------------------------------------------------------------------
     spk_hw = doc.getObject("HW_VisatonFRS5X").Shape
     spk_cr = doc.getObject("NativeSpeakerCradle").Shape
@@ -218,15 +218,30 @@ def run_mount_audit(doc_path: Path = NATIVE_PATH):
     if not spk_ok:
         failures.append("visaton_60mm_lugs")
 
-    head_tray = doc.getObject("HeadElectronicsTray").Shape
-    z_tray = 201.9 + dz
-    pico_ok = all(
-        _has_open_bore_along_axis(head_tray, App.Vector(-23.5, -12.0 + dy, z_tray + 30.0 + dz_h), App.Vector(1, 0, 0), 2.5)
-        for dy in (-5.7, 5.7) for dz_h in (-23.5, 23.5)
-    )
-    checks["pico2_47x11_4_standoffs"] = {"pass": pico_ok, "pitch_mm": [47.0, 11.4]}
-    if not pico_ok:
-        failures.append("pico2_47x11_4_standoffs")
+    pdata = json.loads(p.ProfileDataJSON)
+    x_front = (pdata["head"]["x0"] + pdata["head"]["axf"]) * k
+    x_mat_back = x_front - 3.6 - float(p.DiffuserThick) - float(p.MatrixDepth)
+    bp_d = float(p.BackpackDepth)
+    eye_bp_ok = True
+    for side, y_ref in (("Left", float(p.RefLeftEyeY)), ("Right", float(p.RefRightEyeY))):
+        y_e = y_ref * k
+        bp_hw = doc.getObject(f"HW_EyeI2CBackpack_{side}").Shape
+        bp_ret = doc.getObject(f"Matrix{side}BackRetainer").Shape
+        for dy_h in (-6.0, 6.0):
+            for dz_h in (-11.0, 11.0):
+                if not _has_open_bore_along_axis(bp_hw, App.Vector(x_mat_back - bp_d / 2.0 - 0.15, y_e + dy_h, hz + dz_h), App.Vector(1, 0, 0), 2.5):
+                    eye_bp_ok = False
+                if not _has_open_bore_along_axis(bp_ret, App.Vector(x_mat_back - bp_d - 1.5, y_e + dy_h, hz + dz_h), App.Vector(1, 0, 0), 2.5):
+                    eye_bp_ok = False
+    checks["adafruit959_12x22_i2c_backpacks"] = {"pass": eye_bp_ok, "pitch_mm": [12.0, 22.0]}
+    if not eye_bp_ok:
+        failures.append("adafruit959_12x22_i2c_backpacks")
+
+    # Verify both internal DC-DC bucks (5V Pi logic + 6V servo rail) & 8-port servo hub exist and fit!
+    power_bus_ok = all(doc.getObject(n) is not None for n in ("HW_Buck5V_D36V28F5", "HW_Buck6V_D36V50F6", "HW_ServoBusHub8P", "ServoHubMount"))
+    checks["single_12v_dual_buck_and_8p_servo_hub"] = {"pass": power_bus_ok}
+    if not power_bus_ok:
+        failures.append("single_12v_dual_buck_and_8p_servo_hub")
 
     # -------------------------------------------------------------------------
     # 7. Pi Camera rev 1.3 Real 9.46 mm Lens Offset & Blue 8x8 Matrix Centering

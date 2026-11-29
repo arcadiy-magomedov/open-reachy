@@ -1,6 +1,9 @@
-# Open Reachy — Verified Sample Shopping List (Czechia / EU / AliExpress) & Exact Rod Specs
+# Open Reachy — Verified Shopping List (CZ / EU / AliExpress), Port Trace & Exact Rod Specs
 
-> **Important:** All links below are **sample reference listings verified to match Open Reachy CAD v2** (no US-only retailers). Always double-check live stock, exact connector/variant dropdowns, and caliper dimensions on delivered provisional parts before bulk printing their retainers.
+> **Architecture (Cleaned & Port-Verified):**
+> - **1× single `12 V / 5 A` (`60 W`) external wall brick** → **2 internal DC-DC buck converters** (`5.0 V / 3.2 A` Pi 4 logic + `6.0 V / 5.5 A` servo rail behind E-stop & fuse) — **one cable on the desk**, zero Pi 4 brownouts, and **+25% more torque** from running FEETECH SCS0009 at their rated `6.0 V`.
+> - **1× 8-Port `5264-3P` Passive Serial Bus Servo Hub** — solves the port shortage (`7×` SCS0009 single-cable servos vs. `2` sockets on Waveshare Bus Servo Adapter A), with zero extension cables needed.
+> - **2× Adafruit Mini 8×8 Blue LED Matrix w/ HT16K33 I2C Backpack (`ADA959`)** — connects directly to Pi 4 `I2C1` (`3.3 V, GND, SDA, SCL` — 4 thin wires up the neck). **Eliminates 4 parts:** Raspberry Pi Pico 2, bare `SN74AHCT125N` DIP chip, and both `32×32 mm` MAX7219 boards.
 
 ---
 
@@ -11,11 +14,11 @@
 | **Quantity** | **6 rods** (12 ball ends) | Identical across all 6 Stewart legs |
 | **Center-to-center length (CRITICAL!)** | **`85.00 mm`** | Measured from lower ball center to upper ball center (`-42.50` to `+42.50 mm`) |
 | **Overall tip-to-tip length** | `97.00 mm` | `85.0 mm` center-to-center + `2 × 6.0 mm` eyelet radius |
-| **Rod shaft outer diameter** | `4.6 – 5.0 mm` | Bare shaft span between eyelets: `73.0 mm` (M3 stainless threaded rod + aluminum sleeve or M3 turnbuckle works great) |
+| **Rod shaft outer diameter** | `4.6 – 5.0 mm` | Bare shaft span between eyelets: `73.0 mm` (M3 stainless turnbuckle / tie rod) |
 | **Ball-end eyelet outer diameter** | `≤ 12.0 mm` OD × `5.0 mm` thick | Keeps full articulation clearance around `NativeNeckCarrier` |
 | **Spherical ball diameter** | **`Ø8.00 mm`** | Standard M3 RC rod-end ball |
-| **Ball through-hole bore** | **`Ø3.00 mm` (M3)** | Matches our `6× M3 × 18 mm` retaining screws + captive M3 hex nuts in `NativeNeckCarrier` |
-| **Ball axial width (standoff)** | **`8.25 mm`** (`3.25 mm` outboard + `5.00 mm` inboard seat) | **Pro tip:** Standard commercial M3 RC ball ends are typically `6.0–6.5 mm` wide—place one **`2.0 mm` M3 spacer/washer** between the ball and `NativeNeckCarrier`'s flat so the eyelet clears the carrier at extreme tilts! |
+| **Ball through-hole bore** | **`Ø3.00 mm` (M3)** | Matches `6× M3 × 18 mm` retaining screws + captive M3 hex nuts in `NativeNeckCarrier` |
+| **Ball axial width (standoff)** | **`8.25 mm`** (`3.25 mm` outboard + `5.00 mm` inboard seat) | **Pro tip:** Commercial M3 RC ball ends are usually `6.0–6.5 mm` wide — add one **`2.0 mm` M3 washer/spacer** between the ball and `NativeNeckCarrier`'s flat so the eyelet clears at extreme tilts! |
 
 ---
 
@@ -23,19 +26,32 @@
 
 | Qty | Component | Exact Variant / Spec Needed | Verified Sample Link (EU / CZ / AliExpress) | Fit Status in CAD |
 |---:|---|---|---|---|
-| 1 | **Raspberry Pi 4 Model B** | Any RAM variant (2–8 GB) | *Already owned* | **Exact** (`58×49` asymmetric holes) |
-| 1 | **Original Pi Camera Module rev 1.3** | OV5647, 15-pin CSI (`25×24 mm`) | *Already owned* | **Exact** (`9.46 mm` lens offset) |
-| 7 | **FEETECH SCS0009 Serial Bus Servo** | **`SCS0009`** (`6 V / 2.3 kg·cm`, `23.2×12.1×25.25 mm`, **includes POM cross horns**) | [GoTronic FR (€10.90)](https://www.gotronic.fr/art-servo-intelligent-49287.htm) · [AliExpress (~€10–11)](https://www.aliexpress.com/item/1005009980824534.html) | **Exact** (28.50 mm M2 ear holes on all 7) |
-| 1 | **Waveshare Bus Servo Adapter (A)** | **Model (A)** (`42×33 mm`, `37×28 mm` M2.5 holes, SC/ST UART/USB) | [TinyTronics NL (€5.75)](https://www.tinytronics.nl/nl/mechanica-en-actuatoren/motoraansturingen-en-drivers/servo-motoraansturingen/waveshare-seri%C3%ABle-bus-servo-adapter-%28a%29) · [Waveshare Official Page](https://www.waveshare.com/bus-servo-adapter-a.htm) | **Exact** (`37×28 mm` standoffs) |
-| 1 | **Seeed Studio ReSpeaker Lite** | **SKU `107990273`** (XMOS XU316, **without XIAO**, USB UAC2, `35×86 mm`) | [Reichelt EU (€24.76)](https://www.reichelt.com/ie/en/shop/product/respeaker_lite_2-mic_integrated_ai_algorithms-387219) | **Exact** (`35×86 mm` edge-clamped) |
-| 1 | **Visaton FRS 5 X, 8 Ω** | **Article `2235`** (`Ø52.5 mm`, `60 mm` M4 lug pitch, `8 Ω`) | [Reichelt EU (€11.60)](https://www.reichelt.com/de/en/shop/product/visaton_full-range_speaker_5_cm_8_ohm-100238) | **Exact** (`60 mm` M4 lugs) |
+| 1 | **Raspberry Pi 4 Model B** | Any RAM variant (2–8 GB) | *Already owned* | **Exact** (`58×49 mm` asymmetric holes) |
+| 1 | **Original Pi Camera Module rev 1.3** | OV5647, 15-pin CSI (`25×24 mm`) + `30 cm` FFC ribbon | *Already owned* | **Exact** (`9.46 mm` lens offset) |
+| 1 | **Mean Well GST60A12-P1J** | Certified **`12 V DC, 5 A` (60 W)** external brick (`5.5×2.1 mm` barrel) — **single wall plug** | [TME.eu (~€20.57)](https://www.tme.eu/en/details/gst60a12-p1j/desktop-power-supplies/mean-well/) | External desk PSU |
+| 1 | **Pololu D36V28F5 (5 V, 3.2 A Buck)** | **Buck 1 (Pi 4 Logic Rail):** fixed `5.0 V / 3.2 A`, `17.8×20.3×8.8 mm` *(zero trimmer drift!)* | [Botland EU (€21.90)](https://botland.store/converters-step-down/17169-step-down-voltage-converter-d36v28f5-5v-32a-pololu-3782-5903351242837.html) · [TME.eu](https://www.tme.eu/de/details/pololu-3782/wandlermodule/pololu/5v-3-2a-step-down-voltage-reg-d36v28f5/) | **Exact** (`LowerBoardTray` cradle) |
+| 1 | **Pololu D36V50F6 (6 V, 5.5 A Buck)** | **Buck 2 (Servo Rail):** fixed `6.0 V / 5.5 A`, `25.4×25.4×9.5 mm` *(ideal 6 V for SCS0009!)* | [TME.eu](https://www.tme.eu/de/details/pololu-4092/wandlermodule/pololu/6v-5-5a-step-down-volt-reg-d36v50f6/) · [Pololu Specs](https://www.pololu.com/product/4092/resources) | **Exact** (`LowerBoardTray` cradle) |
+| 7 | **FEETECH SCS0009 Serial Bus Servo** | **`SCS0009`** (`6 V / 2.3 kg·cm`, `23.2×12.1×25.25 mm`, `15 cm` `5264-3P` cable + POM cross horns) | [GoTronic FR (€10.90)](https://www.gotronic.fr/art-servo-intelligent-49287.htm) · [AliExpress (~€10–11)](https://www.aliexpress.com/item/1005009980824534.html) | **Exact** (`28.50 mm` M2 ear pitch on all 7) |
+| 1 | **Waveshare Bus Servo Adapter (A)** | **Model (A)** (`42×33 mm`, `37×28 mm` M2.5 holes, USB-C + 2× `5264-3P` sockets) | [TinyTronics NL (€5.75)](https://www.tinytronics.nl/nl/mechanica-en-actuatoren/motoraansturingen-en-drivers/servo-motoraansturingen/waveshare-seri%C3%ABle-bus-servo-adapter-%28a%29) · [Waveshare Official](https://www.waveshare.com/bus-servo-adapter-a.htm) | **Exact** (`37×28 mm` standoffs) |
+| 1 | **8-Port `5264-3P` Serial Bus Servo Hub** | Passive 8-way `5264-3P` splitter (`~44×21×14 mm`) + 1× `15–20 cm` `5264-3P` jumper cable | [AliExpress 8-Port 5264 Hub (~€4)](https://www.aliexpress.com/item/1005013541593269.html) | **Provisional** (`ServoHubMount` cradle; measure PCB before printing) |
+| 2 | **Adafruit Mini 8×8 Blue LED Matrix w/ I2C Backpack** | **Adafruit `#959`** (`20×20 mm` blue matrix + `20×28×4 mm` HT16K33 I2C backpack, `12×22 mm` M2 holes; set `0x70` left / `0x71` right) | [Mouser EU (€10.28 ea)](https://eu.mouser.com/ProductDetail/Adafruit/959) · [The Pi Hut UK](https://thepihut.com/products/adafruit-mini-8x8-led-matrix-w-i2c-backpack-blue) | **Exact** (`12×22 mm` M2 holes in `Matrix*BackRetainer`) |
+| 1 | **Seeed Studio ReSpeaker Lite** | **SKU `107990273`** (XMOS XU316, **without XIAO**, USB-C UAC2, `35×86 mm`, 5 W speaker amp) | [Reichelt EU (€24.76)](https://www.reichelt.com/ie/en/shop/product/respeaker_lite_2-mic_integrated_ai_algorithms-387219) | **Exact** (`35×86 mm` edge-clamped in foot) |
+| 1 | **Visaton FRS 5 X, 8 Ω** | **Article `2235`** (`Ø52.5 mm`, `60 mm` M4 lug pitch, `8 Ω`) + **1× `JST-PH 2.0` 2-pin speaker pigtail** | [Reichelt EU (€11.60)](https://www.reichelt.com/de/en/shop/product/visaton_full-range_speaker_5_cm_8_ohm-100238) | **Exact** (`60 mm` M4 lugs in `NativeSpeakerCradle`) |
 | 1 | **Official Raspberry Pi 4 Case Fan** | Official kit (`25×25` fan + `18×18×10` heatsink, code `OFI079`) | [RPishop.cz](https://rpishop.cz/aktivni/3244-raspberry-pi-4-case-fan.html) | `25×25` exact; verify bare fan depth (`10 mm` pocket) |
-| 1 | **Mean Well GST60A05-P1J** | Certified **`5 V DC, 6 A` (30 W)** external desktop brick | [Reichelt EU (€19.26)](https://www.reichelt.at/at/de/shop/produkt/tischnetzteil_30_w_5_v_6_a-171051) | External desk PSU |
-| 1 | **5 V 3 A (15 W) USB-C Pi 4 PSU** | Dedicated Pi 4 logic supply (`5 V / 3 A` USB-C, EU plug) | [RPishop.cz](https://rpishop.cz/zdroje-a-baterie/5676-usb-c-5v3a-napajeci-zdroj-eu-cerna.html) | External desk PSU |
-| 1 | **6817-2RS Thin-Section Bearing** | **`85 × 110 × 13 mm`** (`6817` / `61817`, generic—do **not** buy €200 SKF!) | [Kugellager-Express DE (€24.22)](https://www.kugellager-express.de/deep-groove-ball-bearing-6817-61817-2rs-85x110x13-mm) | **Exact** (`84.9 / 110.3 mm` seats) |
-| 6 | **85 mm Adjustable M3 Ball-End Link Rods** | **M3** metal turnbuckle / tie rod, choose **`85 mm`** (hole-to-hole) or adjustable **`80–90 mm`** | [AliExpress M3 Adjustable Tie Rod](https://www.aliexpress.com/item/1005006494242707.html) · [AliExpress M3 85 mm Linkage](https://www.aliexpress.com/item/1005007319945880.html) | **Exact `85.0 mm` C-to-C** (+ 2 mm M3 spacer if ball width < 8.25 mm) |
-| 1 | **Raspberry Pi Pico 2** | Standard non-wireless **RP2350** (`51×21 mm`, `47×11.4` M2 holes) | [RPishop.cz](https://rpishop.cz/535824/raspberry-pi-pico-2/) | **Exact** (official STEP) |
-| 2 | **Blue 8×8 Common-Cathode LED Matrix (`20×20 mm`)** | **LuckyLight `KWM-20882CBA` / Adafruit `956`** (`20×20×5.9 mm`, blue, common-cathode) | [The Pi Hut UK](https://thepihut.com/products/miniature-8x8-blue-led-matrix) | **Exact** (clears `Ø36 mm` right eye) |
-| 2 | **MAX7219 Driver Module (`32×32 mm`)** | **`32×32 mm` FC-16 MAX7219** SPI module (socketed matrix—remove red LED matrix & wire 16 leads to blue `20×20`, **or** select blue variant on LaskaKit) | [RPishop.cz LED006 (69 Kč)](https://rpishop.cz/maticove-displeje/1426-maticovy-led-displej-8x8.html) · [LaskaKit.cz (blue/red/green)](https://www.laskakit.cz/en/8x8-led-matice-s-max7219-3mm-cervena/) | **Provisional** (`32×32 mm` rails match FC-16 PCB; verify height/pins) |
-| 1 | **SN74AHCT125N Logic Level Shifter** | **Must be `74AHCT125`** (TTL `3.3 V → 5 V` threshold, **NOT** `74HC125`!) + small perfboard & `0.1 µF` cap | [TME.eu (SN74AHCT125N DIP-14)](https://www.tme.eu/en/details/sn74ahct125n/buffers-transceivers-drivers/texas-instruments/) | **Provisional** (`20×15×6 mm` cradle; trim perfboard to fit) |
-| 1 set | **Rear Panel Connectors & E-Stop** | Panel DC `5.5×2.1 mm` jack (`≥6 A` rated), panel USB-C pigtail, mini rocker switch (`13×8.4 mm` or adjust `ParametricFoot`), `5 mm` LED, external DC latching E-stop + inline blade fuses (`5 A` head, `2 A` yaw) | [TME.eu DC 5.5/2.1 Panel Socket](https://www.tme.eu/ie/en/details/pc-010c/dc-power-connectors/ninigi/) · [TME.eu 20 A DC Rocker Switch](https://www.tme.eu/en/details/r13112lp02br0l3/rocker-switches/sci/r13-112lp-02-bbrr-0d-l-1/) | **Provisional** — measure exact delivered panel cutouts before printing `ParametricFoot` |
+| 1 | **6817-2RS Thin-Section Bearing** | **`85 × 110 × 13 mm`** (`6817` / `61817`, generic — do **not** buy €200 SKF!) | [Kugellager-Express DE (€24.22)](https://www.kugellager-express.de/deep-groove-ball-bearing-6817-61817-2rs-85x110x13-mm) | **Exact** (`84.9 / 110.3 mm` seats) |
+| 6 | **85 mm Adjustable M3 Ball-End Link Rods** | **M3** metal turnbuckle / tie rod, choose **`85 mm`** (hole-to-hole) or adjustable **`80–90 mm`** | [AliExpress M3 Adjustable Tie Rod](https://www.aliexpress.com/item/1005006494242707.html) · [AliExpress M3 85 mm Linkage](https://www.aliexpress.com/item/1005007319945880.html) | **Exact `85.0 mm` C-to-C** (+ `2 mm` M3 spacer if ball width < `8.25 mm`) |
+| 1 set | **Rear Panel Connectors, E-Stop & Wiring** | Panel `5.5×2.1 mm` DC socket (`≥6 A`), main rocker switch, latching motor E-stop + `5 A` inline blade fuse, `5 mm` status LED + `330 Ω` resistor, `28 AWG` silicone wire (4-wire I2C neck run), `18 AWG` power wire, short USB-A→USB-C cables (2×), USB-C power pigtail | [TME.eu DC 5.5/2.1 Socket](https://www.tme.eu/ie/en/details/pc-010c/dc-power-connectors/ninigi/) · [TME.eu 20 A Rocker Switch](https://www.tme.eu/en/details/r13112lp02br0l3/rocker-switches/sci/r13-112lp-02-bbrr-0d-l-1/) | **Provisional** — measure delivered panel cutouts before printing `ParametricFoot` |
+
+> **Cost-saving note on DC-DC Bucks:** The Pololu `D36V28F5` + `D36V50F6` pair (`~€55` combined) are rock-solid fixed-voltage regulators with reverse-voltage, short-circuit, and thermal protection. If you prefer lower cost, any fixed `12 V → 5.1 V 3 A` USB-C buck (`~€6`) + fixed `12 V → 6.0 V 5 A` RC UBEC (`~€9`) works electrically — just verify output voltage on a multimeter before connecting and adjust `Buck5V*` / `Buck6V*` in `MasterParameters`!
+
+---
+
+## 3. Complete Port-by-Port Trace (Zero Missing Ports)
+
+| Board | Ports Available | Used Connections | Spare Ports |
+|---|---|---|---|
+| **Raspberry Pi 4 Model B** | `4× USB-A`, `1× USB-C (pwr)`, `1× CSI`, `40-pin GPIO` | • `USB-A #1` → Waveshare Bus Servo Adapter (A) (`USB-C`)<br>• `USB-A #2` → Seeed ReSpeaker Lite (`USB-C`)<br>• `USB-C (pwr)` ← Buck 1 (`5.0 V / 3.2 A`)<br>• `CSI` → Pi Camera rev 1.3 (`30 cm` FFC ribbon)<br>• `GPIO 1, 3, 5, 6` (`3.3V, SDA, SCL, GND`) → 2× Adafruit 959 I2C Eyes (`0x70`, `0x71`)<br>• `GPIO 4, 8, 9` (`5V, GPIO14, GND`) → Official Pi 4 Case Fan | **2× USB-A**, 33 GPIO |
+| **Waveshare Bus Servo Adapter (A)** | `1× USB-C`, `1× Screw Term`, `2× 5264-3P` | • `USB-C` ← Pi 4 `USB-A #1`<br>• `Screw Term` ← Buck 2 (`6.0 V / 5.5 A`, via E-stop + 5 A fuse)<br>• `5264-3P #1` → Body Yaw SCS0009 (ID `7`)<br>• `5264-3P #2` → 8-Port `5264-3P` Servo Hub | 0 |
+| **8-Port `5264-3P` Servo Hub** | `8× 5264-3P` parallel | • `Port 1` ← Waveshare Adapter `5264-3P #2`<br>• `Ports 2–7` → 6× Head SCS0009 (IDs `1–6`, stock `15 cm` leads reach directly!) | **1 port** |
+| **Seeed ReSpeaker Lite** | `1× USB-C`, `1× JST-PH 2.0`, `1× 3.5 mm` | • `USB-C` ← Pi 4 `USB-A #2` (audio + 5 V power)<br>• `JST-PH 2.0 (2-pin)` → Visaton FRS 5 X (`8 Ω` speaker) | `3.5 mm` jack |
+| **2× Adafruit 959 Blue Eyes** | `4-pin I2C` each (`VCC, GND, SDA, SCL`) | Daisy-chained to Pi 4 `I2C1` (`3.3 V` safe logic, `0x70` left, `0x71` right with `A0` soldered) | — |

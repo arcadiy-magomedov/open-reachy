@@ -157,12 +157,24 @@ def run():
         view = Gui.ActiveDocument.ActiveView
         view.setAnimationEnabled(False)
 
+        # Capture ORIGINAL world centers BEFORE applying explosion Placement shifts!
+        orig_centers = {}
+        orig_bboxes = {}
+        for o in doc.Objects:
+            sh = getattr(o, "Shape", None) or getattr(o, "Mesh", None)
+            if sh is not None and hasattr(sh, "BoundBox"):
+                bb = sh.BoundBox
+                orig_centers[o.Name] = bb.Center
+                orig_bboxes[o.Name] = (bb.XMin, bb.YMin, bb.ZMin, bb.XMax, bb.YMax, bb.ZMax)
+
         # Apply clean explosion offsets to EVERY part, hardware model, and fastener!
         moved = 0
+        offsets = {}
         for o in doc.Objects:
             if o.TypeId == "App::DocumentObjectGroup" or o.Name == "MasterParameters":
                 continue
             dx, dy, dz = explosion_offset(o.Name)
+            offsets[o.Name] = App.Vector(dx, dy, dz)
             if (dx, dy, dz) != (0, 0, 0) and hasattr(o, "Placement"):
                 pl = o.Placement.copy()
                 pl.Base = pl.Base + App.Vector(dx, dy, dz)
@@ -178,7 +190,54 @@ def run():
         cam_node.orientation.setValue(cam_node.orientation.getValue() * rot)
         view.fitAll()
         QtGui.QApplication.processEvents()
-        view.saveImage(str(RENDERS / "exploded-full.png"), 2000, 1600, "White")
+        # Save at EXACT 2x viewport pixel aspect ratio so getPointOnViewport maps 1:1 with ZERO offset!
+        vp_w, vp_h = view.getSize()
+        out_w, out_h = int(vp_w * 2), int(vp_h * 2)
+        view.saveImage(str(RENDERS / "exploded-full.png"), out_w, out_h, "White")
+
+        # Record EXACT 2D viewport pixel projections of every electronic/mechatronic component + global bounds!
+        targets = {
+            "Raspberry Pi Pico 2 (Eyes MCU)": "HW_RaspberryPi_Pico2",
+            "74AHCT125 (3.3V->5V SPI Shifter)": "HW_LevelShifter_74AHCT125",
+            "2x MAX7219 LED Drivers": "HW_MAX7219_Driver_Right",
+            "2x Blue 8x8 Matrices (KWM-20882CBA)": "HW_BlueMatrix_Right",
+            "Pi Camera Module rev 1.3 (OV5647)": "HW_PiCamera_Rev13",
+            "Official Pi 4 Case Fan (25x25)": "HW_OfficialCaseFan",
+            "Raspberry Pi 4 Model B + Heatsink": "HW_RaspberryPi4",
+            "Visaton FRS 5 X Speaker (8 Ohm)": "HW_VisatonFRS5X",
+            "6x FEETECH SCS0009 (Head Servos)": "HW_HeadSCS0009_1",
+            "Waveshare Bus Servo Adapter (A)": "HW_WaveshareServoAdapterA",
+            "FEETECH SCS0009 (Body Yaw Servo)": "HW_FEETECH_SCS0009",
+            "6817 Bearing (85x110x13 mm)": "HW_Bearing_85x110x13",
+            "Seeed ReSpeaker Lite (XMOS XU316)": "HW_ReSpeaker_Lite_XU316",
+            "Rear Panel (USB-C / DC / Switch / LED)": "HW_RearPanel_PowerSwitch",
+        }
+        # Sample all 8 EXPLODED bbox corners of every visible object for exact viewport calibration!
+        all_u, all_v = [], []
+        for oname, (x0, y0, z0, x1, y1, z1) in orig_bboxes.items():
+            off = offsets.get(oname, App.Vector(0, 0, 0))
+            for bx in (x0 + off.x, x1 + off.x):
+                for by in (y0 + off.y, y1 + off.y):
+                    for bz in (z0 + off.z, z1 + off.z):
+                        pt2d = view.getPointOnViewport(App.Vector(bx, by, bz))
+                        all_u.append(float(pt2d[0]) / float(vp_w))
+                        all_v.append(1.0 - float(pt2d[1]) / float(vp_h))
+
+        anchors = {}
+        for label, oname in targets.items():
+            if oname not in orig_centers:
+                continue
+            # TRUE exploded 3D world center = original world center + exact explosion offset!
+            c = orig_centers[oname] + offsets.get(oname, App.Vector(0, 0, 0))
+            pt2d = view.getPointOnViewport(c)
+            u = float(pt2d[0]) / float(vp_w)
+            v = 1.0 - (float(pt2d[1]) / float(vp_h))
+            anchors[label] = {"object": oname, "u": u, "v": v}
+        (RENDERS / "exploded-anchors.json").write_text(json.dumps({
+            "vp": [vp_w, vp_h], "img": [out_w, out_h],
+            "uv_bounds": [min(all_u), min(all_v), max(all_u), max(all_v)],
+            "anchors": anchors,
+        }, indent=2) + "\n")
 
         # Also capture clean side profile exploded view showing vertical Z & front/back X stack!
         view.viewFront()

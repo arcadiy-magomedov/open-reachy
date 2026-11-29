@@ -33,6 +33,7 @@ An open-source, **fully parameterized, 3D-printable Raspberry Pi 4 desktop compa
 | **MuJoCo Motion Video & Diagnostics** | [`outputs/simulation/motion.mp4`](outputs/simulation/motion.mp4), [`outputs/simulation/motion.gif`](outputs/simulation/motion.gif), [`outputs/simulation/diagnostics.json`](outputs/simulation/diagnostics.json) |
 | **Pico 2 LED Eye Firmware** | [`firmware/eyes/`](firmware/eyes/) |
 | **50 Hz Motion Planner & MuJoCo Backend** | [`robot_runtime/`](robot_runtime/) |
+| **Polyglot Interaction & Socratic Tutor** | [`interaction/`](interaction/) & [`docs/INTERACTION_ARCHITECTURE.md`](docs/INTERACTION_ARCHITECTURE.md) *(RU/CS/EN standby/wake, Layers A+B+D chatter filter, Piper TTS + WALL-E chirps, dual child-safety guard)* |
 | **Hardware Spec Registry & CAD Guardrails** | [`cad_v2/hardware_specs.json`](cad_v2/hardware_specs.json), [`.github/copilot-instructions.md`](.github/copilot-instructions.md) |
 | **Engineering Research History** | [`RESEARCH_REPORT.md`](RESEARCH_REPORT.md) |
 

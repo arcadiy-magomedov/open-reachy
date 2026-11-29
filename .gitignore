@@ -1,0 +1,13 @@
+.venv/
+.artifacts/
+__pycache__/
+.pytest_cache/
+.cache/
+*.pyc
+*.FCBak
+.DS_Store
+*.log
+*-ready.json
+MUJOCO_LOG.TXT
+
+

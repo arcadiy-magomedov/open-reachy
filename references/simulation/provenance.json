@@ -1,0 +1,540 @@
+{
+  "repository": "pollen-robotics/reachy_mini",
+  "commit": "44ef44873ed3e8cb8052801771b799dd85522b6a",
+  "license": "Apache-2.0",
+  "classification": "UPSTREAM_REFERENCE_ONLY_NOT_PRINT_OR_PROTOTYPE_READY",
+  "attribution": "Pollen Robotics and reachy_mini contributors; see LICENSE",
+  "files": [
+    {
+      "path": "LICENSE",
+      "upstream_path": "LICENSE",
+      "commit": "44ef44873ed3e8cb8052801771b799dd85522b6a",
+      "git_blob_sha1": "2bae156ba764607d491a34535fb0fb5a02022793",
+      "lfs_sha256": null,
+      "sha256": "1cd66cd7ef50bb247f43d247f7c2a3259a600d951170e778d75c9278e5680f03",
+      "bytes": 11345
+    },
+    {
+      "path": "analytical_kinematics.py",
+      "upstream_path": "src/reachy_mini/kinematics/analytical_kinematics.py",
+      "commit": "44ef44873ed3e8cb8052801771b799dd85522b6a",
+      "git_blob_sha1": "9d966139838f0be97e94f50371a14c685611c884",
+      "lfs_sha256": null,
+      "sha256": "602b522febefa6c465be6cd92ba7934e0d4837cc6b7052bfbb3c6229eacbc942",
+      "bytes": 5328
+    },
+    {
+      "path": "backend.py",
+      "upstream_path": "src/reachy_mini/daemon/backend/mujoco/backend.py",
+      "commit": "44ef44873ed3e8cb8052801771b799dd85522b6a",
+      "git_blob_sha1": "cc1b82770b65aa96f52f8628d090abd9784c9032",
+      "lfs_sha256": null,
+      "sha256": "beac9e3ce24d6c43637f3f74505faa2b4788d8c3013a9dc91359b4505f24a3ce",
+      "bytes": 12599
+    },
+    {
+      "path": "kinematics_data.json",
+      "upstream_path": "src/reachy_mini/assets/kinematics_data.json",
+      "commit": "44ef44873ed3e8cb8052801771b799dd85522b6a",
+      "git_blob_sha1": "c20b364f6c386f17f8cc2c3901df873583fc1d31",
+      "lfs_sha256": null,
+      "sha256": "b07324cfe46515d7b3bd5be416f5f2ed87811ac1fcdb0e6ad841119e4ed9ab3b",
+      "bytes": 7430
+    },
+    {
+      "path": "mjcf/additional.xml",
+      "upstream_path": "src/reachy_mini/descriptions/reachy_mini/mjcf/additional.xml",
+      "commit": "44ef44873ed3e8cb8052801771b799dd85522b6a",
+      "git_blob_sha1": "6af78aae57d17336ae444e1a77ae04545a1c7c4f",
+      "lfs_sha256": null,
+      "sha256": "a1320f60110c6207084261ef05fcab0a4cc01a4e93c741f55aa487de7027faa3",
+      "bytes": 178
+    },
+    {
+      "path": "mjcf/assets/5w_speaker.stl",
+      "upstream_path": "src/reachy_mini/descriptions/reachy_mini/mjcf/assets/5w_speaker.stl",
+      "commit": "44ef44873ed3e8cb8052801771b799dd85522b6a",
+      "git_blob_sha1": "00a29236bdb8101ddee079de562870f3a5877e12",
+      "lfs_sha256": "89c220ac5fa6dd559fcd2f3faccb7197904ab6b882ccf5d2ad04b17a09d58b98",
+      "sha256": "89c220ac5fa6dd559fcd2f3faccb7197904ab6b882ccf5d2ad04b17a09d58b98",
+      "bytes": 229884
+    },
+    {
+      "path": "mjcf/assets/antenna.stl",
+      "upstream_path": "src/reachy_mini/descriptions/reachy_mini/mjcf/assets/antenna.stl",
+      "commit": "44ef44873ed3e8cb8052801771b799dd85522b6a",
+      "git_blob_sha1": "ebaf6395ed1a0b79029a99b13d533f99871d75e5",
+      "lfs_sha256": "01f894d2eb9cdc94e7c45944cabb6fa84074e33fb45c3ab9974744bc0e43a9cb",
+      "sha256": "01f894d2eb9cdc94e7c45944cabb6fa84074e33fb45c3ab9974744bc0e43a9cb",
+      "bytes": 1048584
+    },
+    {
+      "path": "mjcf/assets/antenna_body_3dprint.stl",
+      "upstream_path": "src/reachy_mini/descriptions/reachy_mini/mjcf/assets/antenna_body_3dprint.stl",
+      "commit": "44ef44873ed3e8cb8052801771b799dd85522b6a",
+      "git_blob_sha1": "57603870b064c815155ec0a14b722b374291a492",
+      "lfs_sha256": "3f760ace60b1a368ba7c51bcd01a152a85e66a587fb24d55886cb9d9ffb9008f",
+      "sha256": "3f760ace60b1a368ba7c51bcd01a152a85e66a587fb24d55886cb9d9ffb9008f",
+      "bytes": 241784
+    },
+    {
+      "path": "mjcf/assets/antenna_holder_l_3dprint.stl",
+      "upstream_path": "src/reachy_mini/descriptions/reachy_mini/mjcf/assets/antenna_holder_l_3dprint.stl",
+      "commit": "44ef44873ed3e8cb8052801771b799dd85522b6a",
+      "git_blob_sha1": "1307d1989abeb277c9e7cc6bf5c7077c5f876a17",
+      "lfs_sha256": "5c2f0efae648fa0174dbc374fb63f4b48f55dea18f16f407540d255d8c91a426",
+      "sha256": "5c2f0efae648fa0174dbc374fb63f4b48f55dea18f16f407540d255d8c91a426",
+      "bytes": 449784
+    },
+    {
+      "path": "mjcf/assets/antenna_holder_r_3dprint.stl",
+      "upstream_path": "src/reachy_mini/descriptions/reachy_mini/mjcf/assets/antenna_holder_r_3dprint.stl",
+      "commit": "44ef44873ed3e8cb8052801771b799dd85522b6a",
+      "git_blob_sha1": "6320e62278b058b6349e38392804b5683374c5d5",
+      "lfs_sha256": "c7cd59ec8fd200294880c062b9190f223eb7fc7c207caecbb5de28fd4accbbe1",
+      "sha256": "c7cd59ec8fd200294880c062b9190f223eb7fc7c207caecbb5de28fd4accbbe1",
+      "bytes": 465984
+    },
+    {
+      "path": "mjcf/assets/antenna_interface_3dprint.stl",
+      "upstream_path": "src/reachy_mini/descriptions/reachy_mini/mjcf/assets/antenna_interface_3dprint.stl",
+      "commit": "44ef44873ed3e8cb8052801771b799dd85522b6a",
+      "git_blob_sha1": "15b32f15011a3154fc5c832e7573d6dfac98b538",
+      "lfs_sha256": "662384ed2de2c37fff6d5bab1ba0ccb76ee03f5d1680043d255e33e879b481bb",
+      "sha256": "662384ed2de2c37fff6d5bab1ba0ccb76ee03f5d1680043d255e33e879b481bb",
+      "bytes": 179984
+    },
+    {
+      "path": "mjcf/assets/arducam.stl",
+      "upstream_path": "src/reachy_mini/descriptions/reachy_mini/mjcf/assets/arducam.stl",
+      "commit": "44ef44873ed3e8cb8052801771b799dd85522b6a",
+      "git_blob_sha1": "40bd218a8f79b1b3f786a2658cb667550c64c3c3",
+      "lfs_sha256": "dedb2f78b82216790ad43483c832744b86108dfab076a0f21938e6931beb1927",
+      "sha256": "dedb2f78b82216790ad43483c832744b86108dfab076a0f21938e6931beb1927",
+      "bytes": 1048584
+    },
+    {
+      "path": "mjcf/assets/b3b_eh.stl",
+      "upstream_path": "src/reachy_mini/descriptions/reachy_mini/mjcf/assets/b3b_eh.stl",
+      "commit": "44ef44873ed3e8cb8052801771b799dd85522b6a",
+      "git_blob_sha1": "29565d9e384e88ae8aaaa9b10ff84fb12f89ba09",
+      "lfs_sha256": "388ed3ff01359dac77cad8f1a14c4babeb4e2b72b5c1c60333fa2682bf62ac17",
+      "sha256": "388ed3ff01359dac77cad8f1a14c4babeb4e2b72b5c1c60333fa2682bf62ac17",
+      "bytes": 9884
+    },
+    {
+      "path": "mjcf/assets/b3b_eh_1.stl",
+      "upstream_path": "src/reachy_mini/descriptions/reachy_mini/mjcf/assets/b3b_eh_1.stl",
+      "commit": "44ef44873ed3e8cb8052801771b799dd85522b6a",
+      "git_blob_sha1": "268d4d96bd27d4134a27b0115589becd4a6e444b",
+      "lfs_sha256": "a741e87c71a9ff662a24ab5d6c7b8397afc6a7f7506910992814506d98d8e21f",
+      "sha256": "a741e87c71a9ff662a24ab5d6c7b8397afc6a7f7506910992814506d98d8e21f",
+      "bytes": 9884
+    },
+    {
+      "path": "mjcf/assets/bearing_85x110x13.stl",
+      "upstream_path": "src/reachy_mini/descriptions/reachy_mini/mjcf/assets/bearing_85x110x13.stl",
+      "commit": "44ef44873ed3e8cb8052801771b799dd85522b6a",
+      "git_blob_sha1": "abbeb37f153878d6b7cfa032bf1d06c34b8d3e61",
+      "lfs_sha256": "f79e3b8a1cf2da7be17907f6761acfa202fab9f759da196431712b7e20938fed",
+      "sha256": "f79e3b8a1cf2da7be17907f6761acfa202fab9f759da196431712b7e20938fed",
+      "bytes": 1048584
+    },
+    {
+      "path": "mjcf/assets/big_lens_d40.stl",
+      "upstream_path": "src/reachy_mini/descriptions/reachy_mini/mjcf/assets/big_lens_d40.stl",
+      "commit": "44ef44873ed3e8cb8052801771b799dd85522b6a",
+      "git_blob_sha1": "afa5536066cdf16c9d355babcf7782f4a2a4a54b",
+      "lfs_sha256": "4df711c8e29a677f62622d57c5cac01257ae9a44f46adb67fefb54b8fe52a6eb",
+      "sha256": "4df711c8e29a677f62622d57c5cac01257ae9a44f46adb67fefb54b8fe52a6eb",
+      "bytes": 151284
+    },
+    {
+      "path": "mjcf/assets/body_down_3dprint.stl",
+      "upstream_path": "src/reachy_mini/descriptions/reachy_mini/mjcf/assets/body_down_3dprint.stl",
+      "commit": "44ef44873ed3e8cb8052801771b799dd85522b6a",
+      "git_blob_sha1": "03cab0fe177a5db289bfc900b50bc0bf62ef7ce4",
+      "lfs_sha256": "737e674299655be49d6b37a196d21cf8b9fd95c2837667cf4e4ed8bc4a8e89fa",
+      "sha256": "737e674299655be49d6b37a196d21cf8b9fd95c2837667cf4e4ed8bc4a8e89fa",
+      "bytes": 1048584
+    },
+    {
+      "path": "mjcf/assets/body_foot_3dprint.stl",
+      "upstream_path": "src/reachy_mini/descriptions/reachy_mini/mjcf/assets/body_foot_3dprint.stl",
+      "commit": "44ef44873ed3e8cb8052801771b799dd85522b6a",
+      "git_blob_sha1": "b7f445658c9b885ba1f1de7f643bb4c8759b6ce1",
+      "lfs_sha256": "f021859da8f2b5dd663f36b7f4dd9b5e1c52485556a106b1ad66a3fed83281b8",
+      "sha256": "f021859da8f2b5dd663f36b7f4dd9b5e1c52485556a106b1ad66a3fed83281b8",
+      "bytes": 639584
+    },
+    {
+      "path": "mjcf/assets/body_top_3dprint.stl",
+      "upstream_path": "src/reachy_mini/descriptions/reachy_mini/mjcf/assets/body_top_3dprint.stl",
+      "commit": "44ef44873ed3e8cb8052801771b799dd85522b6a",
+      "git_blob_sha1": "aae367ae2dea5adaf7e6c3b041e0207a2e1af2cb",
+      "lfs_sha256": "60f406a0ff783d18bd20c0441d1e03243d11403a71e7f37ee6aa444da9110039",
+      "sha256": "60f406a0ff783d18bd20c0441d1e03243d11403a71e7f37ee6aa444da9110039",
+      "bytes": 1048584
+    },
+    {
+      "path": "mjcf/assets/body_turning_3dprint.stl",
+      "upstream_path": "src/reachy_mini/descriptions/reachy_mini/mjcf/assets/body_turning_3dprint.stl",
+      "commit": "44ef44873ed3e8cb8052801771b799dd85522b6a",
+      "git_blob_sha1": "aff15d1a3cf5bee1f753c06915ff76a8d92e4cc0",
+      "lfs_sha256": "805db06f0b88bd1d2bef6bd9c5b8afeaa364681fa8eff02465ceb14298283ae6",
+      "sha256": "805db06f0b88bd1d2bef6bd9c5b8afeaa364681fa8eff02465ceb14298283ae6",
+      "bytes": 393084
+    },
+    {
+      "path": "mjcf/assets/bts2_m2_6x8.stl",
+      "upstream_path": "src/reachy_mini/descriptions/reachy_mini/mjcf/assets/bts2_m2_6x8.stl",
+      "commit": "44ef44873ed3e8cb8052801771b799dd85522b6a",
+      "git_blob_sha1": "c9d6877ca329f3ed698cc3fbc48bda60958d1304",
+      "lfs_sha256": "303a706276ef0a3dcf8b6deeabf73969d2c48cb6628209bf0fed825b622deccb",
+      "sha256": "303a706276ef0a3dcf8b6deeabf73969d2c48cb6628209bf0fed825b622deccb",
+      "bytes": 269184
+    },
+    {
+      "path": "mjcf/assets/collision/coarse/body_top_3dprint_collider_back_0.stl",
+      "upstream_path": "src/reachy_mini/descriptions/reachy_mini/mjcf/assets/collision/coarse/body_top_3dprint_collider_back_0.stl",
+      "commit": "44ef44873ed3e8cb8052801771b799dd85522b6a",
+      "git_blob_sha1": "b134982cae9842ee326de029634c65b0f1890489",
+      "lfs_sha256": "8f92539090c8fbef3a292ffbdc6a1019828ad5e33a5b87354ad08032a59d0c35",
+      "sha256": "8f92539090c8fbef3a292ffbdc6a1019828ad5e33a5b87354ad08032a59d0c35",
+      "bytes": 4884
+    },
+    {
+      "path": "mjcf/assets/collision/coarse/body_top_3dprint_collider_back_1.stl",
+      "upstream_path": "src/reachy_mini/descriptions/reachy_mini/mjcf/assets/collision/coarse/body_top_3dprint_collider_back_1.stl",
+      "commit": "44ef44873ed3e8cb8052801771b799dd85522b6a",
+      "git_blob_sha1": "dc98ea93cd56cbf43dc023e4f3df943f20c2220d",
+      "lfs_sha256": "9186fdc67813c3b7f3fba721cbfbb14d5e6f20bcabe1897d488913b6879bfd78",
+      "sha256": "9186fdc67813c3b7f3fba721cbfbb14d5e6f20bcabe1897d488913b6879bfd78",
+      "bytes": 4784
+    },
+    {
+      "path": "mjcf/assets/collision/coarse/body_top_3dprint_collider_back_2.stl",
+      "upstream_path": "src/reachy_mini/descriptions/reachy_mini/mjcf/assets/collision/coarse/body_top_3dprint_collider_back_2.stl",
+      "commit": "44ef44873ed3e8cb8052801771b799dd85522b6a",
+      "git_blob_sha1": "592ecb1efa1423f521ef6f4ba8202982f42a1c5d",
+      "lfs_sha256": "2db1d2726afd373e145a7b3cb8340983eeff49c07f8e4057e2d4eec7f91c35df",
+      "sha256": "2db1d2726afd373e145a7b3cb8340983eeff49c07f8e4057e2d4eec7f91c35df",
+      "bytes": 4884
+    },
+    {
+      "path": "mjcf/assets/collision/coarse/body_top_3dprint_collider_back_3.stl",
+      "upstream_path": "src/reachy_mini/descriptions/reachy_mini/mjcf/assets/collision/coarse/body_top_3dprint_collider_back_3.stl",
+      "commit": "44ef44873ed3e8cb8052801771b799dd85522b6a",
+      "git_blob_sha1": "2bea29e74aa6e2c47e3e59f8fadd02cb9f36f1b5",
+      "lfs_sha256": "3e7916bfcdccd254c51143774575c7a0924a1a1939fd9a4755ae3b8f2c920bdc",
+      "sha256": "3e7916bfcdccd254c51143774575c7a0924a1a1939fd9a4755ae3b8f2c920bdc",
+      "bytes": 4884
+    },
+    {
+      "path": "mjcf/assets/collision/coarse/body_top_3dprint_collider_front_0.stl",
+      "upstream_path": "src/reachy_mini/descriptions/reachy_mini/mjcf/assets/collision/coarse/body_top_3dprint_collider_front_0.stl",
+      "commit": "44ef44873ed3e8cb8052801771b799dd85522b6a",
+      "git_blob_sha1": "728659d336df95aa543bf2e93753747d4aa6ed88",
+      "lfs_sha256": "94d9c386d10344ae4fa03baae3ea0ca935c8ab2a5d41352a4b4c59c3ac2fd9e1",
+      "sha256": "94d9c386d10344ae4fa03baae3ea0ca935c8ab2a5d41352a4b4c59c3ac2fd9e1",
+      "bytes": 4884
+    },
+    {
+      "path": "mjcf/assets/collision/coarse/body_top_3dprint_collider_front_1.stl",
+      "upstream_path": "src/reachy_mini/descriptions/reachy_mini/mjcf/assets/collision/coarse/body_top_3dprint_collider_front_1.stl",
+      "commit": "44ef44873ed3e8cb8052801771b799dd85522b6a",
+      "git_blob_sha1": "d296a17e93a2f2ecc90374dd69931f453c29d241",
+      "lfs_sha256": "e893cc8cd9581722ffe7798031076190cdc2264edc70694d925be5cf326b8bc2",
+      "sha256": "e893cc8cd9581722ffe7798031076190cdc2264edc70694d925be5cf326b8bc2",
+      "bytes": 4884
+    },
+    {
+      "path": "mjcf/assets/collision/coarse/body_top_3dprint_collider_front_2.stl",
+      "upstream_path": "src/reachy_mini/descriptions/reachy_mini/mjcf/assets/collision/coarse/body_top_3dprint_collider_front_2.stl",
+      "commit": "44ef44873ed3e8cb8052801771b799dd85522b6a",
+      "git_blob_sha1": "d990c5488dd499dd50f333409209da943c591a43",
+      "lfs_sha256": "1ec16d901b544cd898eb1836d4f61fc16855919bd856c82f0fd23ac180e684af",
+      "sha256": "1ec16d901b544cd898eb1836d4f61fc16855919bd856c82f0fd23ac180e684af",
+      "bytes": 4884
+    },
+    {
+      "path": "mjcf/assets/collision/coarse/head_one_3dprint_collider_0.stl",
+      "upstream_path": "src/reachy_mini/descriptions/reachy_mini/mjcf/assets/collision/coarse/head_one_3dprint_collider_0.stl",
+      "commit": "44ef44873ed3e8cb8052801771b799dd85522b6a",
+      "git_blob_sha1": "b5a036399c116ef5cf2413cecff5c2734e368e36",
+      "lfs_sha256": "9ba0e5a4dc95869e16212e69fa3712ea7f021378cf76db0b1a8d2300eaab3c64",
+      "sha256": "9ba0e5a4dc95869e16212e69fa3712ea7f021378cf76db0b1a8d2300eaab3c64",
+      "bytes": 6884
+    },
+    {
+      "path": "mjcf/assets/dc15_a01_case_b_dummy.stl",
+      "upstream_path": "src/reachy_mini/descriptions/reachy_mini/mjcf/assets/dc15_a01_case_b_dummy.stl",
+      "commit": "44ef44873ed3e8cb8052801771b799dd85522b6a",
+      "git_blob_sha1": "be16e3d867aeec0cd64d95ff10324f7b57d0da17",
+      "lfs_sha256": "0b108f9390168a9052b408b292e316112f28e11d5ca51e28a374f29ce9ef2790",
+      "sha256": "0b108f9390168a9052b408b292e316112f28e11d5ca51e28a374f29ce9ef2790",
+      "bytes": 248884
+    },
+    {
+      "path": "mjcf/assets/dc15_a01_case_f_dummy.stl",
+      "upstream_path": "src/reachy_mini/descriptions/reachy_mini/mjcf/assets/dc15_a01_case_f_dummy.stl",
+      "commit": "44ef44873ed3e8cb8052801771b799dd85522b6a",
+      "git_blob_sha1": "5a208745ff57e7141d5fcb3d2c71e4c4c22fc2b1",
+      "lfs_sha256": "6ba4e280134154b64d2c5dd2f78f95c27e682a69e77f47895ac1fb3221d8c296",
+      "sha256": "6ba4e280134154b64d2c5dd2f78f95c27e682a69e77f47895ac1fb3221d8c296",
+      "bytes": 326984
+    },
+    {
+      "path": "mjcf/assets/dc15_a01_case_m_dummy.stl",
+      "upstream_path": "src/reachy_mini/descriptions/reachy_mini/mjcf/assets/dc15_a01_case_m_dummy.stl",
+      "commit": "44ef44873ed3e8cb8052801771b799dd85522b6a",
+      "git_blob_sha1": "409e7a8400b24fa00e323e2c9f73c22d78129a95",
+      "lfs_sha256": "716c7f05cb780b5eb1dc7e614b8376e587683f2922fcb386d0b8152a73b5af68",
+      "sha256": "716c7f05cb780b5eb1dc7e614b8376e587683f2922fcb386d0b8152a73b5af68",
+      "bytes": 162184
+    },
+    {
+      "path": "mjcf/assets/dc15_a01_horn_dummy.stl",
+      "upstream_path": "src/reachy_mini/descriptions/reachy_mini/mjcf/assets/dc15_a01_horn_dummy.stl",
+      "commit": "44ef44873ed3e8cb8052801771b799dd85522b6a",
+      "git_blob_sha1": "a793ae59c5c0487bbcc0b51aba7762d399e20186",
+      "lfs_sha256": "e8990dd416d5d6603e10b6d0fd05d8f552ef045fcebdcdeebf589d881c0185fd",
+      "sha256": "e8990dd416d5d6603e10b6d0fd05d8f552ef045fcebdcdeebf589d881c0185fd",
+      "bytes": 445084
+    },
+    {
+      "path": "mjcf/assets/dc15_a01_led_cap2_dummy.stl",
+      "upstream_path": "src/reachy_mini/descriptions/reachy_mini/mjcf/assets/dc15_a01_led_cap2_dummy.stl",
+      "commit": "44ef44873ed3e8cb8052801771b799dd85522b6a",
+      "git_blob_sha1": "b8ff0e55b8b8160e539b5756e3f6bd82e62be0e9",
+      "lfs_sha256": "3c8ea014b723e253c28fa3bf5062c794b18470cd7b5d6b33e723a9638d974f25",
+      "sha256": "3c8ea014b723e253c28fa3bf5062c794b18470cd7b5d6b33e723a9638d974f25",
+      "bytes": 1684
+    },
+    {
+      "path": "mjcf/assets/glasses_dolder_3dprint.stl",
+      "upstream_path": "src/reachy_mini/descriptions/reachy_mini/mjcf/assets/glasses_dolder_3dprint.stl",
+      "commit": "44ef44873ed3e8cb8052801771b799dd85522b6a",
+      "git_blob_sha1": "ca722275ff1e16fbd72ca3fe4a9fe2d5539cdd0b",
+      "lfs_sha256": "92f37eb75055678325c86ee614e3aef8aaa2bbdbaba518824045818edff3c1b9",
+      "sha256": "92f37eb75055678325c86ee614e3aef8aaa2bbdbaba518824045818edff3c1b9",
+      "bytes": 607884
+    },
+    {
+      "path": "mjcf/assets/head_back_3dprint.stl",
+      "upstream_path": "src/reachy_mini/descriptions/reachy_mini/mjcf/assets/head_back_3dprint.stl",
+      "commit": "44ef44873ed3e8cb8052801771b799dd85522b6a",
+      "git_blob_sha1": "1c2b622228c14066b4053559d0f5abe9f25604a8",
+      "lfs_sha256": "724385740aee0c18d3ccfe5df1b79049ff84c736cf652b53f5625ac5cc83c95c",
+      "sha256": "724385740aee0c18d3ccfe5df1b79049ff84c736cf652b53f5625ac5cc83c95c",
+      "bytes": 1048584
+    },
+    {
+      "path": "mjcf/assets/head_front_3dprint.stl",
+      "upstream_path": "src/reachy_mini/descriptions/reachy_mini/mjcf/assets/head_front_3dprint.stl",
+      "commit": "44ef44873ed3e8cb8052801771b799dd85522b6a",
+      "git_blob_sha1": "cc5c788ebfeae6dc88330dfa1b59bd7f12fb9895",
+      "lfs_sha256": "6b4938a455866612ec3915da422d5e01037844fb3424c55200eea8e056363f81",
+      "sha256": "6b4938a455866612ec3915da422d5e01037844fb3424c55200eea8e056363f81",
+      "bytes": 1048584
+    },
+    {
+      "path": "mjcf/assets/head_mic_3dprint.stl",
+      "upstream_path": "src/reachy_mini/descriptions/reachy_mini/mjcf/assets/head_mic_3dprint.stl",
+      "commit": "44ef44873ed3e8cb8052801771b799dd85522b6a",
+      "git_blob_sha1": "7ac015f5fa2974656990060c12f699c40b624008",
+      "lfs_sha256": "ac3f4978f945345336481bde7b87aea91aeb97c3ce7e9433df8340923f5665bd",
+      "sha256": "ac3f4978f945345336481bde7b87aea91aeb97c3ce7e9433df8340923f5665bd",
+      "bytes": 662084
+    },
+    {
+      "path": "mjcf/assets/lens_cap_d30_3dprint.stl",
+      "upstream_path": "src/reachy_mini/descriptions/reachy_mini/mjcf/assets/lens_cap_d30_3dprint.stl",
+      "commit": "44ef44873ed3e8cb8052801771b799dd85522b6a",
+      "git_blob_sha1": "bc190353185d9502e6f671a5cda9e0c58032d572",
+      "lfs_sha256": "564787bc9073bc68c1598b4674ce751e7a7ed883d305a5cb947d3398360d3737",
+      "sha256": "564787bc9073bc68c1598b4674ce751e7a7ed883d305a5cb947d3398360d3737",
+      "bytes": 94284
+    },
+    {
+      "path": "mjcf/assets/lens_cap_d40_3dprint.stl",
+      "upstream_path": "src/reachy_mini/descriptions/reachy_mini/mjcf/assets/lens_cap_d40_3dprint.stl",
+      "commit": "44ef44873ed3e8cb8052801771b799dd85522b6a",
+      "git_blob_sha1": "d7cb1d4d52fb366632e58609b8b97eca254c81cb",
+      "lfs_sha256": "e5a6364fba94a5a82d8a6512a7e042ccc78a0766756b190af055b0f08ef56471",
+      "sha256": "e5a6364fba94a5a82d8a6512a7e042ccc78a0766756b190af055b0f08ef56471",
+      "bytes": 93684
+    },
+    {
+      "path": "mjcf/assets/m12_fisheye_lens_1_8mm.stl",
+      "upstream_path": "src/reachy_mini/descriptions/reachy_mini/mjcf/assets/m12_fisheye_lens_1_8mm.stl",
+      "commit": "44ef44873ed3e8cb8052801771b799dd85522b6a",
+      "git_blob_sha1": "4ee95bc2115804d7426f64d015b8ab1eeb86858a",
+      "lfs_sha256": "bf2e973bd164cd66b747f16e0ad6c4aafc9492e0b053fd40c283f4beba1b6015",
+      "sha256": "bf2e973bd164cd66b747f16e0ad6c4aafc9492e0b053fd40c283f4beba1b6015",
+      "bytes": 259284
+    },
+    {
+      "path": "mjcf/assets/mp01062_stewart_arm_3.stl",
+      "upstream_path": "src/reachy_mini/descriptions/reachy_mini/mjcf/assets/mp01062_stewart_arm_3.stl",
+      "commit": "44ef44873ed3e8cb8052801771b799dd85522b6a",
+      "git_blob_sha1": "4fd08b227327003a45bf104d95377eb3c24602ac",
+      "lfs_sha256": "7b64f2de2a35b6feb9ed8ef728219f1a9600dfe6fcb70256a2e555cd6c49401e",
+      "sha256": "7b64f2de2a35b6feb9ed8ef728219f1a9600dfe6fcb70256a2e555cd6c49401e",
+      "bytes": 155584
+    },
+    {
+      "path": "mjcf/assets/neck_reference_3dprint.stl",
+      "upstream_path": "src/reachy_mini/descriptions/reachy_mini/mjcf/assets/neck_reference_3dprint.stl",
+      "commit": "44ef44873ed3e8cb8052801771b799dd85522b6a",
+      "git_blob_sha1": "4452bc3d51019dbe7f420ff854a0f3226d6762c7",
+      "lfs_sha256": "5e619d224f39690c029b9e44bee7882e3650a8828e554d25c469bce3ab371ce5",
+      "sha256": "5e619d224f39690c029b9e44bee7882e3650a8828e554d25c469bce3ab371ce5",
+      "bytes": 605084
+    },
+    {
+      "path": "mjcf/assets/phs_1_7x20_5_dc10.stl",
+      "upstream_path": "src/reachy_mini/descriptions/reachy_mini/mjcf/assets/phs_1_7x20_5_dc10.stl",
+      "commit": "44ef44873ed3e8cb8052801771b799dd85522b6a",
+      "git_blob_sha1": "a0f51417e2d4e782a557a9d604bb4698a14e129b",
+      "lfs_sha256": "c3e9d4bddfe4a99c206feba0fe648c1e5caf0aefca6347c7a91ff8f425b58d35",
+      "sha256": "c3e9d4bddfe4a99c206feba0fe648c1e5caf0aefca6347c7a91ff8f425b58d35",
+      "bytes": 253184
+    },
+    {
+      "path": "mjcf/assets/phs_1_7x20_5_dc10_1.stl",
+      "upstream_path": "src/reachy_mini/descriptions/reachy_mini/mjcf/assets/phs_1_7x20_5_dc10_1.stl",
+      "commit": "44ef44873ed3e8cb8052801771b799dd85522b6a",
+      "git_blob_sha1": "f58ca0991a755c8e6960a392c0c5dcf151207344",
+      "lfs_sha256": "f9cd84a44f18b39aae56220bfcdfdbf8e39a809c57e4d07c3d7a718c7ab5669e",
+      "sha256": "f9cd84a44f18b39aae56220bfcdfdbf8e39a809c57e4d07c3d7a718c7ab5669e",
+      "bytes": 253184
+    },
+    {
+      "path": "mjcf/assets/phs_1_7x20_5_dc10_2.stl",
+      "upstream_path": "src/reachy_mini/descriptions/reachy_mini/mjcf/assets/phs_1_7x20_5_dc10_2.stl",
+      "commit": "44ef44873ed3e8cb8052801771b799dd85522b6a",
+      "git_blob_sha1": "9a284934b4a1faf77ea41e7d4581f7776624a515",
+      "lfs_sha256": "ceba1b5c64923e7b29c5a686d753748b8a99496890ebe850694cba50d306d690",
+      "sha256": "ceba1b5c64923e7b29c5a686d753748b8a99496890ebe850694cba50d306d690",
+      "bytes": 253184
+    },
+    {
+      "path": "mjcf/assets/phs_1_7x20_5_dc10_3.stl",
+      "upstream_path": "src/reachy_mini/descriptions/reachy_mini/mjcf/assets/phs_1_7x20_5_dc10_3.stl",
+      "commit": "44ef44873ed3e8cb8052801771b799dd85522b6a",
+      "git_blob_sha1": "e6535203c2c91a6b4920769a140c428760629940",
+      "lfs_sha256": "3b446022c08e14a7d7e18ddfc5a5e979347abe1f3165d7d161b630f107964b26",
+      "sha256": "3b446022c08e14a7d7e18ddfc5a5e979347abe1f3165d7d161b630f107964b26",
+      "bytes": 253184
+    },
+    {
+      "path": "mjcf/assets/pp01102_arducam_carter.stl",
+      "upstream_path": "src/reachy_mini/descriptions/reachy_mini/mjcf/assets/pp01102_arducam_carter.stl",
+      "commit": "44ef44873ed3e8cb8052801771b799dd85522b6a",
+      "git_blob_sha1": "866f890e8e519bdc0f08e10fe5d9f1a76e580522",
+      "lfs_sha256": "edc115b09647cafaf2fd023cd940817b54c33ce04496e586fe9031bd7582c5c6",
+      "sha256": "edc115b09647cafaf2fd023cd940817b54c33ce04496e586fe9031bd7582c5c6",
+      "bytes": 109484
+    },
+    {
+      "path": "mjcf/assets/small_lens_d30.stl",
+      "upstream_path": "src/reachy_mini/descriptions/reachy_mini/mjcf/assets/small_lens_d30.stl",
+      "commit": "44ef44873ed3e8cb8052801771b799dd85522b6a",
+      "git_blob_sha1": "8094f7e32450ded9ed331ccd7bbb17c5e4a806b0",
+      "lfs_sha256": "c3f62174bc76b85b39e7835fc9e005fabde685677576c6c1e40753417fa922ec",
+      "sha256": "c3f62174bc76b85b39e7835fc9e005fabde685677576c6c1e40753417fa922ec",
+      "bytes": 158484
+    },
+    {
+      "path": "mjcf/assets/stewart_link_ball.stl",
+      "upstream_path": "src/reachy_mini/descriptions/reachy_mini/mjcf/assets/stewart_link_ball.stl",
+      "commit": "44ef44873ed3e8cb8052801771b799dd85522b6a",
+      "git_blob_sha1": "1a9a1ea300afff8876d32f887b84d0d6784c54b6",
+      "lfs_sha256": "d24b6357fe780b9f54a550278fded8886524b732e2ec7765eeed1a8eee0e94bd",
+      "sha256": "d24b6357fe780b9f54a550278fded8886524b732e2ec7765eeed1a8eee0e94bd",
+      "bytes": 194484
+    },
+    {
+      "path": "mjcf/assets/stewart_link_ball__2.stl",
+      "upstream_path": "src/reachy_mini/descriptions/reachy_mini/mjcf/assets/stewart_link_ball__2.stl",
+      "commit": "44ef44873ed3e8cb8052801771b799dd85522b6a",
+      "git_blob_sha1": "24023fd4e3c3ca9000ffbb92ce8b56021836b330",
+      "lfs_sha256": "25041196fb7b87a0118d1b283e97bcd56a961aafd08527f1408cc23077e77285",
+      "sha256": "25041196fb7b87a0118d1b283e97bcd56a961aafd08527f1408cc23077e77285",
+      "bytes": 194484
+    },
+    {
+      "path": "mjcf/assets/stewart_link_rod.stl",
+      "upstream_path": "src/reachy_mini/descriptions/reachy_mini/mjcf/assets/stewart_link_rod.stl",
+      "commit": "44ef44873ed3e8cb8052801771b799dd85522b6a",
+      "git_blob_sha1": "6401019dc983f1bd1fa464c1c28dd14a6df0847a",
+      "lfs_sha256": "93ee70960df8d3a5b5ffa373d11438f0fc415d98d554d4a5e773d004fed40081",
+      "sha256": "93ee70960df8d3a5b5ffa373d11438f0fc415d98d554d4a5e773d004fed40081",
+      "bytes": 1048584
+    },
+    {
+      "path": "mjcf/assets/stewart_main_plate_3dprint.stl",
+      "upstream_path": "src/reachy_mini/descriptions/reachy_mini/mjcf/assets/stewart_main_plate_3dprint.stl",
+      "commit": "44ef44873ed3e8cb8052801771b799dd85522b6a",
+      "git_blob_sha1": "48a9f748b94c160d548f11c9eaaa4e67823ddffc",
+      "lfs_sha256": "5cfd8e409542b60a8b32579275633aa16ad2b4ffdc68ed5820c4810951f43f0f",
+      "sha256": "5cfd8e409542b60a8b32579275633aa16ad2b4ffdc68ed5820c4810951f43f0f",
+      "bytes": 340584
+    },
+    {
+      "path": "mjcf/assets/stewart_tricap_3dprint.stl",
+      "upstream_path": "src/reachy_mini/descriptions/reachy_mini/mjcf/assets/stewart_tricap_3dprint.stl",
+      "commit": "44ef44873ed3e8cb8052801771b799dd85522b6a",
+      "git_blob_sha1": "3c6c794fe86bf0a939248998b3711134abcfe7fb",
+      "lfs_sha256": "c2b3dc47028ade99f0d6d671548b3fe3c4a83a3c7e8c26b2ade8d492e8e85156",
+      "sha256": "c2b3dc47028ade99f0d6d671548b3fe3c4a83a3c7e8c26b2ade8d492e8e85156",
+      "bytes": 333184
+    },
+    {
+      "path": "mjcf/joints_properties.xml",
+      "upstream_path": "src/reachy_mini/descriptions/reachy_mini/mjcf/joints_properties.xml",
+      "commit": "44ef44873ed3e8cb8052801771b799dd85522b6a",
+      "git_blob_sha1": "7a16640837cff24078a7cd065ea8309b6b0d3363",
+      "lfs_sha256": null,
+      "sha256": "b36675fc29b0a9924e357f1a017303eeaf81830a714a718a7c0a013688601103",
+      "bytes": 1294
+    },
+    {
+      "path": "mjcf/reachy_mini.xml",
+      "upstream_path": "src/reachy_mini/descriptions/reachy_mini/mjcf/reachy_mini.xml",
+      "commit": "44ef44873ed3e8cb8052801771b799dd85522b6a",
+      "git_blob_sha1": "e9b230a749d174ce64296711dd38c4da2381a1b9",
+      "lfs_sha256": null,
+      "sha256": "efd7e49d4288e5ef53945771a1f116584aa2c8b89721b725d5d77da9f0fcbf46",
+      "bytes": 59223
+    },
+    {
+      "path": "mjcf/scene.xml",
+      "upstream_path": "src/reachy_mini/descriptions/reachy_mini/mjcf/scene.xml",
+      "commit": "44ef44873ed3e8cb8052801771b799dd85522b6a",
+      "git_blob_sha1": "ccbcc322dfeab99f84b6661c969866ca9a75254b",
+      "lfs_sha256": null,
+      "sha256": "d7c1da7ad73e50f020fcd9b87c5ca6d9d5bb22dae381cd067dce1d34df03a1cd",
+      "bytes": 928
+    },
+    {
+      "path": "mjcf/scenes/empty.xml",
+      "upstream_path": "src/reachy_mini/descriptions/reachy_mini/mjcf/scenes/empty.xml",
+      "commit": "44ef44873ed3e8cb8052801771b799dd85522b6a",
+      "git_blob_sha1": "433da3e670cb6b30e2bac6485b9149c0ca26cf19",
+      "lfs_sha256": null,
+      "sha256": "c6758a096997b1997a5cc0a296256d29334fa3cb8e86940edcaa15ce67580d6b",
+      "bytes": 1027
+    },
+    {
+      "path": "upstream_pyproject.toml",
+      "upstream_path": "pyproject.toml",
+      "commit": "44ef44873ed3e8cb8052801771b799dd85522b6a",
+      "git_blob_sha1": "1b2234f03aade9e594508864b226cc76b75aedc3",
+      "lfs_sha256": null,
+      "sha256": "1989d91ade28003bf4deaa30fcb34a3680e0c0de4acddcfde5a717e811a55d98",
+      "bytes": 6270
+    }
+  ]
+}

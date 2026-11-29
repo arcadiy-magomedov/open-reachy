@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Open Reachy — Illustrated Assembly Guide (~€238 Budget Edition)</title>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --card: #ffffff;
+    --ink: #17202a;
+    --muted: #566573;
+    --line: #e2e8f0;
+    --blue: #2563eb;
+    --blue-soft: #eff6ff;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+    --green: #16a34a;
+    --green-soft: #f0fdf4;
+    --dark: #0f172a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    background: var(--bg); color: var(--ink); line-height: 1.55;
+  }
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    color: #fff; padding: 28px 24px 24px; border-bottom: 3px solid var(--blue);
+  }
+  header .wrap { max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; }
+  header h1 { margin: 0 0 6px; font-size: 26px; letter-spacing: -0.02em; }
+  header p { margin: 0; color: #cbd5e1; font-size: 14px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; }
+  .badge {
+    font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 999px;
+    background: rgba(255,255,255,0.12); color: #f8fafc; border: 1px solid rgba(255,255,255,0.2);
+  }
+  .badge.ok { background: rgba(22,163,74,0.22); border-color: rgba(74,222,128,0.45); color: #bbf7d0; }
+
+  nav.stepbar {
+    position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(8px); border-bottom: 1px solid var(--line);
+    padding: 10px 16px; overflow-x: auto; white-space: nowrap;
+  }
+  nav.stepbar .wrap { max-width: 1180px; margin: 0 auto; display: flex; gap: 8px; align-items: center; }
+  nav.stepbar a {
+    text-decoration: none; font-size: 13px; font-weight: 600; color: var(--muted);
+    padding: 6px 11px; border-radius: 8px; border: 1px solid var(--line); background: #fff;
+    transition: all 0.15s ease;
+  }
+  nav.stepbar a:hover { border-color: var(--blue); color: var(--blue); background: var(--blue-soft); }
+
+  main { max-width: 1180px; margin: 24px auto 64px; padding: 0 18px; }
+
+  .legend {
+    display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 12px 16px; margin-bottom: 20px; font-size: 13px;
+  }
+  .dot { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -2px; }
+  .callout {
+    background: var(--amber-soft); border: 1px solid #fde68a; border-left: 4px solid var(--amber);
+    border-radius: 10px; padding: 14px 16px; margin-bottom: 24px; font-size: 14px; color: #78350f;
+  }
+  .callout.safe { background: var(--green-soft); border-color: #bbf7d0; border-left-color: var(--green); color: #14532d; }
+
+  .step-card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+    margin-bottom: 26px; overflow: hidden; box-shadow: 0 2px 10px rgba(15,23,42,0.04);
+  }
+  .step-head {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+    padding: 16px 22px; background: #f8fafc; border-bottom: 1px solid var(--line);
+  }
+  .step-title { display: flex; align-items: center; gap: 12px; }
+  .step-num {
+    width: 34px; height: 34px; border-radius: 10px; background: var(--blue); color: #fff;
+    display: grid; place-items: center; font-weight: 800; font-size: 15px; flex-shrink: 0;
+  }
+  .step-head h2 { margin: 0; font-size: 18px; }
+  .step-done {
+    display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600;
+    color: var(--muted); cursor: pointer; user-select: none;
+  }
+  .step-done input { width: 16px; height: 16px; accent-color: var(--green); }
+  .step-card.completed .step-num { background: var(--green); }
+
+  .step-body { display: grid; grid-template-columns: 1.15fr 1fr; gap: 0; }
+  @media (max-width: 880px) { .step-body { grid-template-columns: 1fr; } }
+
+  .step-img {
+    background: #ffffff; border-right: 1px solid var(--line); padding: 14px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+  }
+  @media (max-width: 880px) { .step-img { border-right: none; border-bottom: 1px solid var(--line); } }
+  .step-img img {
+    width: 100%; height: auto; border-radius: 10px; cursor: zoom-in;
+    transition: transform 0.15s ease; display: block;
+  }
+  .step-img img:hover { transform: scale(1.01); }
+  .zoom-hint { font-size: 11px; color: #94a3b8; margin-top: 6px; }
+
+  .step-info { padding: 20px 22px; }
+  .parts-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .pill {
+    font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 6px;
+    background: var(--blue-soft); color: #1d4ed8; border: 1px solid #bfdbfe;
+  }
+  .pill.fast { background: var(--amber-soft); color: #b45309; border-color: #fde68a; }
+  .pill.hw { background: var(--green-soft); color: #15803d; border-color: #bbf7d0; }
+  .step-info ol { margin: 0 0 12px; padding-left: 20px; }
+  .step-info li { margin-bottom: 8px; font-size: 14px; }
+  .tip {
+    font-size: 13px; background: #f8fafc; border: 1px solid var(--line);
+    border-radius: 8px; padding: 10px 12px; color: #334155;
+  }
+
+  section.ref-card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+    padding: 20px 22px; margin-bottom: 24px;
+  }
+  section.ref-card h2 { margin-top: 0; font-size: 19px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+  th { background: #f8fafc; font-weight: 700; color: var(--dark); }
+
+
+  .sub { font-size: 12.5px; color: var(--muted); }
+  .tbl-wrap { overflow-x: auto; }
+  .tab-bar { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tab-btn {
+    border: 1px solid var(--line); background: #f8fafc; color: var(--muted);
+    font-size: 13px; font-weight: 600; padding: 7px 12px; border-radius: 8px; cursor: pointer;
+  }
+  .tab-btn.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+  table a { color: var(--blue); text-decoration: none; font-weight: 600; }
+  table a:hover { text-decoration: underline; }
+
+  /* Lightbox */
+  #lightbox {
+    display: none; position: fixed; inset: 0; z-index: 100;
+    background: rgba(15,23,42,0.88); align-items: center; justify-content: center;
+    padding: 24px; cursor: zoom-out;
+  }
+  #lightbox.open { display: flex; }
+  #lightbox img { max-width: 95vw; max-height: 92vh; border-radius: 12px; background: #fff; box-shadow: 0 20px 60px rgba(0,0,0,0.45); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div>
+      <h1>Open Reachy — Illustrated Assembly Guide</h1>
+      <p>Master-Parameterized 3D-Printable CAD v2 &middot; Uniform scale k = 1.20 (186 &times; 186 &times; 331 mm) &middot; Prusa CORE One+</p>
+    </div>
+    <div class="badges">
+      <span class="badge ok">9/9 CAD Checks Passed</span>
+      <span class="badge">31 Printable STLs (~825.8 cm&sup3;)</span>
+      <span class="badge">7&times; SCS0009 &middot; ~&euro;238 Budget Build</span>
+      <span class="badge">Blue 8&times;8 LED Eyes</span>
+    </div>
+  </div>
+</header>
+
+<nav class="stepbar">
+  <div class="wrap">
+    <a href="#bom">BOM &amp; Print Settings</a>
+    <a href="#step1">01 Prep</a>
+    <a href="#step2">02 Foot &amp; Audio</a>
+    <a href="#step3">03 Bearing Base</a>
+    <a href="#step4">04 Yaw Drive</a>
+    <a href="#step5">05 Pi 4 &amp; Boards</a>
+    <a href="#step6">06 Motors &amp; Speaker</a>
+    <a href="#step7">07 Upper Shell</a>
+    <a href="#step8">08 Linkages &amp; Neck</a>
+    <a href="#step9">09 Eyes &amp; Camera</a>
+    <a href="#step10">10 Head Closure</a>
+    <a href="#electronics">Electronics &amp; Wiring</a>
+    <a href="#testing">Bench Testing</a>
+  </div>
+</nav>
+
+<main>
+  <div class="legend">
+    <strong>Illustration Color Key:</strong>
+    <span><i class="dot" style="background:#2e8feb"></i>New 3D-printed parts</span>
+    <span><i class="dot" style="background:#f2851f"></i>New fasteners &amp; nuts</span>
+    <span><i class="dot" style="background:#1f7a3d"></i>Purchased PCBs / electronics</span>
+    <span><i class="dot" style="background:#8cc2e6"></i>85&times;110&times;13 bearing</span>
+    <span><i class="dot" style="background:#d6dce2;border:1px solid #94a3b8"></i>Translucent context shells</span>
+  </div>
+
+  <div class="callout">
+    <strong>Pre-Build Gate:</strong> Before bulk printing all 33 STLs, print small fit coupons on your Prusa CORE One+ (<code>0.4 mm</code> nozzle) to verify <code>FitClearance</code> (<code>0.25 mm</code> nominal) for the 85&times;110&times;13 bearing pocket, M2/M2.5/M3 nut traps, and shell seam lips. Confirm exact delivered revisions of the SCS0009 POM horn, MAX7219 driver PCBs, 74AHCT125 breakout, and rear-panel connectors.
+  </div>
+
+
+  <!-- COMPLETE BILL OF MATERIALS -->
+  <section class="ref-card" id="bom">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px">
+      <h2 style="margin:0">Bill of Materials &mdash; Budget Edition (~&euro;238 Total, Under Half Reachy Mini Wireless!)</h2>
+      <div class="tab-bar">
+        <button class="tab-btn active" onclick="showBomTab('hw', this)">1. Electronics &amp; Hardware (~&euro;238)</button>
+        <button class="tab-btn" onclick="showBomTab('print', this)">2. 3D-Printed Parts (31 STLs &middot; 825.8 cm&sup3;)</button>
+        <button class="tab-btn" onclick="showBomTab('fast', this)">3. Fasteners &amp; Nuts (~66 pcs)</button>
+      </div>
+    </div>
+
+    <div id="bom-hw" class="bom-panel">
+      <p class="sub" style="margin-top:0">All components sourced for <strong>Europe / AliExpress (non-US)</strong>. Uses your owned Pi 4 &amp; Pi Camera rev 1.3; upgrades voice pickup with <strong>Seeed ReSpeaker Lite (XMOS XU316 AEC/NS/AGC + 5 W amp, &euro;24.76)</strong> and unifies all 7 servos on <strong>FEETECH SCS0009 + 1&times; Waveshare Adapter A</strong>. Machine-readable JSON: <a href="../cad/bom.json"><code>outputs/cad/bom.json</code></a>.</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th></th><th>Qty</th><th>Component &amp; Specification</th><th>Location / Role</th><th>EU / AliExpress Est.</th></tr></thead>
+          <tbody><tr><td><input type="checkbox" /></td><td><strong>1</strong></td><td><a href="https://www.raspberrypi.com/products/raspberry-pi-4-model-b/" target="_blank" rel="noopener">Raspberry Pi 4 Model B</a><br><span class="sub">85×56 mm, 58×49 M2.5 holes</span></td><td>Main computer (vertical on Pi4FanCarrier)</td><td>Owned (€0)</td></tr><tr><td><input type="checkbox" /></td><td><strong>1</strong></td><td><a href="https://www.raspberrypi.com/documentation/accessories/camera.html" target="_blank" rel="noopener">Original Pi Camera Module rev 1.3 (OV5647) + CSI ribbon</a><br><span class="sub">25×24 mm PCB, 15-pin CSI ribbon</span></td><td>Chin camera (ParametricHeadFront)</td><td>Owned (€0)</td></tr><tr><td><input type="checkbox" /></td><td><strong>7</strong></td><td><a href="https://www.gotronic.fr/art-servo-intelligent-49287.htm" target="_blank" rel="noopener">FEETECH SCS0009 Serial Bus Servo + included stock POM horns</a><br><span class="sub">23.2×12.1×25.25 mm; 0.65 kg·cm @4.8V; 25 mm head arms; trim stock POM horns</span></td><td>ALL 7 actuators: 6× Head (IDs 1–6) + 1× Body Yaw (ID 7)</td><td>GoTronic FR (€10.90 ea) / AliExpress → ~€76</td></tr><tr><td><input type="checkbox" /></td><td><strong>1</strong></td><td><a href="https://www.waveshare.com/wiki/Bus_Servo_Adapter_(A)" target="_blank" rel="noopener">Waveshare Bus Servo Adapter (A)</a><br><span class="sub">42×33 mm, Ø2.5 holes — eliminates ROBOTIS U2D2!</span></td><td>Single unified SC/SCS USB bus for ALL 7 servos (LowerBoardTray)</td><td>TinyTronics NL (€5.75) / AliExpress → ~€6</td></tr><tr><td><input type="checkbox" /></td><td><strong>1</strong></td><td><a href="https://www.reichelt.com/ie/en/shop/product/respeaker_lite_2-mic_integrated_ai_algorithms-387219" target="_blank" rel="noopener">Seeed Studio ReSpeaker Lite (SKU 107990273, XMOS XU316)</a><br><span class="sub">35×86 mm, 64 dBA SNR, USB-C UAC2; mounted behind 2 front foot acoustic slots</span></td><td>High-quality 2-mic far-field array (3 m) + hardware AEC/NS/AGC + 5 W amp</td><td>Reichelt EU (€24.76) → ~€25</td></tr><tr><td><input type="checkbox" /></td><td><strong>1</strong></td><td><a href="https://www.reichelt.com/de/en/shop/product/visaton_full-range_speaker_5_cm_8_ohm-100238" target="_blank" rel="noopener">Visaton FRS 5 X, 8 Ω (art. 2235)</a><br><span class="sub">Ø52.5 mm, 68 mm lugs, 60 mm pitch; driven directly by ReSpeaker Lite 5 W amp</span></td><td>Front-facing torso speaker (NativeSpeakerCradle)</td><td>Reichelt EU (€11.60) → ~€12</td></tr><tr><td><input type="checkbox" /></td><td><strong>1</strong></td><td><a href="https://www.raspberrypi.com/products/raspberry-pi-4-case-fan/" target="_blank" rel="noopener">Official Raspberry Pi 4 Case Fan Kit (25×25 fan + 18×18×10 heatsink)</a><br><span class="sub">Use bare 25×25 fan + heatsink; discard plastic Pi lid</span></td><td>Active Pi 4 SoC cooling (NativeFanShroud)</td><td>BerryBase / Reichelt (€4.90) → ~€5</td></tr><tr><td><input type="checkbox" /></td><td><strong>1</strong></td><td><a href="https://www.reichelt.at/at/de/shop/produkt/tischnetzteil_30_w_5_v_6_a-171051" target="_blank" rel="noopener">Mean Well GST60A05-P1J (5 V, 6 A, 30 W Certified PSU)</a><br><span class="sub">Feeds dual fused branches (Head 5 A / Yaw 2 A) via external latching motor-stop</span></td><td>External direct 5 V servo power brick (replaces 12 V + 2× Pololu bucks!)</td><td>Reichelt EU (€19.26) → ~€19</td></tr><tr><td><input type="checkbox" /></td><td><strong>1 set</strong></td><td><strong>Official 15 W USB-C Pi PSU + Latching E-Stop, Fuses & Rear Panel (USB-C, DC, switch, LED)</strong><br><span class="sub">Separate Pi logic rail from motor 5 V rails; never bridge +5 V</span></td><td>External Pi power + safety stop + stationary rear foot panel</td><td>EU / AliExpress → ~€25</td></tr><tr><td><input type="checkbox" /></td><td><strong>1</strong></td><td><strong>Thin-Section Ball Bearing 6817-2RS (85×110×13 mm)</strong><br><span class="sub">85 ID × 110 OD × 13 W mm; confirm smooth low seal drag (≤0.019 N·m total)</span></td><td>Main body-yaw bearing (ParametricFoot ↔ BodyLower)</td><td>AliExpress (~€12) / EU (€24)</td></tr><tr><td><input type="checkbox" /></td><td><strong>6</strong></td><td><strong>85 mm Metal Ball-End Link Rods + Ball Studs</strong><br><span class="sub">Verify exact center-to-center 85 mm length & M3 upper socket compatibility</span></td><td>6-DOF Stewart linkage connecting lower arms to NeckCarrier</td><td>AliExpress RC links → ~€12</td></tr><tr><td><input type="checkbox" /></td><td><strong>1</strong></td><td><a href="https://www.raspberrypi.com/products/raspberry-pi-pico-2/" target="_blank" rel="noopener">Raspberry Pi Pico 2 (non-wireless)</a><br><span class="sub">51×21 mm, 47×11.4 M2 holes; runs firmware/eyes/main.py</span></td><td>Dedicated local animated eye controller (HeadElectronicsTray)</td><td>EU Pi reseller → ~€6</td></tr><tr><td><input type="checkbox" /></td><td><strong>2</strong></td><td><a href="https://thepihut.com/products/miniature-8x8-blue-led-matrix" target="_blank" rel="noopener">LuckyLight KWM-20882CBA / Adafruit 956 Blue 8×8 LED Matrix</a><br><span class="sub">Common-cathode, 20×20×5.9 mm, 2.5 mm pitch; clears original eye aperture</span></td><td>Left & right animated eyes (MatrixCassette)</td><td>The Pi Hut / AliExpress → ~€10</td></tr><tr><td><input type="checkbox" /></td><td><strong>2+1</strong></td><td><strong>2× MAX7219 Driver Breakouts (≤32×32 mm) + 1× 74AHCT125 Level Shifter</strong><br><span class="sub">Verify RSET resistor & pinout; must be 74AHCT125 (not generic 74HC125)</span></td><td>Drives blue 8×8 eyes + 3.3 V→5 V SPI translation</td><td>AliExpress / EU → ~€5</td></tr><tr><td><input type="checkbox" /></td><td><strong>1 set</strong></td><td><strong>~450 g PETG/PLA Filament + Metric M2–M4 Screws & Hex Nuts (~66 pcs)</strong><br><span class="sub">All 31 STLs fit Prusa CORE One+ (total solid volume 825.8 cm³)</span></td><td>31 printable parts + mechanical fasteners</td><td>EU / AliExpress → ~€26</td></tr></tbody>
+        </table>
+      </div>
+      <div style="margin-top:12px;padding:10px 14px;border-radius:10px;background:var(--green-soft);border:1px solid #bbf7d0;font-size:13.5px;color:#14532d">
+        <strong>Estimated Total (incl. EU VAT, excl. shipping, Pi 4 &amp; Camera owned): ~&euro;225&ndash;&euro;250</strong> &mdash; less than half the ~&euro;550 EU price of Reachy Mini Wireless!
+      </div>
+    </div>
+
+    <div id="bom-print" class="bom-panel" style="display:none">
+      <p class="sub" style="margin-top:0">All <strong>31 watertight STLs</strong> fit the Prusa CORE One+ (<code>250 &times; 220 &times; 270 mm</code>, <code>0.4 mm</code> nozzle). Total solid volume: <strong>825.8 cm&sup3;</strong> (~380&ndash;450 g PETG/PLA at 20% infill). Complete solid STEP: <a href="../cad/reachy-mini-printable.step"><code>reachy-mini-printable.step</code></a>.</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th></th><th>STL File</th><th>Step</th><th>Material</th><th>Printed Size (X &times; Y &times; Z)</th><th>Volume</th></tr></thead>
+          <tbody><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/ParametricFoot.stl"><code>ParametricFoot.stl</code></a></td><td>Step 02</td><td>PETG</td><td>136.8 &times; 151.2 &times; 23.5 mm</td><td>80.15 cm&sup3;</td></tr><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/ParametricBodyLower.stl"><code>ParametricBodyLower.stl</code></a></td><td>Step 03</td><td>PETG</td><td>184.5 &times; 187.2 &times; 68.0 mm</td><td>142.93 cm&sup3;</td></tr><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/ParametricBodyUpper.stl"><code>ParametricBodyUpper.stl</code></a></td><td>Step 07</td><td>PLA/PETG</td><td>185.0 &times; 187.3 &times; 132.0 mm</td><td>154.77 cm&sup3;</td></tr><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/ParametricHeadRear.stl"><code>ParametricHeadRear.stl</code></a></td><td>Step 10</td><td>PLA/PETG</td><td>86.4 &times; 181.7 &times; 114.9 mm</td><td>122.88 cm&sup3;</td></tr><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/ParametricHeadFront.stl"><code>ParametricHeadFront.stl</code></a></td><td>Step 09</td><td>PLA/PETG</td><td>28.2 &times; 181.1 &times; 114.4 mm</td><td>62.52 cm&sup3;</td></tr><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/ParametricGlasses.stl"><code>ParametricGlasses.stl</code></a></td><td>Step 09</td><td>PLA/PETG</td><td>5.2 &times; 131.0 &times; 59.0 mm</td><td>9.04 cm&sup3;</td></tr><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/EyeBezelLeft.stl"><code>EyeBezelLeft.stl</code></a></td><td>Step 09</td><td>PLA</td><td>3.0 &times; 47.5 &times; 47.5 mm</td><td>4.07 cm&sup3;</td></tr><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/EyeDiffuserLeft.stl"><code>EyeDiffuserLeft.stl</code></a></td><td>Step 09</td><td>Translucent PLA/PETG</td><td>0.8 &times; 46.4 &times; 46.5 mm</td><td>1.36 cm&sup3;</td></tr><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/MatrixLeftCassette.stl"><code>MatrixLeftCassette.stl</code></a></td><td>Step 09</td><td>PETG</td><td>7.4 &times; 58.0 &times; 58.0 mm</td><td>6.27 cm&sup3;</td></tr><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/MatrixLeftBackRetainer.stl"><code>MatrixLeftBackRetainer.stl</code></a></td><td>Step 09</td><td>PETG</td><td>12.1 &times; 38.8 &times; 36.0 mm</td><td>3.89 cm&sup3;</td></tr><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/EyeBezelRight.stl"><code>EyeBezelRight.stl</code></a></td><td>Step 09</td><td>PLA</td><td>3.0 &times; 35.5 &times; 35.5 mm</td><td>1.72 cm&sup3;</td></tr><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/EyeDiffuserRight.stl"><code>EyeDiffuserRight.stl</code></a></td><td>Step 09</td><td>Translucent PLA/PETG</td><td>0.8 &times; 34.5 &times; 34.5 mm</td><td>0.75 cm&sup3;</td></tr><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/MatrixRightCassette.stl"><code>MatrixRightCassette.stl</code></a></td><td>Step 09</td><td>PETG</td><td>7.4 &times; 45.9 &times; 46.0 mm</td><td>3.92 cm&sup3;</td></tr><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/MatrixRightBackRetainer.stl"><code>MatrixRightBackRetainer.stl</code></a></td><td>Step 09</td><td>PETG</td><td>12.1 &times; 38.8 &times; 36.0 mm</td><td>3.89 cm&sup3;</td></tr><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/CameraBackRetainer.stl"><code>CameraBackRetainer.stl</code></a></td><td>Step 09</td><td>PETG</td><td>2.2 &times; 31.0 &times; 18.0 mm</td><td>0.97 cm&sup3;</td></tr><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/AudioEdgeClampL.stl"><code>AudioEdgeClampL.stl</code></a></td><td>Step 02</td><td>PETG</td><td>8.0 &times; 10.5 &times; 2.2 mm</td><td>0.17 cm&sup3;</td></tr><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/AudioEdgeClampR.stl"><code>AudioEdgeClampR.stl</code></a></td><td>Step 02</td><td>PETG</td><td>8.0 &times; 10.5 &times; 2.2 mm</td><td>0.17 cm&sup3;</td></tr><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/FixedTurnHub.stl"><code>FixedTurnHub.stl</code></a></td><td>Step 03</td><td>PETG</td><td>89.8 &times; 89.8 &times; 9.6 mm</td><td>28.17 cm&sup3;</td></tr><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/BearingClip0.stl"><code>BearingClip0.stl</code></a></td><td>Step 03</td><td>PETG</td><td>8.0 &times; 10.0 &times; 2.4 mm</td><td>0.17 cm&sup3;</td></tr><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/BearingClip120.stl"><code>BearingClip120.stl</code></a></td><td>Step 03</td><td>PETG</td><td>11.2 &times; 10.5 &times; 2.4 mm</td><td>0.17 cm&sup3;</td></tr><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/BearingClip240.stl"><code>BearingClip240.stl</code></a></td><td>Step 03</td><td>PETG</td><td>11.2 &times; 10.5 &times; 2.4 mm</td><td>0.17 cm&sup3;</td></tr><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/BearingCarrierRiser.stl"><code>BearingCarrierRiser.stl</code></a></td><td>Step 04</td><td>PETG</td><td>124.8 &times; 132.0 &times; 37.2 mm</td><td>33.29 cm&sup3;</td></tr><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/YawMotorCassette.stl"><code>YawMotorCassette.stl</code></a></td><td>Step 04</td><td>PETG</td><td>106.0 &times; 17.6 &times; 10.1 mm</td><td>6.08 cm&sup3;</td></tr><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/NativeMainplate.stl"><code>NativeMainplate.stl</code></a></td><td>Step 06</td><td>PETG</td><td>139.1 &times; 142.2 &times; 29.5 mm</td><td>43.84 cm&sup3;</td></tr><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/NativeTricap.stl"><code>NativeTricap.stl</code></a></td><td>Step 06</td><td>PETG</td><td>123.2 &times; 142.2 &times; 20.2 mm</td><td>22.06 cm&sup3;</td></tr><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/NativeNeckCarrier.stl"><code>NativeNeckCarrier.stl</code></a></td><td>Step 08</td><td>PETG</td><td>50.3 &times; 103.4 &times; 28.4 mm</td><td>36.84 cm&sup3;</td></tr><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/NativeSpeakerCradle.stl"><code>NativeSpeakerCradle.stl</code></a></td><td>Step 06</td><td>PETG</td><td>26.0 &times; 54.0 &times; 75.0 mm</td><td>9.75 cm&sup3;</td></tr><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/Pi4FanCarrier.stl"><code>Pi4FanCarrier.stl</code></a></td><td>Step 05</td><td>PETG</td><td>60.4 &times; 45.5 &times; 69.9 mm</td><td>13.22 cm&sup3;</td></tr><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/NativeFanShroud.stl"><code>NativeFanShroud.stl</code></a></td><td>Step 05</td><td>PETG</td><td>43.7 &times; 37.6 &times; 50.6 mm</td><td>6.16 cm&sup3;</td></tr><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/LowerBoardTray.stl"><code>LowerBoardTray.stl</code></a></td><td>Step 05</td><td>PETG</td><td>47.6 &times; 42.5 &times; 72.0 mm</td><td>13.36 cm&sup3;</td></tr><tr><td><input type="checkbox" /></td><td><a href="../cad/stl/HeadElectronicsTray.stl"><code>HeadElectronicsTray.stl</code></a></td><td>Step 10</td><td>PETG</td><td>15.0 &times; 64.0 &times; 58.0 mm</td><td>13.01 cm&sup3;</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="bom-fast" class="bom-panel" style="display:none">
+      <p class="sub" style="margin-top:0">Standard metric socket-head cap screws (SHCS) + hex nuts, plus 2 countersunk M2.5&times;6 screws for the head seam.</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th></th><th>Fastener Size</th><th>Qty</th><th>Assembly Location</th></tr></thead>
+          <tbody>
+            <tr><td><input type="checkbox" /></td><td><strong>M3 &times; 18 mm</strong> + M3 hex nuts</td><td>6</td><td>Upper Stewart ball joints &rarr; <code>NativeNeckCarrier</code> (Step 08)</td></tr>
+            <tr><td><input type="checkbox" /></td><td><strong>M4 &times; 12 mm</strong> + M4 hex nuts</td><td>2</td><td>Visaton FRS 5 X speaker lugs &rarr; <code>NativeSpeakerCradle</code> (Step 06)</td></tr>
+            <tr><td><input type="checkbox" /></td><td><strong>M2.5 &times; 16 mm</strong> + M2.5 hex nuts</td><td>3</td><td><code>FixedTurnHub</code> &rarr; <code>ParametricFoot</code> (Step 03)</td></tr>
+            <tr><td><input type="checkbox" /></td><td><strong>M2.5 &times; 10 mm</strong> + M2.5 hex nuts</td><td>15</td><td>Bearing clips (3), Riser bottom/top (6), Yaw cassette (2), HeadRear/Tray &rarr; NeckCarrier (4)</td></tr>
+            <tr><td><input type="checkbox" /></td><td><strong>M2.5 &times; 8 mm</strong> + M2.5 hex nuts</td><td>18</td><td>ReSpeaker Lite clamps (2), Pi 4 (4), Tricap (6), Speaker cradle (2), Body seam (4)</td></tr>
+            <tr><td><input type="checkbox" /></td><td><strong>M2.5 &times; 6 mm</strong> (countersunk)</td><td>2</td><td><code>ParametricHeadFront</code> &rarr; <code>ParametricHeadRear</code> underside lip (Step 10)</td></tr>
+            <tr><td><input type="checkbox" /></td><td><strong>M2 &times; 12 / 10 / 8 / 6 / 4 mm</strong></td><td>22+</td><td>Glasses (4), Matrix cassettes/retainers (8), SCS0009 ears/horns/shafts, Pico 2 (4), Camera (2)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 1 -->
+  <article class="step-card" id="step1">
+    <div class="step-head">
+      <div class="step-title"><span class="step-num">01</span><h2>Overview, Print Prep &amp; Pre-Build Servo Centering</h2></div>
+      <label class="step-done"><input type="checkbox" onchange="toggleDone(this)" /> Done</label>
+    </div>
+    <div class="step-body">
+      <div class="step-img">
+        <img src="images/step01_overview.png" alt="Step 01 Overview" onclick="zoom(this)" />
+        <span class="zoom-hint">Click illustration to zoom</span>
+      </div>
+      <div class="step-info">
+        <div class="parts-pills">
+          <span class="pill">31 STLs (outputs/cad/stl/)</span>
+          <span class="pill hw">6&times; FEETECH SCS0009 (Head)</span>
+          <span class="pill hw">1&times; FEETECH SCS0009 (Yaw)</span>
+        </div>
+        <ol>
+          <li>Print structural &amp; heat-adjacent mounts in <strong>PETG</strong> (<code>0.20 mm</code>, 3&ndash;4 perimeters, 20&ndash;25% gyroid). Print outer cosmetic shells in <strong>PLA or PETG</strong> (<code>0.16&ndash;0.20 mm</code>) and the two <code>0.8 mm</code> eye diffusers in <strong>translucent PLA/PETG</strong> (100% infill).</li>
+          <li>Pre-seat all captive M2.5 and M3 hex nuts into their pockets and test-thread every fastener before assembly.</li>
+          <li>On the bench, assign unique IDs <code>1&ndash;7</code> to all seven <strong>FEETECH SCS0009</strong> servos (1&ndash;6 head, 7 yaw) and center them to <code>0&deg;</code> via the single Waveshare Bus Servo Adapter (A).</li>
+        </ol>
+        <div class="tip"><strong>Live Tuning:</strong> Need tighter or looser fits? Open <code>outputs/cad/reachy-mini-parametric.FCStd</code> via <code>cad_v2/open_in_freecad.FCMacro</code>, edit <code>MasterParameters.FitClearance</code> or <code>ShellWall</code>, and recompute.</div>
+      </div>
+    </div>
+  </article>
+
+  <!-- STEP 2 -->
+  <article class="step-card" id="step2">
+    <div class="step-head">
+      <div class="step-title"><span class="step-num">02</span><h2>Stationary Foot, Rear Interface &amp; ReSpeaker Lite (XMOS XU316)</h2></div>
+      <label class="step-done"><input type="checkbox" onchange="toggleDone(this)" /> Done</label>
+    </div>
+    <div class="step-body">
+      <div class="step-img">
+        <img src="images/step02_foot_audio.png" alt="Step 02 Foot and Audio" onclick="zoom(this)" />
+        <span class="zoom-hint">Click illustration to zoom</span>
+      </div>
+      <div class="step-info">
+        <div class="parts-pills">
+          <span class="pill">ParametricFoot</span>
+          <span class="pill">AudioEdgeClampL / R</span>
+          <span class="pill hw">ReSpeaker Lite (XMOS XU316)</span>
+          <span class="pill hw">Rear USB-C / DC / Switch / LED</span>
+          <span class="pill fast">2&times; M2.5&times;8 + Nuts</span>
+        </div>
+        <ol>
+          <li>Install the <strong>USB-C bulkhead</strong>, <strong>rated DC power jack</strong>, <strong>on/off switch</strong>, and <strong>5 mm status LED</strong> into the flat rear panel of <code>ParametricFoot</code>, leaving internal lead slack toward the center.</li>
+          <li>Seat <code>2&times; M2.5</code> captive nuts into the 2 front clamp pads inside the foot floor.</li>
+          <li>Pre-plug the flexible USB-C cable and 2-pin speaker lead into the underside of the <strong>ReSpeaker Lite (XMOS XU316)</strong>, then drop the board in (2 digital MEMS microphones facing <strong>up/forward</strong> behind the 2 front perimeter acoustic slots at &plusmn;30&deg;).</li>
+          <li>Secure the board perimeter gently with <code>AudioEdgeClampL / R</code> and <code>2&times; M2.5&times;8</code> screws.</li>
+        </ol>
+        <div class="tip"><strong>Acoustic Clearance:</strong> The compact 35&times;86 mm ReSpeaker Lite sits cleanly in the front half of the foot behind its &plusmn;30&deg; acoustic slots, leaving a huge 60 mm rear bay for the rear interface plugs.</div>
+      </div>
+    </div>
+  </article>
+
+  <!-- STEP 3 -->
+  <article class="step-card" id="step3">
+    <div class="step-head">
+      <div class="step-title"><span class="step-num">03</span><h2>85&times;110&times;13 Bearing, FixedTurnHub &amp; Lower Rotating Body</h2></div>
+      <label class="step-done"><input type="checkbox" onchange="toggleDone(this)" /> Done</label>
+    </div>
+    <div class="step-body">
+      <div class="step-img">
+        <img src="images/step03_bearing_base.png" alt="Step 03 Bearing Base" onclick="zoom(this)" />
+        <span class="zoom-hint">Click illustration to zoom</span>
+      </div>
+      <div class="step-info">
+        <div class="parts-pills">
+          <span class="pill">FixedTurnHub</span>
+          <span class="pill">ParametricBodyLower</span>
+          <span class="pill">BearingClip0/120/240</span>
+          <span class="pill hw">61817 / 6817 Bearing (85&times;110&times;13)</span>
+          <span class="pill fast">3&times; M2.5&times;16 + Nuts</span>
+          <span class="pill fast">3&times; M2.5&times;10</span>
+        </div>
+        <ol>
+          <li>Seat the <strong>85&times;110&times;13 mm bearing</strong> squarely onto the <code>&Oslash;84.9 mm</code> stationary collar of <code>ParametricFoot</code>.</li>
+          <li>Route all stationary foot cables upward through the open twin channels of <code>FixedTurnHub</code>, align its 3 bosses (<code>0&deg;, 120&deg;, 240&deg;</code>), and bolt down with <code>3&times; M2.5&times;16</code> screws to clamp the inner race.</li>
+          <li>Lower <code>ParametricBodyLower</code> over the bearing outer race with its underside stop lug centered between the two <code>&plusmn;62&deg;</code> foot hard stops.</li>
+          <li>Install <code>BearingClip0</code>, <code>BearingClip120</code>, and <code>BearingClip240</code> from underneath with <code>3&times; M2.5&times;10</code> screws.</li>
+        </ol>
+        <div class="tip"><strong>Spin Test:</strong> Verify effortless rotation across the entire <code>&plusmn;60&deg;</code> sweep with clean contact against both physical hard stops and zero skirt rub.</div>
+      </div>
+    </div>
+  </article>
+
+  <!-- STEP 4 -->
+  <article class="step-card" id="step4">
+    <div class="step-head">
+      <div class="step-title"><span class="step-num">04</span><h2>BearingCarrierRiser &amp; FEETECH SCS0009 Yaw Drive</h2></div>
+      <label class="step-done"><input type="checkbox" onchange="toggleDone(this)" /> Done</label>
+    </div>
+    <div class="step-body">
+      <div class="step-img">
+        <img src="images/step04_yaw_drive.png" alt="Step 04 Yaw Drive" onclick="zoom(this)" />
+        <span class="zoom-hint">Click illustration to zoom</span>
+      </div>
+      <div class="step-info">
+        <div class="parts-pills">
+          <span class="pill">BearingCarrierRiser</span>
+          <span class="pill">YawMotorCassette</span>
+          <span class="pill hw">FEETECH SCS0009 + Stock POM Horn</span>
+          <span class="pill fast">5&times; M2.5&times;10 + Nuts</span>
+          <span class="pill fast">3&times; M2&times;8 + 1&times; M2&times;4</span>
+        </div>
+        <ol>
+          <li>Bolt <code>BearingCarrierRiser</code> onto the 3 lower bosses inside <code>ParametricBodyLower</code> using <code>3&times; M2.5&times;10</code> screws &amp; captive M2.5 nuts.</li>
+          <li>Trim the included <strong>stock POM cross horn</strong> to a single drive arm (Pollen AmazingHand method) and prepare the <code>R = 5.0 mm</code> hole for an <code>M2</code> bolt. <em>Do not 3D-print the spline.</em></li>
+          <li>Mount the pre-centered <strong>FEETECH SCS0009</strong> shaft-down in <code>YawMotorCassette</code> (<code>2&times; M2&times;8</code> + nuts) and attach the POM horn along <code>-X</code> with the supplied <code>M2&times;4</code> shaft screw.</li>
+          <li>Lower <code>YawMotorCassette</code> onto the riser's <code>X = &plusmn;48 mm</code> pads, bolt the POM horn arm to <code>FixedTurnHub</code> at <code>(-5, 0)</code> (<code>M2&times;8</code> + washer + nut), and secure the cassette with <code>2&times; M2.5&times;10</code> screws.</li>
+        </ol>
+        <div class="tip"><strong>Cable Service Loop:</strong> Leave a smooth S-loop with <code>&plusmn;60&deg;</code> twist slack for every wire crossing from the stationary foot into the rotating body.</div>
+      </div>
+    </div>
+  </article>
+
+  <!-- STEP 5 -->
+  <article class="step-card" id="step5">
+    <div class="step-head">
+      <div class="step-title"><span class="step-num">05</span><h2>Rotating Body Electronics (Pi 4, Case Fan &amp; Unified Servo Adapter)</h2></div>
+      <label class="step-done"><input type="checkbox" onchange="toggleDone(this)" /> Done</label>
+    </div>
+    <div class="step-body">
+      <div class="step-img">
+        <img src="images/step05_body_electronics.png" alt="Step 05 Body Electronics" onclick="zoom(this)" />
+        <span class="zoom-hint">Click illustration to zoom</span>
+      </div>
+      <div class="step-info">
+        <div class="parts-pills">
+          <span class="pill">Pi4FanCarrier</span>
+          <span class="pill">NativeFanShroud</span>
+          <span class="pill">LowerBoardTray</span>
+          <span class="pill hw">Raspberry Pi 4 + Case Fan</span>
+          <span class="pill hw">Waveshare Adapter (A) (Unified Bus)</span>
+          <span class="pill fast">8&times; M2.5&times;8 + 2&times; M2&times;10</span>
+        </div>
+        <ol>
+          <li>Stick the <code>18&times;18&times;10 mm</code> heatsink onto the Pi 4 SoC and bolt the <strong>Raspberry Pi 4</strong> vertically onto <code>Pi4FanCarrier</code> (ports &amp; heatsink facing inward) using <code>2&times; M2.5&times;8</code> screws + nuts.</li>
+          <li>Slide the bare <code>25&times;25</code> Official Case Fan into <code>NativeFanShroud</code> and fasten it to the two top tabs of <code>Pi4FanCarrier</code> (<code>2&times; M2&times;10</code>). Bolt the carrier onto the <code>+120&deg;</code> riser pad (<code>2&times; M2.5&times;8</code>).</li>
+          <li>Bolt the single <strong>Waveshare Bus Servo Adapter (A)</strong> onto the 4 standoffs of <code>LowerBoardTray</code> (no U2D2 required!). Bolt <code>LowerBoardTray</code> onto the <code>-120&deg;</code> riser pad (<code>2&times; M2.5&times;8</code>).</li>
+          <li>Connect short USB leads from Pi 4 to Waveshare Adapter (A) and ReSpeaker Lite (leaving 1 USB-A port spare!), plus the fan GPIO wires and regulated <code>5 V</code> yaw motor power.</li>
+        </ol>
+        <div class="tip"><strong>Serviceability:</strong> Because every body PCB mounts to the internal structural riser rather than the outer wall, the exterior shell has zero protruding bosses and lifts off cleanly for maintenance.</div>
+      </div>
+    </div>
+  </article>
+
+  <!-- STEP 6 -->
+  <article class="step-card" id="step6">
+    <div class="step-head">
+      <div class="step-title"><span class="step-num">06</span><h2>6-Actuator Stewart Motor Cage &amp; Visaton FRS 5 X Speaker</h2></div>
+      <label class="step-done"><input type="checkbox" onchange="toggleDone(this)" /> Done</label>
+    </div>
+    <div class="step-body">
+      <div class="step-img">
+        <img src="images/step06_stewart_cage_speaker.png" alt="Step 06 Stewart Cage and Speaker" onclick="zoom(this)" />
+        <span class="zoom-hint">Click illustration to zoom</span>
+      </div>
+      <div class="step-info">
+        <div class="parts-pills">
+          <span class="pill">NativeMainplate</span>
+          <span class="pill">NativeTricap</span>
+          <span class="pill">NativeSpeakerCradle</span>
+          <span class="pill hw">6&times; FEETECH SCS0009 (Head) + Arms</span>
+          <span class="pill hw">Visaton FRS 5 X (8 &Omega;)</span>
+          <span class="pill fast">3&times; M2.5&times;10 + 8&times; M2.5&times;8 + 2&times; M4&times;12</span>
+        </div>
+        <ol>
+          <li>Bolt <code>NativeMainplate</code> onto the 3 top ears of <code>BearingCarrierRiser</code> (<code>0&deg;, 150&deg;, -150&deg;</code>) with <code>3&times; M2.5&times;10</code> screws + captive nuts. Confirm its <code>120&deg;</code> relief notch clears <code>NativeFanShroud</code>.</li>
+          <li>Drop all <strong>6&times; FEETECH SCS0009 (Head)</strong> motors into the 3 paired capture slots, routing daisy-chained 3-pin TTL leads out the side wire channels to the U2D2 and the regulated <code>5 V</code> head-motor power branch.</li>
+          <li>Place <code>NativeTricap</code> over the motors and tighten <code>6&times; M2.5&times;8</code> screws. Fit the 6 horns &amp; crank arms at their neutral zero angles.</li>
+          <li>Bolt the <strong>Visaton FRS 5 X</strong> speaker (cone facing <code>+X</code> front) into <code>NativeSpeakerCradle</code> with <code>2&times; M4×12</code> screws + nuts, wire it to the ReSpeaker amp output, and mount the cradle to the front Tricap ears (<code>2&times; M2.5&times;8</code>).</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+
+  <!-- STEP 7 -->
+  <article class="step-card" id="step7">
+    <div class="step-head">
+      <div class="step-title"><span class="step-num">07</span><h2>Upper Body Shell Closure &amp; Head Cable Harness</h2></div>
+      <label class="step-done"><input type="checkbox" onchange="toggleDone(this)" /> Done</label>
+    </div>
+    <div class="step-body">
+      <div class="step-img">
+        <img src="images/step07_body_upper.png" alt="Step 07 Upper Body Closure" onclick="zoom(this)" />
+        <span class="zoom-hint">Click illustration to zoom</span>
+      </div>
+      <div class="step-info">
+        <div class="parts-pills">
+          <span class="pill">ParametricBodyUpper</span>
+          <span class="pill fast">2&times; M2.5&times;8 Seam Screws</span>
+        </div>
+        <ol>
+          <li>Route the three head leads upward through the center of <code>NativeTricap</code>: the <strong>15-pin CSI camera ribbon</strong>, a flexible <strong>USB cable</strong> from Pi 4 to Pico 2, and a dedicated <strong>regulated 5 V / GND twisted pair</strong> for the eye LED matrices.</li>
+          <li>Align <code>ParametricBodyUpper</code> with its front circular speaker grille facing <code>+X</code> and its 4 cooling vent slots over the <code>+120&deg;</code> Pi 4 / Fan bay.</li>
+          <li>Slide <code>ParametricBodyUpper</code> down onto <code>ParametricBodyLower</code>'s interlocking step-lip until flush and fasten the 4 internal seam bosses (<code>30&deg;, 150&deg;, 210&deg;, 330&deg;</code>) with <code>2&times; M2.5&times;8</code> screws.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+
+  <!-- STEP 8 -->
+  <article class="step-card" id="step8">
+    <div class="step-head">
+      <div class="step-title"><span class="step-num">08</span><h2>Stewart Linkages &amp; NativeNeckCarrier Coupling</h2></div>
+      <label class="step-done"><input type="checkbox" onchange="toggleDone(this)" /> Done</label>
+    </div>
+    <div class="step-body">
+      <div class="step-img">
+        <img src="images/step08_neck_linkages.png" alt="Step 08 Neck Linkages" onclick="zoom(this)" />
+        <span class="zoom-hint">Click illustration to zoom</span>
+      </div>
+      <div class="step-info">
+        <div class="parts-pills">
+          <span class="pill">NativeNeckCarrier</span>
+          <span class="pill hw">6&times; 85 mm Link Rods + 12 Ball Joints</span>
+          <span class="pill fast">6&times; M3&times;18 + 6&times; Captive M3 Nuts</span>
+        </div>
+        <ol>
+          <li>Slide all <code>6&times; M3</code> captive hex nuts upward into the bottom-access slots inside <code>NativeNeckCarrier</code>.</li>
+          <li>Connect the lower ends of all 6 link rods to the 6 crank-arm lower ball joints.</li>
+          <li>Feed the CSI ribbon, Pico USB cable, and 5 V eye power pair up through <code>NativeNeckCarrier</code>'s central <code>&Oslash;22 mm</code> bore with smooth slack for full head pitch/roll/yaw.</li>
+          <li>Seat all 6 upper spherical ball inserts against <code>NativeNeckCarrier</code>'s 3 paired flats and tighten all <code>6&times; M3&times;18</code> retaining screws cleanly into their captive M3 nuts.</li>
+        </ol>
+        <div class="tip"><strong>Articulation Check:</strong> Gently tilt and rotate <code>NativeNeckCarrier</code> by hand to confirm smooth 6-DOF motion with zero rod binding or cable tension.</div>
+      </div>
+    </div>
+  </article>
+
+  <!-- STEP 9 -->
+  <article class="step-card" id="step9">
+    <div class="step-head">
+      <div class="step-title"><span class="step-num">09</span><h2>Head Front Optics, Blue 8&times;8 LED Eyes &amp; Pi Camera</h2></div>
+      <label class="step-done"><input type="checkbox" onchange="toggleDone(this)" /> Done</label>
+    </div>
+    <div class="step-body">
+      <div class="step-img">
+        <img src="images/step09_head_optics.png" alt="Step 09 Head Optics" onclick="zoom(this)" />
+        <span class="zoom-hint">Click illustration to zoom</span>
+      </div>
+      <div class="step-info">
+        <div class="parts-pills">
+          <span class="pill">ParametricHeadFront</span>
+          <span class="pill">ParametricGlasses</span>
+          <span class="pill">EyeBezel + EyeDiffuser (L/R)</span>
+          <span class="pill">MatrixCassette + BackRetainer (L/R)</span>
+          <span class="pill">CameraBackRetainer</span>
+          <span class="pill hw">2&times; KWM-20882CBA + 2&times; MAX7219</span>
+          <span class="pill hw">Pi Camera rev 1.3</span>
+        </div>
+        <ol>
+          <li>Seat <code>ParametricGlasses</code> into the recessed front pocket of <code>ParametricHeadFront</code> and secure from behind with <code>4&times; M2&times;12</code> screws.</li>
+          <li>Install <code>EyeBezelLeft/Right</code> and the <code>0.8 mm</code> translucent <code>EyeDiffuserLeft/Right</code> lenses cleanly inside the eye openings.</li>
+          <li>Seat both <strong>LuckyLight KWM-20882CBA</strong> blue 8&times;8 matrices into <code>MatrixLeft/RightCassette</code> (matching pin-1 orientation to <code>firmware/eyes/max7219.py</code>) and bolt to the internal backing rings (<code>4&times; M2&times;10</code>).</li>
+          <li>Attach <code>MatrixLeft/RightBackRetainer</code> (<code>4&times; M2&times;8</code>), slide the two <strong>MAX7219</strong> driver boards into their rear rails, and connect the matrix pins &amp; daisy-chain wires.</li>
+          <li>Seat the <strong>Pi Camera rev 1.3</strong> into the chin pocket, route its CSI ribbon cleanly through the lower FFC slot, and lock with <code>CameraBackRetainer</code> + <code>2&times; M2&times;6</code> screws.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+
+  <!-- STEP 10 -->
+  <article class="step-card" id="step10">
+    <div class="step-head">
+      <div class="step-title"><span class="step-num">10</span><h2>Head Electronics Tray, Flush Head Mount &amp; Final Closure</h2></div>
+      <label class="step-done"><input type="checkbox" onchange="toggleDone(this)" /> Done</label>
+    </div>
+    <div class="step-body">
+      <div class="step-img">
+        <img src="images/step10_head_final.png" alt="Step 10 Head Final Closure" onclick="zoom(this)" />
+        <span class="zoom-hint">Click illustration to zoom</span>
+      </div>
+      <div class="step-info">
+        <div class="parts-pills">
+          <span class="pill">HeadElectronicsTray</span>
+          <span class="pill">ParametricHeadRear</span>
+          <span class="pill hw">Raspberry Pi Pico 2</span>
+          <span class="pill hw">74AHCT125 Level Shifter</span>
+          <span class="pill fast">4&times; M2&times;6 + 2&times; M2.5&times;10 + 2&times; M2.5&times;6 CSK</span>
+        </div>
+        <ol>
+          <li>Mount the <strong>Raspberry Pi Pico 2</strong> onto the left vertical standoffs of <code>HeadElectronicsTray</code> (<code>4&times; M2&times;6</code>) and slide the <strong>74AHCT125</strong> level shifter into the right cradle.</li>
+          <li>Wire Pico 2 SPI0 (<code>GPIO18 SCK</code>, <code>GPIO19 MOSI</code>, <code>GPIO17 CS</code>) &rarr; <strong>74AHCT125</strong> (3.3 V &rarr; 5 V) &rarr; Left (near) MAX7219 &rarr; Right (far) MAX7219. Feed both MAX7219 boards from the dedicated regulated <code>5 V</code> rail (not Pico 3.3 V!).</li>
+          <li>Seat <code>HeadElectronicsTray</code> onto the rear posts of <code>NativeNeckCarrier</code>, lower the smooth, antenna-free <code>ParametricHeadRear</code> <strong>flush</strong> onto <code>NativeNeckCarrier</code>, and fasten with <code>2&times; M2.5&times;10</code> screws.</li>
+          <li>Plug in the Pico 2 USB cable and Camera CSI ribbon, engage <code>ParametricHeadFront</code> onto the continuous interlocking lip, and tighten the <strong>2 hidden underside <code>M2.5&times;6</code> countersunk screws</strong>.</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+
+
+  <!-- ELECTRONIC ASSEMBLY, WIRING & PINOUTS -->
+  <section class="ref-card" id="electronics">
+    <h2>Electronic Assembly, Wiring Diagram &amp; Pinouts</h2>
+    <p class="sub" style="margin-top:0">Wire and bench-test every subsystem <strong>before closing the outer shells</strong>. Click the schematic to view full size.</p>
+    <div style="border:1px solid var(--line);border-radius:12px;padding:10px;background:#fff;margin-bottom:18px;text-align:center">
+      <img src="images/wiring-architecture.svg" alt="Electrical and Signal Wiring Architecture" style="max-width:100%;height:auto;cursor:zoom-in" onclick="zoom(this)" />
+      <div class="zoom-hint">Click schematic to zoom</div>
+    </div>
+
+    <div class="callout" style="margin-bottom:18px">
+      <strong>Critical Electrical Safety Rules:</strong>
+      <ul style="margin:6px 0 0;padding-left:20px">
+        <li><strong>Never parallel power sources:</strong> Pi 4 logic power (powered USB 3 Hub) and motor <code>5.0 V</code> rails (Mean Well GST60A05-P1J 5 V 6 A supply) share <strong>GND only</strong>—never bridge their <code>+5 V</code> lines.</li>
+        <li><strong>Never power motors through Pi USB:</strong> All 7 FEETECH SCS0009 servos can draw up to <code>~5.6&ndash;6.0 A</code> combined peak stall combined stall current; inject <code>5.0 V</code> Rail A directly at the servo power distribution bus.</li>
+        <li><strong>Never power MAX7219 LEDs from Pico 3.3 V or GPIO:</strong> Supply the dual MAX7219 drivers and 74AHCT125 <code>VCC</code> from a dedicated regulated <code>5 V</code> rail with local decoupling capacitors, and verify the <code>RSET</code> current-setting resistor before power-on.</li>
+        <li><strong>Keep mains external:</strong> Mean Well <code>5 V 6 A</code> PSU, USB-C PSU, latching hardware motor-stop, and fused Mean Well GST60A05-P1J 5 V 6 A supply live outside the robot.</li>
+      </ul>
+    </div>
+
+    <h3 style="margin:14px 0 8px">A. Raspberry Pi 4 Port &amp; Fan GPIO Map</h3>
+    <div class="tbl-wrap" style="margin-bottom:16px">
+      <table>
+        <thead><tr><th>Pi 4 Port / Pin</th><th>Connected To</th><th>Cable / Notes</th></tr></thead>
+        <tbody>
+          <tr><td><strong>USB-C Power / Gadget</strong></td><td>Rear Foot USB-C Bulkhead &rarr; External Powered RPi USB 3 Hub</td><td>Data-capable USB-C cable; carries Pi power + Mac/PC service link</td></tr>
+          <tr><td><strong>USB-A #1</strong></td><td>Waveshare Bus Servo Adapter (A) &mdash; ALL 7 SCS0009 servos</td><td>Short flexible USB cable; TTL DYNAMIXEL data bus (IDs 1&ndash;6)</td></tr>
+          <tr><td><strong>USB-A #2</strong></td><td>Waveshare Bus Servo Adapter (A) (LowerBoardTray)</td><td>Short flexible USB cable; dedicated FEETECH SC/SCS bus (yaw)</td></tr>
+          <tr><td><strong>USB-A #3</strong></td><td>Seeed ReSpeaker Lite (XMOS XU316) (ParametricFoot)</td><td>Flexible USB cable routed through <code>FixedTurnHub</code> &plusmn;60&deg; S-loop</td></tr>
+          <tr><td><strong>USB-A #4</strong></td><td>Raspberry Pi Pico 2 (Moving Head)</td><td>Thin flexible USB cable routed up through <code>NeckCarrier</code> &Oslash;22 mm bore</td></tr>
+          <tr><td><strong>CSI Camera Port</strong></td><td>Original Pi Camera rev 1.3 (OV5647)</td><td>Standard 15-pin CSI FFC ribbon; smooth loop through <code>NeckCarrier</code> bore</td></tr>
+          <tr><td><strong>GPIO Pin 4 / 6 / 8</strong></td><td>Official Pi 4 Case Fan (Red / Black / Blue)</td><td>Pin 4 = <code>5 V</code>, Pin 6 = <code>GND</code>, Pin 8 = <code>GPIO14</code> (enable fan control in <code>raspi-config</code>)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin:14px 0 8px">B. Moving Head Eye Wiring (Pico 2 &rarr; 74AHCT125 &rarr; Dual MAX7219)</h3>
+    <div class="tbl-wrap" style="margin-bottom:16px">
+      <table>
+        <thead><tr><th>Signal</th><th>Pico 2 Pin (3.3 V)</th><th>74AHCT125 Translator</th><th>Left MAX7219 (Near)</th><th>Right MAX7219 (Far)</th></tr></thead>
+        <tbody>
+          <tr><td><strong>SPI Clock (SCK)</strong></td><td><code>GPIO18</code> (Pin 24)</td><td><code>1A</code> &rarr; <code>1Y</code> (5 V)</td><td><code>CLK</code></td><td><code>CLK</code> (shared)</td></tr>
+          <tr><td><strong>SPI Data (MOSI)</strong></td><td><code>GPIO19</code> (Pin 25)</td><td><code>2A</code> &rarr; <code>2Y</code> (5 V)</td><td><code>DIN</code></td><td><code>DIN</code> &larr; Left <code>DOUT</code> (daisy-chained!)</td></tr>
+          <tr><td><strong>Chip Select (CS)</strong></td><td><code>GPIO17</code> (Pin 22)</td><td><code>3A</code> &rarr; <code>3Y</code> (5 V)</td><td><code>CS / LOAD</code></td><td><code>CS / LOAD</code> (shared)</td></tr>
+          <tr><td><strong>Output Enable</strong></td><td>&mdash;</td><td><code>1OE, 2OE, 3OE &rarr; GND</code></td><td>&mdash;</td><td>&mdash;</td></tr>
+          <tr><td><strong>Power &amp; Ground</strong></td><td>USB <code>5 V</code> (logic only) + <code>GND</code></td><td><code>VCC = 5 V</code>, <code>GND</code> + <code>0.1 &mu;F</code> cap</td><td>Dedicated <code>5 V</code> + <code>GND</code> + <code>10 &mu;F / 0.1 &mu;F</code></td><td>Dedicated <code>5 V</code> + <code>GND</code> + <code>10 &mu;F / 0.1 &mu;F</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="margin:14px 0 8px">C. Motor Buses &amp; Audio Wiring</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Subsystem</th><th>Signal Bus</th><th>Power Supply</th><th>Critical Checks</th></tr></thead>
+        <tbody>
+          <tr><td><strong>6&times; FEETECH SCS0009 (Head) Head</strong></td><td>U2D2 3-pin TTL &rarr; daisy-chained IDs <code>1&ndash;6</code></td><td>Fused 5 V Branch A (5 A) (<code>5.0 V</code>, fused)</td><td>Verify 3-pin JST polarity; never feed motor power back into U2D2 USB</td></tr>
+          <tr><td><strong>FEETECH SCS0009 Yaw</strong></td><td>Waveshare Bus Servo Adapter (A) SC TTL</td><td>Fused 5 V Branch B (2 A) (<code>5.0 V</code>, fused)</td><td>Maintain <code>&ge;4.8 V</code> at servo under load; configure <code>60&deg;/s</code>, <code>90&deg;/s&sup2;</code> soft limits</td></tr>
+          <tr><td><strong>Audio (Mic + Speaker)</strong></td><td>ReSpeaker Lite (XMOS XU316) USB &rarr; Pi 4 USB-A #3</td><td>USB bus powered</td><td>Connect Visaton FRS 5 X (<code>8 &Omega;</code>) to XVF3800 2-pin speaker amp terminal</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 7-STAGE PROGRESSIVE BENCH TESTING -->
+  <section class="ref-card" id="testing">
+    <h2>7-Stage Progressive Electronic &amp; Bench Testing</h2>
+    <p class="sub" style="margin-top:0">Complete each stage in order <strong>before enclosing the shells</strong>. Never power motors before logic and rail voltages are verified.</p>
+    <div class="callout safe">
+      <ol style="margin:0;padding-left:20px">
+        <li style="margin-bottom:8px"><strong>Cold Continuity &amp; Power-Rail Trim (Motors &amp; Pi Unplugged):</strong> Measure resistance with a multimeter—confirm zero shorts between <code>12 V</code>, <code>5 V Rail A</code>, <code>5 V Rail B</code>, and <code>GND</code>, and verify common star <code>GND</code> continuity. Power the external Mean Well <code>5 V 6 A</code> supply and confirm both Mean Well <code>GST60A05-P1J</code> fused Branch A &amp; B outputs read <code>5.00 V &plusmn; 0.1 V</code>. Press the latching hardware motor-stop and confirm both motor rails drop cleanly to <code>0 V</code>.</li>
+        <li style="margin-bottom:8px"><strong>Pi 4, Case Fan, USB-C Service &amp; Camera Bring-Up:</strong> Power Pi 4 solely via the powered RPi USB 3 Hub. Confirm SSH/USB-C access from Mac/PC, enable temperature fan control on <code>GPIO14</code> (<code>sudo raspi-config &rarr; Performance &rarr; Fan</code>), and verify <code>Pi Camera rev 1.3</code> focus &amp; orientation with <code>rpicam-still -o test.jpg</code> before locking the head closed.</li>
+        <li style="margin-bottom:8px"><strong>Audio Loopback (ReSpeaker Lite (XMOS XU316) + Visaton FRS 5 X):</strong> Confirm USB enumeration (<code>arecord -l</code> and <code>aplay -l</code>). Play a test tone (<code>speaker-test -t sine -f 440 -c 1</code>) through the Visaton speaker, then record a 5-second voice clip (<code>arecord -d 5 test.wav</code>) to verify clean 4-mic pickup through the foot acoustic slots.</li>
+        <li style="margin-bottom:8px"><strong>LED Eye Firmware Flash &amp; Serial Verification (Pico 2 + 74AHCT125 + Dual MAX7219):</strong>
+          <ul style="margin:4px 0">
+            <li>Install official Pico 2 MicroPython UF2, then copy <code>firmware/eyes/main.py</code>, <code>eye_patterns.py</code>, and <code>max7219.py</code> onto the Pico.</li>
+            <li>Verify <code>5.0 V</code> at MAX7219/74AHCT125, confirm <code>0 V</code> backfeed onto Pico <code>3.3 V</code> pins, and check <code>RSET</code> value &amp; current draw at <code>brightness: 2</code> and <code>5</code>.</li>
+            <li>Open the Pico USB serial port and send test JSON lines (confirming <code>{"type":"ready"}</code> on boot and <code>{"type":"accepted"}</code> per command):<br>
+            <code>{"version":1,"type":"eyes","expression":"curious","gaze":[-0.5,0],"brightness":2,"blink":true}</code></li>
+            <li>Verify left/right eye orientation (no rotated/mirrored matrix), smooth automatic blinking every <code>3.5 s</code>, and automatic fallback to <code>idle</code> after <code>3 s</code> without commands.</li>
+          </ul>
+        </li>
+        <li style="margin-bottom:8px"><strong>Head Servo Bus Bring-Up (U2D2 + 6&times; FEETECH SCS0009 (Head)):</strong> Connect one SCS0009 at a time to assign IDs <code>1&ndash;6</code> and baud rate. Verify neutral zero alignment <em>before</em> snapping on the 6 arms/rods. Connect all 6 on the daisy-chain with low torque limit enabled first and test smooth sync-read/write while monitoring Rail A voltage.</li>
+        <li style="margin-bottom:8px"><strong>Yaw Servo &amp; Drag Validation (Waveshare Adapter A + FEETECH SCS0009):</strong> Center SCS0009 to <code>0&deg;</code> <em>before</em> bolting the trimmed POM horn to <code>FixedTurnHub</code>. Verify servo terminal voltage stays <code>&ge;4.8 V</code> under load, measure combined bearing + cable-loop drag across <code>&plusmn;60&deg;</code> (must stay <code>&le;0.01916 N&middot;m</code> / <code>~39 gf</code> at a 50 mm lever for 2&times; torque margin), and test conservative <code>60&deg;/s</code>, <code>90&deg;/s&sup2;</code> sweeps stopping cleanly before the <code>&plusmn;62&deg;</code> physical stops.</li>
+        <li><strong>Integrated 20-Minute Thermal &amp; Safety Soak:</strong> Run camera + audio + eye animations + gentle combined head/body motion simultaneously for 15&ndash;30 minutes. Check Pi 4 CPU temp, Pololu regulator temps, servo temps, service-loop slack at extreme combined poses, hardware motor-stop response, and safe Pi shutdown.</li>
+      </ol>
+    </div>
+  </section>
+
+</main>
+
+<div id="lightbox" onclick="this.classList.remove('open')">
+  <img id="lb-img" src="" alt="Zoomed illustration" />
+</div>
+
+<script>
+  function showBomTab(id, btn) {
+    document.querySelectorAll('.bom-panel').forEach(p => p.style.display = 'none');
+    document.getElementById('bom-' + id).style.display = 'block';
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  function zoom(el) {
+    document.getElementById('lb-img').src = el.src;
+    document.getElementById('lightbox').classList.add('open');
+  }
+  function toggleDone(cb) {
+    cb.closest('.step-card').classList.toggle('completed', cb.checked);
+  }
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') document.getElementById('lightbox').classList.remove('open');
+  });
+</script>
+</body>
+</html>

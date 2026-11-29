@@ -1,0 +1,88 @@
+{
+  "classification": "MEASURED_REFERENCE_SETUP_BASELINE_NOT_PHYSICAL_VALIDATION",
+  "recorded_date": "2026-11-22",
+  "upstream_commit": "44ef44873ed3e8cb8052801771b799dd85522b6a",
+  "machine": {
+    "platform": "macOS-26.6.2-arm64",
+    "python": "3.12.13",
+    "mujoco": "3.3.0",
+    "numpy": "2.2.5",
+    "reachy-mini-rust-kinematics": "1.0.3",
+    "pillow": "11.2.1"
+  },
+  "passing_commands": [
+    "/opt/homebrew/bin/uv sync --python 3.12",
+    "python3 simulation/fetch_reference.py",
+    "/opt/homebrew/bin/uv run --frozen pytest -q tests/test_simulation_reference.py",
+    "/opt/homebrew/bin/uv run --frozen python -m simulation.smoke --render"
+  ],
+  "focused_tests": {
+    "passed": 11,
+    "failed": 0
+  },
+  "reference_inventory": {
+    "verified_files": 59,
+    "bytes": 17581738,
+    "referenced_stl_meshes": 49
+  },
+  "stages": {
+    "model_compilation": {
+      "status": "passed",
+      "nq": 37,
+      "nv": 30,
+      "joints": 16,
+      "actuators": 9,
+      "active_connect_equalities": 5,
+      "scalar_equality_rows": 15,
+      "reference_total_body_mass_kg": 1.1765282400000001
+    },
+    "neutral_analytical_kinematics": {
+      "status": "passed",
+      "rod_length_error_max_m": 6.938893903907228e-17,
+      "neutral_fk_translation_error_m": 0.0,
+      "model_zero_kinematics_z_m": 0.14958761120331887,
+      "model_qpos0_head_z_m": 0.14957113372886313,
+      "sdk_neutral_world_z_m": 0.177
+    },
+    "nonneutral_fk_probe": {
+      "status": "passed",
+      "newton_calls": 12,
+      "six_rod_error_norm_m": 9.123306585712233e-7,
+      "translation_error_m": 4.781194032043918e-7,
+      "rotation_error_rad": 3.756984355289624e-6
+    },
+    "passive_joint_neutral_initialization": {
+      "status": "passed",
+      "iterations": 12,
+      "loop_closure_error_max_m": 3.4928051340675546e-7,
+      "head_translation_error_m": 1.18742533940283e-7
+    },
+    "numerical_reference_servo_hold": {
+      "status": "passed",
+      "steps": 1000,
+      "timestep_s": 0.002,
+      "simulated_duration_s": 2.0000000000000013,
+      "all_states_finite": true,
+      "mujoco_warning_count": 0,
+      "loop_closure_error_max_m": 3.367154207927353e-7,
+      "equality_solver_residual_max_m": 3.1762218177799895e-7,
+      "head_translation_error_max_m": 9.669401441637279e-5,
+      "active_joint_error_max_rad": 0.0023223660059518147,
+      "velocity_max_rad_s": 0.008868001121420974,
+      "actuator_force_max_nm": 0.023230853098871407,
+      "contacts": 0
+    },
+    "native_render": {
+      "status": "passed",
+      "size_pixels": [640, 480],
+      "output": ".artifacts/simulation-smoke/neutral-hold.png",
+      "visually_inspected": true
+    }
+  },
+  "limitations": {
+    "physical_dynamics_validated": false,
+    "print_ready": false,
+    "prototype_ready": false,
+    "claim": "Only the unchanged official reference model's compilation, sampled kinematics and bounded idealized servo dynamics are verified. No selected DIY actuator or printed mechanism is validated. See setup.json for physical parameters and licence caveats."
+  }
+}

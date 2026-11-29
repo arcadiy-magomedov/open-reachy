@@ -1,0 +1,33 @@
+{
+  "status": "Dimension-family verified; complete bearing support and drive design in progress, not fabrication-approved.",
+  "mandatory": false,
+  "decision_rule": "Bearing use must be justified by the selected rotary support's load, friction, stiffness, wear and assembly requirements. User requires modelling/documentation IF bearings are used, not automatic selection of this candidate.",
+  "reference_evidence": {
+    "file": "references/hardware/bearing_85x110x13-metadata.json",
+    "part_name": "Bearing_85x110x13 <1>",
+    "microversion": "ac3fd0c16468a1e3078617de"
+  },
+  "candidate": {
+    "dimension_family": "6817 / 61817 single-row deep-groove ball bearing",
+    "bore_mm": 85,
+    "outside_diameter_mm": 110,
+    "width_mm": 13,
+    "manufacturer_dimension_reference": "SKF 61817 and 61817-2RS1",
+    "quantity_basis": "If this support option is chosen, one primary yaw bearing is the initial candidate. Actual quantities and any additional bearings follow the justified final support/transmission design.",
+    "closure_variant": "Open, shielded or sealed variant must be selected with contamination, seal friction and motor torque considered; suffixes are not interchangeable detail.",
+    "manufacturer_source": "https://www.skf.com/ca/en/products/rolling-bearings/ball-bearings/deep-groove-ball-bearings/productid-61817",
+    "sealed_variant_source": "https://www.skf.com/ng/products/rolling-bearings/ball-bearings/deep-groove-ball-bearings/productid-61817-2RS1",
+    "aliexpress_listing_example": "https://www.aliexpress.com/item/1005009673305122.html",
+    "marketplace_evidence": "Indexed listing identifies 6817-2RS 85x110x13 and a 6817-ZZ variant; live stock, seller quality and selected variant not verified."
+  },
+  "documentation_rules": [
+    "Manufacturer load ratings do not automatically apply to unbranded marketplace bearings.",
+    "The actual purchased bearing envelope is authoritative; internal balls/cages may be visually simplified only with explicit labelling.",
+    "Provide positive axial retention and distinct load paths through the inner and outer races.",
+    "Do not drill bearing races or treat the motor output shaft as the primary structural support.",
+    "Verify bearing fits and shaft/housing shoulders against the exact product drawing; printed fit coupons are required.",
+    "Check mounted bearing friction, stiffness, backlash and combined loads against selected yaw actuator torque.",
+    "Document every additional bearing used by the chosen transmission, not just the primary ring bearing."
+  ],
+  "sources_access": "Official SKF catalogue dimensions were retrieved via indexed manufacturer results; direct fetch returned a JavaScript application shell."
+}

@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "researched_at": "2026-11-22",
+  "printer": {
+    "user_reported_model": "Prusa CORE One+",
+    "exact_generation_and_modifications_verified": false,
+    "official_live_product_page_title": "Prusa CORE One+ (Gen 2)",
+    "provenance": "direct_manufacturer_live_unversioned_page",
+    "source": "https://www.prusa3d.com/en/product/prusa-core-one/",
+    "accessed_at": "2026-11-22",
+    "build_volume_mm": {"x": 250, "y": 220, "z": 270},
+    "filament_diameter_mm": 1.75,
+    "official_default_nozzle": {
+      "diameter_mm": 0.4,
+      "type": "High-flow Prusa Nozzle brass CHT",
+      "user_installed_nozzle_confirmed": false,
+      "abrasive_material_approval": false
+    },
+    "official_standard_limits_c": {"nozzle": 290, "bed": 120, "chamber": 55},
+    "enclosure": "Enclosed CoreXY with active chamber temperature control and automatic ventilation",
+    "official_supported_materials": ["PLA", "PETG", "Flex", "PVA", "PC", "PP", "CPE", "PVB", "ABS", "ASA", "HIPS", "PA"],
+    "advanced_materials": ["ABS", "ASA", "HIPS", "PA"],
+    "limits": [
+      "Manufacturer capability does not establish the user's installed nozzle, sheet, firmware, material stock, filtration or drying setup.",
+      "Abrasive CF/GF, glow and filled filaments require a suitable wear-resistant nozzle and approved profile; stock brass is not assumed suitable.",
+      "HT hotend and INDX are separate accessories; their temperatures, tool count and build volume are not assumed.",
+      "Prusa CORE One L is a different printer, not this 250 x 220 x 270 mm machine.",
+      "Current product URL now describes Gen 2; confirm user's generation, but do not silently upgrade recorded owned hardware."
+    ]
+  },
+  "slicer_profiles": {
+    "provenance": "direct_official_prusa_repository",
+    "repository": "https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff",
+    "revision": "0f0548d5fa09add2c105136c4d421205767d98ee",
+    "revision_date": "2026-11-12T17:10:05Z",
+    "accessed_at": "2026-11-22",
+    "index_url": "https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/0f0548d5fa09add2c105136c4d421205767d98ee/PrusaResearch/index.idx",
+    "examined_bundle_version": "2.5.16",
+    "examined_bundle_url": "https://github.com/prusa3d/PrusaSlicer-settings-prusa-fff/blob/0f0548d5fa09add2c105136c4d421205767d98ee/PrusaResearch/2.5.16.ini",
+    "minimum_prusaslicer_for_this_index_group": "2.9.6",
+    "printer_model_id": "COREONE",
+    "configuration_wizard_model_name": "Prusa CORE One && One+ && One+ (Gen 2)",
+    "default_nozzle_variant_candidate": "HF0.4",
+    "available_nozzle_variants_in_examined_bundle": ["HF0.4", "HF0.5", "HF0.6", "HF0.8", "0.25", "0.3", "0.4", "0.5", "0.6", "0.8", "HT Hotend 0.4", "HT Hotend 0.6"],
+    "configuration_guidance": "Use the official COREONE profile family and the actual installed nozzle's matching high-flow/standard variant. Select material, sheet and firmware-compatible configuration, not COREONEL, INDX or MMU3 unless those upgrades are actually installed.",
+    "legacy_repository_note": "prusa3d/PrusaSlicer-settings README explicitly redirects Prusa FDM users on PrusaSlicer 2.8.0+ to PrusaSlicer-settings-prusa-fff. The legacy repository is not the current CORE One profile source.",
+    "legacy_redirect_source": "https://github.com/prusa3d/PrusaSlicer-settings/blob/4e9de405513f7c115f9d3b0fa6120e71a93e9f2d/README.md",
+    "installation_or_profile_import_performed": false,
+    "whole_bundle_download_saved": false,
+    "tool_availability": "Parent reports PrusaSlicer was not detected in PATH or standard application location; installation/tooling records are parent-owned.",
+    "limits": ["Latest examined profile bundle compatibility is not a claim that any local slicer version is installed or configured."]
+  },
+  "reachy_reference_scale_assessment": {
+    "reference_extended_robot_dimensions_mm": [300, 200, 155],
+    "dimension_source": "https://github.com/pollen-robotics/reachy_mini/blob/44ef44873ed3e8cb8052801771b799dd85522b6a/docs/source/platforms/reachy_mini/hardware.md",
+    "fits_whole_assembled_robot_as_single_print": "Not evaluated; assembled robot bounding size is irrelevant to a verified individual print-part layout.",
+    "part_fit_status": "unverified_until_manufacturing_solids_available",
+    "reference_materials": ["ABS", "PC", "Aluminium", "Steel"],
+    "material_mapping_status": "Per-part material/process mapping unavailable. Printer material capability is compatible with researching ABS/PC shells, not a proof of equivalent structural performance.",
+    "precision_parts": "Stewart arms, rods, spherical interfaces and bearings need authoritative material/process/tolerance specifications. Do not assume they can be FDM replacements.",
+    "stl_warning": "Official MJCF/URDF meshes are simplified simulation exports; dummy motor, bearing and optics geometry is not printable functional hardware.",
+    "freecad_boundary": "Parent verified FreeCAD 1.1.4 constrained native modeling, parameter edit/save/reopen, link-preserving STEP export via Import.export and closed STL. Tool success does not prove imported simulation shapes are fabrication-ready.",
+    "required_validation_before_printing": ["Authoritative revision-specific solids and printed-part list", "Individual part bounding boxes and orientation in 250 x 220 x 270 mm build volume", "Actual material and nozzle confirmation", "Critical hole, insert, bearing and spherical-joint fit tolerances", "Part-specific wall strength, supports, warping, layer direction and shrinkage", "Appropriate ventilation/filtration and filament drying", "Clearance and assembly fit checks at reference scale"]
+  },
+  "open_decisions": ["Confirm actual printer generation and installed nozzle diameter/material/high-flow type", "Confirm available filament types/brands and drying/ventilation setup", "Approve installing PrusaSlicer only as a separate future action", "Resolve production CAD, mechanics and power BOM before slicing"],
+  "manufacturing_ready": false,
+  "tools_installed_or_system_apps_changed": false
+}

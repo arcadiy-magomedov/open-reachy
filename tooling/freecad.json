@@ -1,0 +1,26 @@
+{
+  "tool": "FreeCAD",
+  "version": "1.1.4",
+  "bundled_python_version": "3.11.14",
+  "platform": "macOS arm64",
+  "application_path": "/Applications/FreeCAD.app",
+  "automation_entry_point": "scripts/run_freecad.py",
+  "execution": "Isolated bundled Python with the FreeCAD library explicitly added to sys.path.",
+  "commands": {
+    "generate_smoke_artifacts": "python3 scripts/run_freecad.py scripts/freecad_smoke.py --output-dir .artifacts/freecad-smoke",
+    "test": "python3 -m unittest discover -s tests -p 'test_freecad_smoke.py'",
+    "core_version": "/Applications/FreeCAD.app/Contents/Resources/bin/freecadcmd --version"
+  },
+  "validated_scope": [
+    "Native constrained sketches and PartDesign Pad/Pocket features",
+    "App::Part assembly with a placed App::Link instance",
+    "Native save/reopen preserving feature history and links",
+    "Native parameter edits propagating through dependent features",
+    "Assembly-aware STEP export and geometry round-trip",
+    "Closed STL mesh export and reload"
+  ],
+  "export_requirement": "Use Import.export for assembly STEP export; Part.export dropped the linked instance in the tested FreeCAD build.",
+  "artifact_directory": ".artifacts/freecad-smoke",
+  "artifact_scope": "Automation fixture only, not Reachy CAD and not an approved manufacturing part.",
+  "system_changes": "None. The existing FreeCAD installation is used without modification."
+}

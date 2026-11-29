@@ -1,0 +1,99 @@
+{
+  "classification": "UPSTREAM_REFERENCE_ONLY_NOT_MANUFACTURING_OR_PROTOTYPE_READY",
+  "purpose": "Research/tool setup: compile the complete official Reachy Mini MuJoCo robot, cross-check analytical head kinematics, and run a bounded numerical reference-servo hold. This is not a validated DIY digital twin.",
+  "upstream": {
+    "repository": "https://github.com/pollen-robotics/reachy_mini",
+    "commit": "44ef44873ed3e8cb8052801771b799dd85522b6a",
+    "model": "src/reachy_mini/descriptions/reachy_mini/mjcf/reachy_mini.xml",
+    "scene": "src/reachy_mini/descriptions/reachy_mini/mjcf/scenes/empty.xml",
+    "analytical_wrapper": "src/reachy_mini/kinematics/analytical_kinematics.py",
+    "parameters": "src/reachy_mini/assets/kinematics_data.json",
+    "licence": "Apache-2.0; complete upstream LICENSE is included",
+    "attribution": "Pollen Robotics and reachy_mini contributors",
+    "asset_integrity": "provenance.json records exact commit, Git blob SHA-1, resolved LFS object SHA-256, local SHA-256 and byte count. Only 49 referenced STL meshes plus 10 source/model/licence files were fetched. No part/BREP files, unrelated scene assets, full SDK, Git checkout, or hardware SDK dependencies.",
+    "rust_engine": {
+      "package": "reachy-mini-rust-kinematics==1.0.3",
+      "repository": "https://github.com/pollen-robotics/reachy_mini_rust_kinematics",
+      "tag": "v1.0.3",
+      "source_commit": "b005fa58afce82df662a5fbb162c9cb4fed6cc9b",
+      "distribution_integrity": "All resolved distribution hashes are pinned by uv.lock. PyPI binary wheel is installed; its source is not vendored.",
+      "licence_note": "GitHub currently identifies this repository as Apache-2.0. The v1.0.3 source tree contains no LICENSE file and its Cargo.toml has no license field; do not infer historical redistribution permission from current repository metadata. Confirm release-level licence before redistribution."
+    }
+  },
+  "environment": {
+    "tested_os": "macOS arm64",
+    "tested_python": "3.12.13",
+    "supported_python_minor": "3.12",
+    "uv_path_on_this_machine": "/opt/homebrew/bin/uv",
+    "direct_dependencies": {
+      "mujoco": "3.3.0",
+      "numpy": "2.2.5",
+      "reachy-mini-rust-kinematics": "1.0.3",
+      "pillow": "11.2.1",
+      "pytest": "8.3.5"
+    },
+    "dependency_lock": "uv.lock",
+    "isolation": ".venv; no system package modifications",
+    "network": "Only initial public GitHub model downloads and Python package resolution/install; tests and smoke run offline. Nothing is uploaded. No server, cloud, training or reinforcement-learning dependencies."
+  },
+  "commands_from_project_root": {
+    "restore_environment": "/opt/homebrew/bin/uv sync --frozen --python 3.12.13",
+    "optional_refetch_same_verified_assets": "/opt/homebrew/bin/uv run --frozen python -m simulation.fetch_reference",
+    "focused_tests": "/opt/homebrew/bin/uv run --frozen pytest -q tests/test_simulation_reference.py",
+    "headless_smoke": "/opt/homebrew/bin/uv run --frozen python -m simulation.smoke",
+    "native_render_smoke": "/opt/homebrew/bin/uv run --frozen python -m simulation.smoke --render"
+  },
+  "outputs": {
+    "diagnostics": ".artifacts/simulation-smoke/diagnostics.json",
+    "native_image": ".artifacts/simulation-smoke/neutral-hold.png",
+    "measured_baseline": "references/simulation/verification.json",
+    "rendering": "Native MuJoCo offscreen renderer, 640x480 PNG. macOS rendering passed on this machine using the standard installed bindings; no display server or generated-art image model.",
+    "exit_status": "Zero means only setup checks passed. Compilation, analytical kinematics, neutral initialization, numerical reference hold, and rendering have distinct stage statuses. A requested failed render or any required failed check produces nonzero exit status."
+  },
+  "kinematic_interpretation": {
+    "mechanisms": "Nine position-servo actuators: yaw_body, stewart_1 through stewart_6, right_antenna, left_antenna.",
+    "joints": "16 joints: nine active hinges plus seven passive ball joints. nq=37, nv=30.",
+    "loop_constraints": "Five active MuJoCo site-connect equalities, each contributing three translational constraint rows. The sixth leg attaches the platform through passive_6 and passive_7 in the spanning tree; it must NOT receive an invented sixth equality.",
+    "parameter_units": "SI: metres and radians",
+    "motor_arm_length_m": 0.04,
+    "rod_length_m": 0.085,
+    "sdk_head_z_offset_m": 0.177,
+    "neutral": "SDK identity head pose means world translation [0,0,0.177]m, zero body yaw, and analytical Stewart targets alternating approximately +0.62654,-0.62654 radians. Antenna targets are zero in model coordinates; SDK antenna sign conversion is irrelevant at this pose.",
+    "model_qpos0_is_not_sdk_neutral": "MJCF qpos0 has zero active hinge angles and a closed head pose around z=0.149571m. Analytical FK of zero angles gives z=0.149588m; the roughly 16.5um difference is an upstream MJCF/kinematic-data discrepancy, not hidden by changing the reference files.",
+    "initialization": "Solve passive ball-joint coordinates by bounded Jacobian least-squares while fixing analytical active-joint targets and requested head pose. No relaxation of equalities, disabling collisions, modified masses, changed gains, or zero-force settling.",
+    "hold": "1000 steps at the official model's 0.002s timestep under gravity [0,0,-9.81]m/s2, with unchanged official position-servo controls, fixed base, and constant analytical neutral targets. Check finite state, MuJoCo warnings, five site-pair closure errors, head position and active joint tracking against explicit reported thresholds."
+  },
+  "validation_boundaries": {
+    "numerical_reference_hold": "Passed on this machine; not physical dynamics validation.",
+    "physical_dynamics_validated": false,
+    "manufacturing_geometry_validated": false,
+    "prototype_ready": false,
+    "contact_validation": "No contacts occurred during the neutral hold; no collision-sweep, impact, workspace or self-collision validation is claimed.",
+    "unvalidated_conditions": [
+      "Reachable workspace, singularities, branch changes and mechanical stops away from the sampled neutral/near-neutral poses",
+      "Physical six-leg linkage compliance and backlash",
+      "Real controller bandwidth, torque saturation and safety",
+      "Free-body stability, tipping, drop or floor impact: the reference base is fixed",
+      "A complete DIY manufacturing assembly or FreeCAD geometry"
+    ]
+  },
+  "missing_physical_parameters_before_diy_digital_twin_validation": [
+    "Selected nine physical motors, gear ratios, real torque-speed curves, encoder zero/sign conventions and mounting tolerances",
+    "Measured position-servo gains, latency, current and torque limits, friction, backlash, damping, reflected rotor inertia and thermal behavior",
+    "Actual chosen DIY materials, per-part measured mass, centre of mass and inertia tensors",
+    "Measured joint limits, ball-joint cone limits, rod and arm lengths, anchor frames and assembly calibration",
+    "Closed-loop compliance, play, print anisotropy, fastener and bearing stiffness",
+    "Validated collision shapes, contact friction and material compliance",
+    "Printer/material dimensional compensation, shrinkage, tolerances and load tests",
+    "Hardware comparison of neutral pose and bounded trajectories, with quantitative acceptance criteria"
+  ],
+  "controller_warning": "The imported chosen_actuator inherits perfect_actuator: kp=10, kv=0.1, forcerange=[-20,20], joint damping=0.15, frictionloss=0.1, armature=0.001. Those are reference idealized defaults, not identified parameters for a DIY build. Alternative servo defaults present in XML do not identify the selected hardware.",
+  "development_findings": [
+    {
+      "finding": "An initial extra nonneutral FK test assumed full 1e-8 pose convergence after eight Rust calls and failed: translation error 9.75um, maximum matrix error 7.64e-5.",
+      "investigation": "Pinned Rust v1.0.3 src/lib.rs:384 checks six-rod error norm >1e-6m; each forward_kinematics call makes at most one Newton/line-search update. Repeated calls stop improving once this real upstream stopping tolerance is met.",
+      "resolution": "The bounded nonneutral probe now performs at most 128 calls, reports iterations and measured errors, requires the source's rod-error norm <=1e-6m, plus explicit translation <=2um and rotation <=1e-5rad bounds. This is documented source-aware convergence, not an assertion of nanometre-level off-neutral FK. The exact neutral IK rod-length and seeded neutral FK checks retain their original 1e-8 thresholds.",
+      "source": "https://github.com/pollen-robotics/reachy_mini_rust_kinematics/blob/b005fa58afce82df662a5fbb162c9cb4fed6cc9b/src/lib.rs#L384"
+    }
+  ]
+}

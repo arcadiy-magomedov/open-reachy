@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "status": "future-interface-only-no-model-adapter-or-trained-policy",
+  "motion_generator": "generate(timestamp_s, MotionObservation|None) -> MotionCommand",
+  "coordinate_frame": "pinned head world frame; XYZ metres, WXYZ unit quaternion, yaw radians; neutral head z=0.177m",
+  "observation": {
+    "name": "observation",
+    "dtype": "float32",
+    "shape": [1, 22],
+    "fields": [
+      {"slice": [0, 3], "name": "actual_head_position_m"},
+      {"slice": [3, 7], "name": "actual_head_orientation_wxyz"},
+      {"slice": [7, 8], "name": "actual_body_yaw_rad"},
+      {"slice": [8, 15], "name": "actual_joint_positions_rad"},
+      {"slice": [15, 22], "name": "actual_joint_velocities_rad_s"}
+    ],
+    "joint_order": ["yaw_body", "stewart_1", "stewart_2", "stewart_3", "stewart_4", "stewart_5", "stewart_6"]
+  },
+  "optional_timestamp": {"name": "timestamp_s", "dtype": "float32", "shape": [1, 1]},
+  "action": {
+    "name": "target_pose",
+    "dtype": "float32",
+    "shape": [1, 8],
+    "fields": [
+      {"slice": [0, 3], "name": "head_position_m"},
+      {"slice": [3, 7], "name": "head_orientation_wxyz_unit"},
+      {"slice": [7, 8], "name": "body_yaw_rad"}
+    ],
+    "execution": "Validated high-level target through C2 retargeter, then analytical IK and MuJoCo backend; NOT servo endpoints"
+  },
+  "eyes": {
+    "protocol_version": 1,
+    "version": 1,
+    "type": "eyes",
+    "expression": ["idle", "happy", "curious", "surprised", "sleepy", "listening", "thinking"],
+    "gaze": "two finite values in [-1,1]",
+    "brightness": "integer 0..5",
+    "blink": "boolean",
+    "transport": "future Pico USB JSON high-level commands; runner transmits nothing"
+  },
+  "hardware_backend": "unavailable-no-hardware-actions",
+  "selected_native_body_yaw_limits_deg": [-60, 60],
+  "physical_validation": false
+}

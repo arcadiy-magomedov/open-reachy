@@ -1,0 +1,15 @@
+"""Convenience launcher macro: adds the project root to sys.path so live
+MasterParameters recomputes work seamlessly inside the FreeCAD GUI, then opens
+outputs/cad_v2/reachy-mini-parametric.FCStd cleanly."""
+import sys
+from pathlib import Path
+import FreeCAD as App
+import FreeCADGui as Gui
+
+ROOT = Path("/Users/magom001/Documents/projects/pi-bot")
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+doc = App.openDocument(str(ROOT / "outputs/cad/reachy-mini-parametric.FCStd"))
+Gui.ActiveDocument.ActiveView.viewIsometric()
+Gui.ActiveDocument.ActiveView.fitAll()

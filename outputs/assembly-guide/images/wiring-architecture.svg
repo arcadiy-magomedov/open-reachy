@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 660" width="1160" height="660" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif">
+  <defs>
+    <marker id="arr-pwr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/></marker>
+    <marker id="arr-usb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/></marker>
+    <marker id="arr-bus" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/></marker>
+    <marker id="arr-aud" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#9333ea"/></marker>
+  </defs>
+  <rect width="1160" height="660" fill="#ffffff" rx="14"/>
+  <text x="24" y="34" font-size="18" font-weight="800" fill="#0f172a">Reachy Mini Pi-4 Budget Edition (~&#8364;238) &#8212; Electrical &amp; Signal Architecture</text>
+  <text x="24" y="54" font-size="12" fill="#475569">Red = Power Rails (NEVER parallel USB &amp; motor power) &#183; Blue = USB / CSI Data &#183; Green = Unified FEETECH SC Bus / SPI &#183; Purple = Audio</text>
+
+  <rect x="20" y="72" width="240" height="564" rx="12" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <text x="34" y="96" font-size="13" font-weight="800" fill="#991b1b">1. EXTERNAL DESK POWER</text>
+  <text x="34" y="112" font-size="11" fill="#b91c1c">(No mains voltage inside robot)</text>
+  <rect x="36" y="132" width="208" height="72" rx="8" fill="#fff" stroke="#ef4444" stroke-width="1.5"/>
+  <text x="48" y="154" font-size="12.5" font-weight="700" fill="#0f172a">Mean Well GST60A05-P1J</text>
+  <text x="48" y="172" font-size="11" fill="#dc2626">Certified 5.0 V DC, 6 A (~&#8364;19.26)</text>
+  <text x="48" y="189" font-size="10.5" fill="#475569">Direct 5 V supply (no Pololu bucks!)</text>
+  <rect x="36" y="226" width="208" height="64" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+  <text x="48" y="248" font-size="12" font-weight="800" fill="#92400e">Latching Hardware Motor-Stop</text>
+  <text x="48" y="266" font-size="10.5" fill="#78350f">DC E-stop + Dual Fused Branches:</text>
+  <text x="48" y="281" font-size="10.5" fill="#dc2626">Branch A (5 A head) + B (2 A yaw)</text>
+  <rect x="36" y="346" width="208" height="78" rx="8" fill="#fff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="48" y="368" font-size="12" font-weight="700" fill="#0f172a">Official RPi 15 W USB-C PSU</text>
+  <text x="48" y="386" font-size="11" fill="#2563eb">Dedicated 5.1 V 3 A Pi Logic Rail</text>
+  <text x="48" y="403" font-size="10" fill="#64748b">(Optional USB-C hub for Mac/PC</text>
+  <text x="48" y="416" font-size="10" fill="#64748b">service; never bridge +5 V rails)</text>
+  <rect x="36" y="468" width="208" height="82" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="48" y="490" font-size="12" font-weight="700" fill="#1e3a8a">Host PC / Mac &amp; Home Server</text>
+  <text x="48" y="509" font-size="11" fill="#1e40af">USB-C service / SSH access</text>
+  <text x="48" y="527" font-size="11" fill="#1e40af">LAN / Wi-Fi to home AI server</text>
+  <line x1="140" y1="204" x2="140" y2="224" stroke="#dc2626" stroke-width="2" marker-end="url(#arr-pwr)"/>
+  <line x1="140" y1="468" x2="140" y2="426" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-usb)"/>
+
+  <rect x="284" y="72" width="230" height="564" rx="12" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="298" y="96" font-size="13" font-weight="800" fill="#0f172a">2. STATIONARY FOOT</text>
+  <text x="298" y="112" font-size="11" fill="#475569">(ParametricFoot &#8212; fixed to desk)</text>
+  <rect x="300" y="136" width="198" height="148" rx="8" fill="#1e293b" stroke="#0f172a" stroke-width="1.5"/>
+  <text x="312" y="158" font-size="12.5" font-weight="700" fill="#f8fafc">Compact Rear Interface Panel</text>
+  <text x="312" y="180" font-size="11" fill="#93c5fd">&#8226; USB-C Bulkhead (Pi 4 power/data)</text>
+  <text x="312" y="200" font-size="11" fill="#fca5a5">&#8226; Rated DC Jack (5 V Motor Rails)</text>
+  <text x="312" y="220" font-size="11" fill="#fde68a">&#8226; On/Off Switch (safe Pi shutdown)</text>
+  <text x="312" y="240" font-size="11" fill="#7dd3fc">&#8226; 5 mm Status LED + resistor</text>
+  <text x="312" y="266" font-size="10" fill="#cbd5e1">60 mm open rear cable cavity!</text>
+  <rect x="300" y="330" width="198" height="140" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="312" y="352" font-size="12.5" font-weight="700" fill="#14532d">Seeed ReSpeaker Lite (~&#8364;25)</text>
+  <text x="312" y="369" font-size="11" fill="#166534">XMOS XU316 (35&#215;86 mm)</text>
+  <text x="312" y="389" font-size="10.5" fill="#334155">&#8226; 2 digital MEMS mics (64 dBA SNR)</text>
+  <text x="312" y="405" font-size="10.5" fill="#334155">&#8226; On-chip AEC / NS / AGC (3 m)</text>
+  <text x="312" y="421" font-size="10.5" fill="#2563eb">&#8226; USB-C UAC2 &#8594; Pi 4 USB-A #2</text>
+  <text x="312" y="437" font-size="10.5" fill="#7e22ce">&#8226; Built-in 5 W Amp &#8594; Visaton FRS 5 X</text>
+  <text x="312" y="455" font-size="10" fill="#64748b">Front acoustic slots at &#177;30&#176;</text>
+  <rect x="300" y="510" width="198" height="96" rx="8" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.5"/>
+  <text x="312" y="532" font-size="12" font-weight="700" fill="#1e3a8a">Central Cable Bore (&#177;60&#176;)</text>
+  <text x="312" y="550" font-size="10.5" fill="#334155">S-shaped service loop through</text>
+  <text x="312" y="566" font-size="10.5" fill="#334155">FixedTurnHub (85&#215;110&#215;13 brg):</text>
+  <text x="312" y="582" font-size="10.5" fill="#dc2626">5V Motor A/B + Pi USB-C +</text>
+  <text x="312" y="596" font-size="10.5" fill="#2563eb">ReSpeaker USB + Speaker 2-pin</text>
+  <path d="M 244 258 L 270 258 L 270 198 L 298 198" fill="none" stroke="#dc2626" stroke-width="2" marker-end="url(#arr-pwr)"/>
+  <path d="M 244 385 L 260 385 L 260 176 L 298 176" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-usb)"/>
+
+  <rect x="538" y="72" width="300" height="564" rx="12" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+  <text x="552" y="96" font-size="13" font-weight="800" fill="#14532d">3. ROTATING TORSO (&#177;60&#176;)</text>
+  <text x="552" y="112" font-size="11" fill="#166534">(Internal Riser, Pi4FanCarrier, LowerBoardTray)</text>
+  <rect x="554" y="128" width="268" height="148" rx="8" fill="#fff" stroke="#16a34a" stroke-width="2"/>
+  <text x="566" y="150" font-size="13" font-weight="800" fill="#0f172a">Raspberry Pi 4 Model B (Owned)</text>
+  <text x="566" y="168" font-size="11" fill="#2563eb">&#8226; USB-C: 15 W PSU / service link</text>
+  <text x="566" y="185" font-size="11" fill="#16a34a">&#8226; USB-A #1 &#8594; Waveshare Adapter (A)</text>
+  <text x="566" y="202" font-size="11" fill="#2563eb">&#8226; USB-A #2 &#8594; ReSpeaker Lite (UAC2)</text>
+  <text x="566" y="219" font-size="11" fill="#2563eb">&#8226; USB-A #3 &#8594; Head Pico 2 (eyes JSON)</text>
+  <text x="566" y="236" font-size="11" fill="#64748b">&#8226; USB-A #4 &#8594; Spare port!</text>
+  <text x="566" y="253" font-size="11" fill="#475569">&#8226; GPIO4/6/8 (GPIO14) &#8594; Official Case Fan</text>
+  <text x="566" y="268" font-size="11" fill="#2563eb">&#8226; CSI Port &#8594; 15-pin Ribbon to Head Cam</text>
+  <rect x="554" y="294" width="268" height="148" rx="8" fill="#fff" stroke="#16a34a" stroke-width="2"/>
+  <text x="566" y="315" font-size="12.5" font-weight="800" fill="#0f172a">Single Waveshare Bus Servo Adapter (A)</text>
+  <text x="566" y="332" font-size="11" fill="#16a34a">Unified FEETECH SC TTL bus (~&#8364;5.75, no U2D2!)</text>
+  <text x="566" y="352" font-size="11" fill="#0f172a">&#8226; IDs 1&#8211;6: 6&#215; FEETECH SCS0009 Head</text>
+  <text x="566" y="368" font-size="10.5" fill="#dc2626">   Fused 5.0 V Rail A (compact 25 mm arms)</text>
+  <text x="566" y="388" font-size="11" fill="#0f172a">&#8226; ID 7: 1&#215; FEETECH SCS0009 Body Yaw</text>
+  <text x="566" y="404" font-size="10.5" fill="#dc2626">   Fused 5.0 V Rail B (&#8805;4.8 V, 60&#176;/s, 90&#176;/s&#178;)</text>
+  <text x="566" y="426" font-size="10" fill="#64748b">All 7 servos share 1 serial bus + 1 protocol!</text>
+  <rect x="554" y="460" width="268" height="66" rx="8" fill="#faf5ff" stroke="#9333ea" stroke-width="1.5"/>
+  <text x="566" y="482" font-size="12" font-weight="700" fill="#581c87">Visaton FRS 5 X Speaker (8 &#937;, ~&#8364;11.60)</text>
+  <text x="566" y="500" font-size="10.5" fill="#6b21a8">2-pin lead from ReSpeaker Lite 5 W amp out</text>
+  <text x="566" y="516" font-size="10" fill="#7e22ce">Mounted behind front chest acoustic grille</text>
+  <rect x="554" y="544" width="268" height="68" rx="8" fill="#fff" stroke="#64748b" stroke-width="1.5"/>
+  <text x="566" y="566" font-size="12" font-weight="700" fill="#0f172a">Official Pi 4 Case Fan + Heatsink (~&#8364;4.90)</text>
+  <text x="566" y="584" font-size="10.5" fill="#475569">Red &#8594; Pin 4 (5 V) &#183; Black &#8594; Pin 6 (GND)</text>
+  <text x="566" y="601" font-size="10.5" fill="#2563eb">Blue &#8594; Pin 8 (GPIO14 thermal PWM)</text>
+  <path d="M 498 555 L 522 555 L 522 165 L 552 165" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-usb)"/>
+  <path d="M 498 575 L 530 575 L 530 375 L 552 375" fill="none" stroke="#dc2626" stroke-width="2" marker-end="url(#arr-pwr)"/>
+  <path d="M 498 438 L 516 438 L 516 492 L 552 492" fill="none" stroke="#9333ea" stroke-width="2" marker-end="url(#arr-aud)"/>
+
+  <rect x="862" y="72" width="278" height="564" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="876" y="96" font-size="13" font-weight="800" fill="#1e3a8a">4. MOVING 6-DOF HEAD</text>
+  <text x="876" y="112" font-size="11" fill="#1d4ed8">(Through &#216;22 mm NeckCarrier Bore)</text>
+  <rect x="878" y="128" width="246" height="84" rx="8" fill="#fff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="890" y="150" font-size="12.5" font-weight="700" fill="#0f172a">Pi Camera Module rev 1.3 (Owned)</text>
+  <text x="890" y="168" font-size="11" fill="#2563eb">OV5647 &#183; 15-pin CSI FFC Ribbon</text>
+  <text x="890" y="185" font-size="10.5" fill="#475569">Smooth service loop through</text>
+  <text x="890" y="200" font-size="10.5" fill="#475569">NeckCarrier &#216;22 mm bore</text>
+  <rect x="878" y="232" width="246" height="106" rx="8" fill="#fff" stroke="#16a34a" stroke-width="2"/>
+  <text x="890" y="254" font-size="12.5" font-weight="800" fill="#0f172a">Raspberry Pi Pico 2 (~&#8364;6)</text>
+  <text x="890" y="272" font-size="11" fill="#2563eb">USB serial JSON &#8592; Pi 4 USB-A #3</text>
+  <text x="890" y="290" font-size="11" fill="#16a34a">SPI0: GPIO18 (SCK) &#183; GPIO19 (MOSI)</text>
+  <text x="890" y="307" font-size="11" fill="#16a34a">GPIO17 (CS) &#183; 3.3 V logic outputs</text>
+  <text x="890" y="325" font-size="10.5" fill="#dc2626">NEVER power LEDs from Pico 3.3 V!</text>
+  <rect x="878" y="358" width="246" height="90" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="890" y="380" font-size="12.5" font-weight="700" fill="#92400e">74AHCT125 Level Shifter (~&#8364;2)</text>
+  <text x="890" y="398" font-size="11" fill="#78350f">3.3 V SPI &#8594; 5.0 V SPI (SCK/MOSI/CS)</text>
+  <text x="890" y="415" font-size="10.5" fill="#475569">VCC = 5 V &#183; OE1/2/3 = GND &#183; 0.1 &#956;F cap</text>
+  <text x="890" y="432" font-size="10.5" fill="#dc2626">Must be AHCT (not generic 74HC125)</text>
+  <rect x="878" y="468" width="246" height="144" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+  <text x="890" y="490" font-size="12.5" font-weight="700" fill="#7dd3fc">Dual Blue 8&#215;8 LED Eyes (~&#8364;13)</text>
+  <text x="890" y="510" font-size="11" fill="#f8fafc">1. Left MAX7219 (near) &#8594; Left Matrix</text>
+  <text x="890" y="528" font-size="11" fill="#86efac">   DOUT &#8594; DIN, shared CLK &amp; CS</text>
+  <text x="890" y="546" font-size="11" fill="#f8fafc">2. Right MAX7219 (far) &#8594; Right Matrix</text>
+  <text x="890" y="566" font-size="10.5" fill="#fca5a5">Power: Dedicated 5 V + GND + caps</text>
+  <text x="890" y="584" font-size="10.5" fill="#fde68a">Verify RSET resistor &amp; brightness 0&#8211;5</text>
+  <text x="890" y="601" font-size="10" fill="#94a3b8">LuckyLight KWM-20882CBA (common-cathode)</text>
+  <path d="M 822 262 L 850 262 L 850 165 L 876 165" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-usb)"/>
+  <path d="M 822 216 L 844 216 L 844 270 L 876 270" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#arr-usb)"/>
+  <line x1="1000" y1="338" x2="1000" y2="356" stroke="#16a34a" stroke-width="2" marker-end="url(#arr-bus)"/>
+  <line x1="1000" y1="448" x2="1000" y2="466" stroke="#16a34a" stroke-width="2" marker-end="url(#arr-bus)"/>
+  <path d="M 822 365 L 855 365 L 855 562 L 876 562" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arr-pwr)"/>
+</svg>

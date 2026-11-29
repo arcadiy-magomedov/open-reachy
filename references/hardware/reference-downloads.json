@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "downloaded_at": "2026-11-22",
+  "publisher": "Pollen Robotics",
+  "repository": "https://github.com/pollen-robotics/reachy_mini",
+  "revision": "44ef44873ed3e8cb8052801771b799dd85522b6a",
+  "revision_date": "2026-11-19T13:20:54Z",
+  "raw_url_template": "https://raw.githubusercontent.com/pollen-robotics/reachy_mini/44ef44873ed3e8cb8052801771b799dd85522b6a/{source_path}",
+  "purpose": "Bounded public configuration, nominal kinematic data and CAD identifiers for source reconciliation. Not manufacturing geometry, a production BOM or a substitute for engineering drawings.",
+  "licensing": {
+    "root_software_license": "Apache-2.0",
+    "hardware_notice": "README states Creative Commons BY-SA-NC without an exact version or per-file scope.",
+    "note": "Retain this provenance; do not infer commercial or redistribution clearance for hardware metadata/derived assets. No mesh geometry downloaded."
+  },
+  "files": [
+    {
+      "path": "references/hardware/mjcf-export-config.json",
+      "source_path": "src/reachy_mini/descriptions/reachy_mini/mjcf/config.json",
+      "bytes": 544,
+      "sha256": "f13bcdb2af0601412ae8bc476a58a649d28073aee782cefa85909cd18fb3965a"
+    },
+    {
+      "path": "references/hardware/urdf-export-config.json",
+      "source_path": "src/reachy_mini/descriptions/reachy_mini/urdf/config.json",
+      "bytes": 435,
+      "sha256": "d241b2f43e1a850f00a24dee83d62df7e84513af051f0a51a266a811407c63c3"
+    },
+    {
+      "path": "references/hardware/nominal-kinematics.json",
+      "source_path": "src/reachy_mini/assets/kinematics_data.json",
+      "bytes": 7430,
+      "sha256": "b07324cfe46515d7b3bd5be416f5f2ed87811ac1fcdb0e6ad841119e4ed9ab3b"
+    },
+    {
+      "path": "references/hardware/dc15_a01_case_b_dummy-metadata.json",
+      "source_path": "src/reachy_mini/descriptions/reachy_mini/mjcf/assets/dc15_a01_case_b_dummy.part",
+      "bytes": 387,
+      "sha256": "b3a84e05e1e26d8bd5cf98c0ab44f620e8618910710b6707d596be13ad1b32e9"
+    },
+    {
+      "path": "references/hardware/mp01062_stewart_arm_3-metadata.json",
+      "source_path": "src/reachy_mini/descriptions/reachy_mini/mjcf/assets/mp01062_stewart_arm_3.part",
+      "bytes": 388,
+      "sha256": "a295faf995ca88ca25961c471a0702348ae114d0b77574c40e8c9e589c1afc3d"
+    },
+    {
+      "path": "references/hardware/stewart_link_rod-metadata.json",
+      "source_path": "src/reachy_mini/descriptions/reachy_mini/mjcf/assets/stewart_link_rod.part",
+      "bytes": 382,
+      "sha256": "2df2f0cb04888a38868a7e943ff1afd6ad5eda845b3a8737f90d0a3cc9ff2f5e"
+    },
+    {
+      "path": "references/hardware/stewart_link_ball-metadata.json",
+      "source_path": "src/reachy_mini/descriptions/reachy_mini/mjcf/assets/stewart_link_ball.part",
+      "bytes": 383,
+      "sha256": "4039c0266928f973749d308262635fd4ed93059cc0a1f5f0fab6b41a43fd826d"
+    },
+    {
+      "path": "references/hardware/stewart_link_ball__2-metadata.json",
+      "source_path": "src/reachy_mini/descriptions/reachy_mini/mjcf/assets/stewart_link_ball__2.part",
+      "bytes": 384,
+      "sha256": "6a375e39b89dd3a1344c8e76f09db7a27488ef3535e6efd35401fffa5671b862"
+    },
+    {
+      "path": "references/hardware/bearing_85x110x13-metadata.json",
+      "source_path": "src/reachy_mini/descriptions/reachy_mini/mjcf/assets/bearing_85x110x13.part",
+      "bytes": 383,
+      "sha256": "8e6942084002117896a053f195ff2141fcc3b556c7ef73a34e4e617d4a182af0"
+    }
+  ]
+}

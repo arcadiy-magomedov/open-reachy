@@ -1,0 +1,250 @@
+{
+  "schema_version": 1,
+  "researched_at": "2026-11-22",
+  "scope": "Research inventory for a reference-scale DIY Reachy Mini: six-axis Stewart head, body rotation, two moving antennas; nine actuators. AI runs on a separate home-LAN server. Not manufacturing release, purchase list, or electrical approval.",
+  "manufacturing_ready": false,
+  "revision_resolution": {
+    "sdk_commit": "44ef44873ed3e8cb8052801771b799dd85522b6a",
+    "sdk_commit_date": "2026-11-19T13:20:54Z",
+    "target_hardware_revision": null,
+    "documented_motor_population": {
+      "head": {"quantity": 6, "model": "DYNAMIXEL XL330-M288-T"},
+      "antennas": {"quantity": 2, "model": "DYNAMIXEL XL330-M077-T"},
+      "body": {"quantity": 1, "model": "Custom DYNAMIXEL XC330-M288-PG"}
+    },
+    "evidence_status": "official_documented_population_not_serial_revision_verified",
+    "dc15_reconciliation": {
+      "observed": "DC15_A01_*_DUMMY geometry appears in both MJCF and URDF; software controller still explicitly describes six XL330 head motors, XL330 antennas and XC330 body.",
+      "historical_evidence": "DC15 dummy part metadata already exists at commit 7a8f444954fdfb28eac307d4fcdeeb4859b92b1c, dated 2025-06-24. It is not evidence of a newly introduced 2026 servo revision.",
+      "historical_source": "https://github.com/pollen-robotics/reachy_mini/blob/7a8f444954fdfb28eac307d4fcdeeb4859b92b1c/src/reachy_mini/descriptions/reachy_mini/mjcf/assets/dc15_a01_case_b_dummy.part",
+      "conclusion": "Dummy CAD naming and documented commercial motor identity are different evidence categories. No authoritative DC15 manufacturer/model substitution or released hardware-revision mapping was established. Do not buy a supposed DC15 motor or treat dummy cases as printable servo replacements.",
+      "conclusion_type": "bounded_inference_from_official_sources",
+      "remaining_blocker": "Pollen must identify the production mechanical revision, intended servo mapping, CAD release and custom base-servo availability."
+    }
+  },
+  "sources": [
+    {
+      "id": "wireless-datasheet",
+      "provenance": "direct_official",
+      "publisher": "Pollen Robotics",
+      "url": "https://github.com/pollen-robotics/reachy_mini/blob/44ef44873ed3e8cb8052801771b799dd85522b6a/docs/source/platforms/reachy_mini/hardware.md",
+      "revision": "44ef44873ed3e8cb8052801771b799dd85522b6a",
+      "accessed_at": "2026-11-22",
+      "facts": ["6+1+2 motion axes", "Extended dimensions 30 x 20 x 15.5 cm; mass 1.475 kg", "ABS, PC, aluminium, steel", "6.8-7.6 V robot power-board input", "CM4104016: CM4 with Wi-Fi, 4GB RAM, 16GB flash", "Camera Module 3 Wide / Sony IMX708 / autofocus", "Four PDM microphones based on Seeed XVF3800", "5 W, 4 ohm speaker", "Wireless battery: LiFePO4 6.4 V, 2000 mAh, 12.8 Wh"],
+      "limits": ["Not a complete procurement BOM", "No PCB assembly drawings, rail schematic, power-current budget or hardware revision label", "Camera connector wording is imprecise; do not interpret the datasheet's MIDI DSI wording as an electrical specification"]
+    },
+    {
+      "id": "lite-datasheet",
+      "provenance": "direct_official",
+      "publisher": "Pollen Robotics",
+      "url": "https://github.com/pollen-robotics/reachy_mini/blob/44ef44873ed3e8cb8052801771b799dd85522b6a/docs/source/platforms/reachy_mini_lite/hardware.md",
+      "revision": "44ef44873ed3e8cb8052801771b799dd85522b6a",
+      "accessed_at": "2026-11-22",
+      "facts": ["Same documented nine-motor population", "USB-C computer interface is not a charging input", "Separate 6.8-7.6 V power-board supply", "Lite controller provides motor TTL, camera CSI and microphone-array connections"],
+      "limits": ["A Pi 5 running a local daemon is a proposed DIY host, not a confirmed replacement for the proprietary Lite controller or wireless CM4 carrier"]
+    },
+    {
+      "id": "cad-export-config",
+      "provenance": "direct_official",
+      "publisher": "Pollen Robotics",
+      "url": "https://github.com/pollen-robotics/reachy_mini/blob/44ef44873ed3e8cb8052801771b799dd85522b6a/src/reachy_mini/descriptions/reachy_mini/mjcf/config.json",
+      "related_url": "https://github.com/pollen-robotics/reachy_mini/blob/44ef44873ed3e8cb8052801771b799dd85522b6a/src/reachy_mini/descriptions/reachy_mini/urdf/config.json",
+      "revision": "44ef44873ed3e8cb8052801771b799dd85522b6a",
+      "accessed_at": "2026-11-22",
+      "facts": ["Both configurations name the same Onshape assembly", "Both enable simplify_stls", "MJCF max_stl_size=1.0, URDF max_stl_size=0.3; these are exporter settings, not dimensional tolerances", "URDF converts spherical joints into Euler joints", "MJCF explicitly omits selected collision geometry"],
+      "limits": ["Simulation exports are not manufacturing STEP, native parametric CAD, drawings or a physical BOM", "Closed/watertight STL validation cannot restore simplified geometry or establish tolerances"]
+    },
+    {
+      "id": "onshape-sdk-origin",
+      "provenance": "official_link_access_limited",
+      "publisher": "Linked by official SDK",
+      "url": "https://cad.onshape.com/documents/7836ed39be931c6ece17e007/w/39d557f31a0ba179c9e7bd5b/e/c82436d68c7d00e142abc581",
+      "accessed_at": "2026-11-22",
+      "document_id": "7836ed39be931c6ece17e007",
+      "workspace_id": "39d557f31a0ba179c9e7bd5b",
+      "assembly_element_id": "c82436d68c7d00e142abc581",
+      "observed_part_microversion": "ac3fd0c16468a1e3078617de",
+      "microversion_source": "https://github.com/pollen-robotics/reachy_mini/blob/44ef44873ed3e8cb8052801771b799dd85522b6a/src/reachy_mini/descriptions/reachy_mini/mjcf/assets/dc15_a01_case_b_dummy.part",
+      "access_result": "Web fetch returned the JavaScript application/sign-in shell, not inspectable assembly contents. Public visibility, export permission, complete assembly BOM and manufacturing completeness were not verified.",
+      "limits": ["The /w/ URL is mutable", "Part metadata pins part microversions but does not prove the current assembly workspace represents a released production revision", "No full STEP or manufacturing archive downloaded", "Other search-discovered Onshape document IDs were not established as official manufacturing sources and are not recommended"]
+    },
+    {
+      "id": "kinematics",
+      "provenance": "direct_official",
+      "publisher": "Pollen Robotics",
+      "url": "https://github.com/pollen-robotics/reachy_mini/blob/44ef44873ed3e8cb8052801771b799dd85522b6a/src/reachy_mini/assets/kinematics_data.json",
+      "revision": "44ef44873ed3e8cb8052801771b799dd85522b6a",
+      "accessed_at": "2026-11-22",
+      "nominal_geometry_mm": {"motor_arm_length": 40, "rod_length": 85, "head_z_offset": 177},
+      "facts": ["Contains six motor transforms, branch positions, solution branches and limits"],
+      "limits": ["Lengths are nominal kinematic distances, not cut lengths or manufacturing dimensions", "Rod end centre offsets, threads, ball radii, tolerances, arm spline pattern and hardware revision must come from released drawings", "Do not use the JSON's +/-pi limits as safe physical travel; hardware_config.yaml supplies measured limits"]
+    },
+    {
+      "id": "mechanical-part-metadata",
+      "provenance": "direct_official_metadata_not_manufacturing_verification",
+      "publisher": "Pollen Robotics",
+      "url": "https://github.com/pollen-robotics/reachy_mini/tree/44ef44873ed3e8cb8052801771b799dd85522b6a/src/reachy_mini/descriptions/reachy_mini/mjcf/assets",
+      "revision": "44ef44873ed3e8cb8052801771b799dd85522b6a",
+      "accessed_at": "2026-11-22",
+      "parts": [
+        {"name": "MP01062_STEWART_ARM_3", "element_id": "41e19b342cf83e0d866fde9b", "part_id": "KFHB"},
+        {"name": "stewart_link_rod", "element_id": "0c90fa98e702b6ba866efe06", "part_id": "JFH"},
+        {"name": "stewart_link_ball", "element_id": "0c90fa98e702b6ba866efe06", "part_id": "JFD"},
+        {"name": "stewart_link_ball variant", "element_id": "0c90fa98e702b6ba866efe06", "part_id": "JGD"},
+        {"name": "Bearing_85x110x13", "element_id": "d5ff0fe74f14f26be2deb5d4", "part_id": "JGD"}
+      ],
+      "microversion": "ac3fd0c16468a1e3078617de",
+      "limits": ["85x110x13 is a CAD name suggesting dimensions, not a verified catalog bearing specification", "No confirmed supplier, fit class, clearance, material or finish for precision components", "Simulation instances corroborate the six-leg architecture but are not procurement counts"]
+    },
+    {
+      "id": "wireless-assembly",
+      "provenance": "direct_official",
+      "publisher": "Pollen Robotics",
+      "url": "https://huggingface.co/spaces/pollen-robotics/Reachy_Mini_Assembly_Guide",
+      "pinned_source_url": "https://huggingface.co/spaces/pollen-robotics/Reachy_Mini_Assembly_Guide/blob/03d0d368f5daa9d7b281e9b1de8c26f2ebf47bdb/script.js",
+      "revision": "03d0d368f5daa9d7b281e9b1de8c26f2ebf47bdb",
+      "accessed_at": "2026-11-22",
+      "facts": ["Guide linked by official SDK setup page", "Instructions include rods onto motor arms, six motor insertions/connections, bottom head onto rods, head PCB, antenna motors, speaker and fan connections"],
+      "limits": ["Kit assembly guide, not a make-from-raw-parts manufacturing package", "No verified fastener schedule, machining drawings or production revision cross-reference"]
+    },
+    {
+      "id": "lite-assembly",
+      "provenance": "direct_official",
+      "publisher": "Pollen Robotics",
+      "url": "https://huggingface.co/spaces/pollen-robotics/Reachy_Mini_LITE_Assembly_Guide",
+      "pinned_source_url": "https://huggingface.co/spaces/pollen-robotics/Reachy_Mini_LITE_Assembly_Guide/blob/e35d3a9a4a91451e52b03465b1ee3a3af2c2b2ae/script.js",
+      "revision": "e35d3a9a4a91451e52b03465b1ee3a3af2c2b2ae",
+      "accessed_at": "2026-11-22",
+      "limits": ["Same kit-versus-fabrication distinction as wireless assembly"]
+    },
+    {
+      "id": "motor-controller",
+      "provenance": "direct_official_software",
+      "publisher": "Pollen Robotics",
+      "url": "https://github.com/pollen-robotics/reachy-mini-motor-controller/blob/99cebfe9cf94ac13d0093c57d0e573a5d22c3542/src/controller.rs",
+      "related_url": "https://github.com/pollen-robotics/reachy-mini-motor-controller/blob/99cebfe9cf94ac13d0093c57d0e573a5d22c3542/README.md",
+      "revision": "99cebfe9cf94ac13d0093c57d0e573a5d22c3542",
+      "revision_date": "2026-11-17T17:41:39Z",
+      "accessed_at": "2026-11-22",
+      "facts": ["DYNAMIXEL Protocol 2.0 through rustypot XL330 register helpers", "Reads nine motor voltages", "Comments state robot feeds motors about 7.5 V despite XL330 6 V maximum rating", "Goal PWM limiting caps average motor drive to 6 V; nominal fallback supply 7.6 V", "Input-voltage error alone is excluded from automatic reboot decisions", "PWM operating mode is rejected"],
+      "limits": ["Software duty limiting is not electrical regulation and does not make an overvoltage input compliant with the ROBOTIS specification", "No evidence of a newly supported DC15 bus protocol"]
+    },
+    {
+      "id": "motor-ids",
+      "provenance": "direct_official_software",
+      "publisher": "Pollen Robotics",
+      "url": "https://github.com/pollen-robotics/reachy_mini/blob/44ef44873ed3e8cb8052801771b799dd85522b6a/src/reachy_mini/assets/config/hardware_config.yaml",
+      "revision": "44ef44873ed3e8cb8052801771b799dd85522b6a",
+      "accessed_at": "2026-11-22",
+      "facts": ["Configuration label beta", "1,000,000 baud", "Body ID 10; Stewart IDs 11-16; right antenna 17; left antenna 18", "Measured travel, calibration offsets and PID values are present"],
+      "limits": ["Beta is a software configuration label, not a proven manufacturing revision"]
+    },
+    {
+      "id": "robotis-head",
+      "provenance": "direct_manufacturer",
+      "publisher": "ROBOTIS",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xl330-m288/",
+      "revision": null,
+      "accessed_at": "2026-11-22",
+      "facts": ["XL330-M288-T; 20 x 34 x 26 mm; plastic gears; ratio 288.4:1", "3.7-6.0 V input, 5.0 V recommended", "At 5 V: 0.52 Nm stall torque, 1.47 A stall current", "TTL half-duplex multidrop, 3.3 V logic with 5 V tolerance, Protocol 2.0"],
+      "limits": ["Live unversioned manufacturer page", "Stall torque is not continuous operating torque"]
+    },
+    {
+      "id": "robotis-antenna",
+      "provenance": "direct_manufacturer",
+      "publisher": "ROBOTIS",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xl330-m077/",
+      "revision": null,
+      "accessed_at": "2026-11-22",
+      "facts": ["XL330-M077-T; ratio 77.5:1; 20 x 34 x 26 mm", "3.7-6.0 V input, 5.0 V recommended", "At 5 V: 0.215 Nm stall torque, 1.47 A stall current"]
+    },
+    {
+      "id": "robotis-stock-base",
+      "provenance": "direct_manufacturer_comparison_only",
+      "publisher": "ROBOTIS",
+      "url": "https://emanual.robotis.com/docs/en/dxl/x/xc330-m288/",
+      "revision": null,
+      "accessed_at": "2026-11-22",
+      "facts": ["Stock XC330-M288-T has full metal gears and two bearings", "3.7-6.0 V input, 5.0 V recommended", "At 5 V: 0.93 Nm stall torque, 1.80 A stall current"],
+      "limits": ["Not the custom plastic-geared XC330-M288-PG specified by Pollen", "No authorized standalone source, order code, stock, price or exact custom-servo specification established", "Do not silently substitute stock metal gears, a -T288 higher-voltage variant, or a generic hobby servo"]
+    },
+    {
+      "id": "robotis-u2d2",
+      "provenance": "direct_manufacturer_candidate_only",
+      "publisher": "ROBOTIS",
+      "url": "https://emanual.robotis.com/docs/en/parts/interface/u2d2/",
+      "revision": null,
+      "accessed_at": "2026-11-22",
+      "facts": ["USB converter with TTL half-duplex and RS485 ports", "Does not supply power to DYNAMIXEL", "Separate motor supply and correct common-ground reference required"],
+      "limits": ["Candidate DIY bus interface, not confirmed fit or exact replacement for official carrier", "Small XL/XC330 connector and cable adaptation must be checked"]
+    },
+    {
+      "id": "seeed-audio",
+      "provenance": "direct_manufacturer_candidate_only",
+      "publisher": "Seeed Studio",
+      "url": "https://wiki.seeedstudio.com/respeaker_xvf3800_introduction/",
+      "revision": null,
+      "accessed_at": "2026-11-22",
+      "facts": ["Retail XVF3800 USB array supports four PDM microphones, AEC, beamforming, direction of arrival and USB/I2S modes", "USB Audio Class 2.0, 5 W amplified speaker interface", "USB and embedded I2S modes require appropriate firmware"],
+      "limits": ["Reachy datasheet says based on XVF3800, not that the retail board is electrically/mechanically interchangeable", "Keep echo cancellation and speaker playback reference when selecting audio implementation"]
+    },
+    {
+      "id": "generic-rpi-hat",
+      "provenance": "direct_official_other_hardware_not_confirmed_reachy",
+      "publisher": "Pollen Robotics",
+      "url": "https://github.com/pollen-robotics/elec_RPI_Robot_HAT/blob/6de86283297e4c49a9da8312cd3395ab83c437e3/README.md",
+      "revision": "6de86283297e4c49a9da8312cd3395ab83c437e3",
+      "accessed_at": "2026-11-22",
+      "facts": ["Generic robot HAT fits Pi Zero; TTL/RS485, IMU, audio and Qwiic", "README board input range 5-28 V", "Release table A1 through D1; D1 dated 2026-10-06; KiCad 9"],
+      "limits": ["Not identified by Reachy Mini datasheets as its CM4/Lite/power board", "No proven Reachy Mini or Microduck-specific applicability; do not conflate projects", "Board input rating does not imply a regulated low-voltage motor rail", "Excluded from confirmed Reachy BOM"]
+    },
+    {
+      "id": "sdk-license",
+      "provenance": "direct_official",
+      "publisher": "Pollen Robotics",
+      "url": "https://github.com/pollen-robotics/reachy_mini/blob/44ef44873ed3e8cb8052801771b799dd85522b6a/README.md",
+      "related_url": "https://github.com/pollen-robotics/reachy_mini/blob/44ef44873ed3e8cb8052801771b799dd85522b6a/LICENSE",
+      "revision": "44ef44873ed3e8cb8052801771b799dd85522b6a",
+      "accessed_at": "2026-11-22",
+      "facts": ["Software project Apache-2.0", "README describes hardware design files as Creative Commons BY-SA-NC"],
+      "limits": ["README does not state exact Creative Commons version, legal-code URL or per-file/supplier geometry exceptions", "Do not claim unrestricted open-source hardware, commercial reuse or blanket Apache coverage for CAD"]
+    },
+    {
+      "id": "asset-license-question",
+      "provenance": "community_issue_on_official_tracker_not_license_grant",
+      "url": "https://github.com/pollen-robotics/reachy_mini/issues/1435",
+      "accessed_at": "2026-11-22",
+      "facts": ["Issue requests hardware/visualization license-version and component-provenance clarification", "Open, zero comments at research time"],
+      "limits": ["Issue author is not authoritative licensor; no permission is inferred"]
+    }
+  ],
+  "electrical_assessment": {
+    "evidence_status": "conflict_identified_not_approved_design",
+    "robot_input_v": [6.8, 7.6],
+    "stock_servo_input_v": [3.7, 6.0],
+    "stock_servo_recommended_v": 5.0,
+    "software_cap_explanation": "Official controller limits average motor drive via Goal PWM while its comments acknowledge about 7.5 V supply. This explains source disagreement but does not demonstrate compliant input voltage for stock purchased servos.",
+    "stall_sum_comparison_at_5v_a": 13.56,
+    "stall_sum_formula": "8 * 1.47 + 1 * 1.80",
+    "stall_sum_status": "inference_for_eight_stock_XL330_plus_stock_XC330_not_custom_PG_not_PSU_rating",
+    "required_next_steps": ["Obtain production schematics and custom-servo input-rating confirmation", "For stock servos, engineer a separate regulated manufacturer-compliant motor rail rather than wiring 7.6 V directly", "Provide independent Pi-compatible 5 V power, appropriate current capacity, protection, thermal margin and grounding", "Size supply, regulator, harness, connectors and fusing using motion/load/transient measurements; include audio, camera, host and conversion losses", "No motor power from Pi GPIO or an unverified USB adapter"],
+    "safety_limit": "No wiring build, PSU selection, fuse rating or energization is approved by this inventory."
+  },
+  "host_and_media": {
+    "evidence_status": "documented_interfaces_with_unverified_DIY_integration",
+    "official_wireless_host": "CM4 on dedicated carrier; ordinary Pi 4 is not a CM4",
+    "proposed_host": "Pi 5 as local hardware/media endpoint; own server does AI over LAN",
+    "camera": "Officially Camera Module 3 Wide / IMX708 / CSI. SDK simulation includes Arducam and M12 lens-named assets, another reason not to assume visualization matches production optics.",
+    "audio": "Preserve four-microphone far-field capture and speaker echo cancellation; retail XVF3800 USB hardware is only a candidate.",
+    "owned_hardware_unknowns": ["Pi Zero exact model", "Camera model/interface/lens and ribbon connector", "Pi 5 power supply and thermal solution", "Sense HAT mechanical clearance and I2C/GPIO compatibility"],
+    "limits": ["No assertion Pi 5, Pi 4, Pi Zero, owned cameras or Sense HAT fit reference-scale enclosures", "No substitute host, camera or microphone has been approved as equivalent"],
+    "manufacturer_access_notes": ["Raspberry Pi camera product and general power documentation web requests returned HTTP 403; camera identity is supported by Pollen's datasheet, not by a successfully read Raspberry Pi page"]
+  },
+  "manufacturing_gate": {
+    "blocking_items": ["Released assembly CAD/STEP and revision-specific complete BOM", "Exact motor/horn and custom base-servo mapping and source", "Precision arm, linkage, spherical joint and bearing drawings/specifications", "Fastener/thread/inserts schedule and fit tolerances", "Production electronics schematics, power-rail/current ratings and connector pinouts", "Hardware license version and component exceptions", "Printer nozzle/material confirmation and part-specific slicing/fit validation"],
+    "next_action": "Request Pollen's production CAD revision, manufacturing package and custom component availability; inspect the officially linked Onshape assembly through authorized access. Only then export native solids/STEP and validate individual parts and assembly at reference scale.",
+    "do_not": ["Print motor dummy cases, catalog bearings or optical dummy meshes as real hardware", "Convert simplified simulation STL to STEP and label it manufacturing CAD", "Use simulation mesh count or generic guessed screw counts as physical BOM", "Rescale or simplify the nine-axis mechanism to bypass unresolved requirements"],
+    "ready_claim": "Primary-source research established; fabrication and procurement blocked."
+  },
+  "local_reference_policy": "Only bounded JSON configuration/kinematics and CAD identifier metadata are stored in references/hardware; no manufacturing CAD, mesh archive or video is downloaded. Download provenance and hashes appear in reference-downloads.json."
+}

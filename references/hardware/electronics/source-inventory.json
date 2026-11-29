@@ -1,0 +1,39 @@
+{
+  "purpose": "Manufacturer electronics geometry references for mechanically detailed CAD and attachments.",
+  "sources": [
+    {
+      "component": "Raspberry Pi Pico 2",
+      "kind": "Official 3D STEP",
+      "portal": "https://pip.raspberrypi.com/categories/1005-raspberry-pi-pico-2",
+      "url": "https://pip-assets.raspberrypi.com/categories/1005-raspberry-pi-pico-2/documents/RP-009061-CA-2-Pico%202%20-%203D%20STEP.zip",
+      "document": "RP-009061-CA-2",
+      "archive": "references/hardware/electronics/pico-2-official-step.zip",
+      "archive_sha256": "74974c52ee695a1d2c638d8288c798b42236c60d7de7af5345b9a5017f993f82",
+      "model": "references/hardware/electronics/pico-2-official/rpi_pico2.step",
+      "model_sha256": "d49ada10d893cfcb07cb4abced0a0a0cadca4c4150f153d874268ca06171a24f",
+      "licence": "MIT; copyright 2025 Raspberry Pi Ltd",
+      "licence_file": "references/hardware/electronics/pico-2-official/LICENSE.txt",
+      "accuracy": "Manufacturer explicitly provides guidance only, without guaranteed accuracy or latest-revision correspondence; check physical product and mounting features."
+    },
+    {
+      "component": "Raspberry Pi 4 Model B",
+      "kind": "Official mechanical drawing PDF",
+      "portal": "https://pip.raspberrypi.com/categories/545",
+      "url": "https://pip-assets.raspberrypi.com/categories/545-raspberry-pi-4-model-b/documents/RP-008343-DS-1-raspberry-pi-4-mechanical-drawing.pdf",
+      "document": "RP-008343-DS-1",
+      "file": "references/hardware/electronics/pi-4-official-mechanical.pdf",
+      "sha256": "a5c88057563016631ebca26666fd672614fc9aaa1c59128a541612c7798e9809",
+      "accuracy": "Use drawing for traceable reconstruction; dimensions not printed on it need independent verification."
+    },
+    {
+      "component": "Raspberry Pi 4 Model B",
+      "kind": "Official mechanical drawing DXF",
+      "url": "https://pip-assets.raspberrypi.com/categories/545-raspberry-pi-4-model-b/documents/RP-008342-DS-1-raspberry-pi-4-mechanical-drawing.dxf",
+      "document": "RP-008342-DS-1",
+      "file": "references/hardware/electronics/pi-4-official-mechanical.dxf",
+      "sha256": "390b8a4048fb7963e3800274dc7a6a3031ad438a923f68fdb27f1f5afca40649",
+      "accuracy": "Drawing geometry is a reference, not a complete installed 3D assembly or measured cable clearance."
+    }
+  ],
+  "remaining_components": "Obtain or reconstruct sourced models for camera, cooler, audio, speaker, U2D2, LED drivers/matrices/translator and installed power modules; actual supplied revisions and attachment dimensions remain to be verified."
+}

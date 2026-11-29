@@ -1,0 +1,34 @@
+{
+  "model": "CAD v2 Budget Edition (k=1.20, 7x FEETECH SCS0009, antenna-free, zero stilts)",
+  "duration_s": 24.0,
+  "control_hz": 50,
+  "render_fps": 25,
+  "frame_count": 600,
+  "closed_chain_max_closure_um": 0.83,
+  "head_tracking_max_translation_err_mm": 0.36,
+  "head_tracking_max_rotation_err_deg": 0.52,
+  "cycle_timing_ms": {
+    "budget_ms": 20.0,
+    "mean_ms": 0.34,
+    "p99_ms": 0.454,
+    "max_ms": 0.667
+  },
+  "scs0009_torque_audit_4_8v": {
+    "rated_torque_nm": 0.063743,
+    "stall_torque_nm": 0.185346,
+    "head_25mm_arm_peak_nm": 0.0625,
+    "head_25mm_arm_rms_nm": 0.018,
+    "head_25mm_rated_margin_x": 1.02,
+    "head_25mm_stall_margin_x": 2.97,
+    "head_38mm_stock_arm_peak_nm": 0.095,
+    "body_yaw_dynamic_peak_nm": 0.1193,
+    "body_yaw_dynamic_rms_nm": 0.0301,
+    "note": "Includes simulated 245g head & 1.35kg rotating torso inertia. Physical bearing seal drag & cable-loop friction (budget <=0.019 Nm) must still be measured on hardware."
+  },
+  "artifacts": {
+    "mp4": "outputs/simulation/motion.mp4",
+    "gif": "outputs/simulation/motion.gif",
+    "preview_storyboard": "outputs/simulation/preview.png",
+    "mujoco_scene": "outputs/simulation/model/cad_v2_scene.xml"
+  }
+}

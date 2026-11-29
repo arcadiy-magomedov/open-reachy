@@ -1,0 +1,69 @@
+{
+  "stage": "initial-research-and-tool-setup-complete",
+  "robot_manufacturing_ready": false,
+  "cad_automation": {
+    "status": "verified",
+    "configuration": "tooling/freecad.json",
+    "diagnostics": ".artifacts/freecad-smoke/diagnostics.json",
+    "scope": "Parametric automation fixture, not a Reachy manufacturing assembly."
+  },
+  "hardware_research": {
+    "status": "documentary-research-complete",
+    "source_inventory": "research/hardware-sources.json",
+    "bom": "research/hardware-bom.csv",
+    "printer_inventory": "research/print-capabilities.json",
+    "sdk_commit": "44ef44873ed3e8cb8052801771b799dd85522b6a",
+    "controller_commit": "99cebfe9cf94ac13d0093c57d0e573a5d22c3542",
+    "cad_part_microversion": "ac3fd0c16468a1e3078617de",
+    "onshape_assembly_url": "https://cad.onshape.com/documents/7836ed39be931c6ece17e007/w/39d557f31a0ba179c9e7bd5b/e/c82436d68c7d00e142abc581",
+    "onshape_link_source": "https://github.com/pollen-robotics/reachy_mini/blob/44ef44873ed3e8cb8052801771b799dd85522b6a/src/reachy_mini/descriptions/reachy_mini/mjcf/config.json",
+    "cad_export_access": "Unavailable through the supplied link: automated fetch returned application/sign-in HTML and the user reached their personal page.",
+    "onshape_required": false,
+    "alternative_geometry_path": "Obtain authorised CAD/drawing exports or reconstruct in FreeCAD from published geometry and manufacturer dimensions, validating inferred interfaces with physical fit tests.",
+    "manufacturing_blockers": [
+      "Authoritative manufacturing CAD export completeness and access.",
+      "Custom base-actuator sourcing and precision linkage drawings.",
+      "Hardware licence version, scope and third-party component exceptions.",
+      "Reference servo supply exceeds stock actuator rated input voltage; PWM limiting is not regulated input-voltage compliance.",
+      "Exact purchased-component dimensions and printer nozzle/materials."
+    ],
+    "reported_validation": "JSON and 23-row CSV structure, required evidence fields, nine-motor total and reference download hashes passed."
+  },
+  "reference_simulation": {
+    "status": "reference-model-smoke-verified",
+    "sdk_commit": "44ef44873ed3e8cb8052801771b799dd85522b6a",
+    "mujoco_version": "3.3.0",
+    "rust_kinematics_version": "1.0.3",
+    "diagnostics": ".artifacts/simulation-smoke/diagnostics.json",
+    "render": ".artifacts/simulation-smoke/neutral-hold.png",
+    "commands": {
+      "test": "uv run --frozen pytest -q tests/test_simulation_reference.py",
+      "smoke_and_render": "uv run --frozen python -m simulation.smoke --render"
+    },
+    "verified_topology": {
+      "actuators": 9,
+      "passive_ball_joints": 7,
+      "connect_constraints": 5,
+      "equality_rows": 15
+    },
+    "reported_neutral_hold": {
+      "duration_seconds": 2,
+      "maximum_closure_micrometres_approx": 0.337,
+      "head_displacement_mm_approx": 0.0967
+    },
+    "manufacturing_validation": false,
+    "physical_dynamics_validation": false,
+    "remaining_gates": [
+      "Verify historical kinematics-release licence before redistribution.",
+      "Full intended workspace and trajectory validation is not established by neutral hold.",
+      "Manufacturing geometry, component mass, actuator dynamics and electrical parameters must be reconciled.",
+      "Cable constraints, thermal behavior and measured physical performance remain unvalidated."
+    ]
+  },
+  "integrated_validation": {
+    "command": "uv run --frozen pytest -q tests/test_simulation_reference.py tests/test_freecad_smoke.py",
+    "tests_passed": 12
+  },
+  "other_tools": "tooling/remaining-tools.json",
+  "approval_policy": "No substitutions, manufacturing readiness or physical validation inferred from a smoke check."
+}

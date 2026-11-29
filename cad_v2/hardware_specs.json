@@ -1,0 +1,178 @@
+{
+  "$schema_note": "Single source of truth for hardware dimensions, asymmetric hole patterns, shaft orientations, and verification status. NEVER hardcode guessed mounting dimensions in CAD scripts; every datasheet_verified entry MUST cite a primary source.",
+  "components": {
+    "HW_RaspberryPi4": {
+      "model": "Raspberry Pi 4 Model B",
+      "verification_status": "datasheet_verified",
+      "source": "references/hardware/electronics/pi-4-official-mechanical.pdf",
+      "dimensions_mm": [85.0, 56.0, 1.6],
+      "asymmetry_warning": "Mounting holes are NOT centered on the 85 mm length! They are 3.5 mm from the SD/USB-C edge and 23.5 mm from the Ethernet/USB-A edge.",
+      "hole_pattern_mm": {
+        "pitch_length_mm": 58.0,
+        "pitch_width_mm": 49.0,
+        "offset_from_usbc_edge_mm": 3.5,
+        "hole_dia_mm": 2.75,
+        "fastener": "M2.5"
+      },
+      "expected_mount_part": "Pi4FanCarrier",
+      "expected_fastener_prefix": "Fast_Pi4M25x8_"
+    },
+    "HW_WaveshareServoAdapterA": {
+      "model": "Waveshare Bus Servo Adapter (A)",
+      "verification_status": "datasheet_verified",
+      "source": "https://www.waveshare.com/bus-servo-adapter-a.htm",
+      "dimensions_mm": [42.0, 33.0, 11.5],
+      "hole_pattern_mm": {
+        "pitch_length_mm": 37.0,
+        "pitch_width_mm": 28.0,
+        "hole_dia_mm": 2.5,
+        "fastener": "M2.5"
+      },
+      "expected_mount_part": "LowerBoardTray",
+      "expected_fastener_prefix": null
+    },
+    "HW_FEETECH_SCS0009": {
+      "model": "FEETECH SCS0009 (Body Yaw)",
+      "verification_status": "datasheet_verified",
+      "source": "references/hardware/manufacturer/scs0009-specifications.pdf (Rev A/0 page 6)",
+      "dimensions_mm": [23.2, 12.1, 25.25],
+      "orientation_warning": "Output shaft exits the 23.2 x 12.1 mm TOP face (along the 25.25 mm height axis), offset 5.95 mm from one end. Mounting ears (32.5 mm span, 28.50 mm M2 hole pitch, 1.6 mm thick) sit 6.85 mm below the top face.",
+      "shaft": {
+        "axis_expected": [0.0, 0.0, -1.0],
+        "offset_from_near_end_mm": 5.95,
+        "protrusion_mm": 3.2,
+        "ear_distance_from_top_face_mm": 6.85,
+        "ear_span_mm": 32.5,
+        "ear_hole_pitch_mm": 28.5,
+        "ear_hole_dia_mm": 2.0
+      },
+      "expected_mount_part": "YawMotorCassette",
+      "expected_fastener_prefix": "Fast_SCS0009EarM2x8_"
+    },
+    "HW_HeadSCS0009": {
+      "model": "FEETECH SCS0009 (6x Head Stewart Actuators)",
+      "quantity": 6,
+      "verification_status": "datasheet_verified",
+      "source": "references/hardware/manufacturer/scs0009-specifications.pdf (Rev A/0 page 6)",
+      "dimensions_mm": [25.25, 12.1, 23.2],
+      "orientation_warning": "Shaft MUST point radially INWARD (-radial_bay) toward the crank arm; 25.25 mm height is radial, 23.2 mm length & 32.5 mm ear span are vertical Z, 12.1 mm thickness is tangential.",
+      "shaft": {
+        "direction_mode": "radial_inward",
+        "ear_hole_pitch_mm": 28.5,
+        "ear_hole_dia_mm": 2.0
+      },
+      "expected_mount_part": "NativeMainplate",
+      "expected_fastener_prefix": "Fast_HeadSCSM2x8_"
+    },
+    "HW_VisatonFRS5X": {
+      "model": "Visaton FRS 5 X, 8 Ohm (art. 2235)",
+      "verification_status": "datasheet_verified",
+      "source": "https://www.visaton.de/index.php/en/products/drivers/fullrange-systems/frs-5-x-8-ohm",
+      "dimensions_mm": [33.5, 52.5, 68.0],
+      "hole_pattern_mm": {
+        "lug_pitch_mm": 60.0,
+        "hole_dia_mm": 4.2,
+        "fastener": "M4"
+      },
+      "expected_mount_part": "NativeSpeakerCradle",
+      "expected_fastener_prefix": "Fast_SpeakerM4x12_"
+    },
+    "HW_RaspberryPi_Pico2": {
+      "model": "Raspberry Pi Pico 2 (non-wireless)",
+      "verification_status": "manufacturer_step_verified",
+      "source": "references/hardware/electronics/pico-2-official/rpi_pico2.step",
+      "dimensions_mm": [51.0, 21.0, 1.0],
+      "hole_pattern_mm": {
+        "pitch_length_mm": 47.0,
+        "pitch_width_mm": 11.4,
+        "hole_dia_mm": 2.1,
+        "fastener": "M2"
+      },
+      "expected_mount_part": "HeadElectronicsTray",
+      "expected_fastener_prefix": "Fast_Pico2M2x6_"
+    },
+    "HW_BlueMatrix": {
+      "model": "LuckyLight KWM-20882CBA / Adafruit 956 Blue 8x8 LED Matrix",
+      "quantity": 2,
+      "verification_status": "datasheet_verified",
+      "source": "references/hardware/manufacturer/adafruit956-manufacturer-datasheet.pdf",
+      "dimensions_mm": [5.9, 20.0, 20.0],
+      "pixel_pitch_mm": 2.5,
+      "pin_row_pitch_mm": 15.0,
+      "expected_mount_part": "MatrixLeftCassette"
+    },
+    "HW_PiCamera_Rev13": {
+      "model": "Original Raspberry Pi Camera Module rev 1.3 (OV5647)",
+      "verification_status": "datasheet_verified",
+      "source": "https://www.raspberrypi.com/documentation/accessories/camera.html",
+      "dimensions_mm": [1.8, 25.0, 24.0],
+      "asymmetry_warning": "Lens optical axis is 9.46 mm from bottom edge of the 24 mm PCB (NOT centered at 12.0 mm!).",
+      "lens_offset_from_bottom_mm": 9.46,
+      "expected_mount_part": "ParametricHeadFront"
+    },
+    "HW_ReSpeaker_Lite_XU316": {
+      "model": "Seeed Studio ReSpeaker Lite (SKU 107990273, XMOS XU316)",
+      "verification_status": "datasheet_verified",
+      "source": "https://www.seeedstudio.com/ReSpeaker-Lite-p-5928.html",
+      "dimensions_mm": [35.0, 86.0, 9.0],
+      "mount_method": "edge_clamped_no_assumed_pcb_holes",
+      "expected_mount_part": "ParametricFoot"
+    },
+    "HW_Bearing_85x110x13": {
+      "model": "Thin-Section Ball Bearing 6817 / 61817",
+      "verification_status": "datasheet_verified",
+      "source": "research/yaw-bearing-selection.json",
+      "dimensions_mm": [110.0, 110.0, 13.0],
+      "bore_mm": 85.0,
+      "od_mm": 110.0,
+      "width_mm": 13.0,
+      "expected_mount_part": "ParametricFoot"
+    },
+    "HW_OfficialCaseFan": {
+      "model": "Official Raspberry Pi 4 Case Fan (bare 25x25 fan)",
+      "verification_status": "provisional_measure_before_print",
+      "source": "Raspberry Pi 4 Case Fan product brief (25x25 verified; bare depth 10 mm provisional)",
+      "dimensions_mm": [10.0, 25.0, 25.0],
+      "provisional_fields": ["bare_fan_depth_mm"],
+      "expected_mount_part": "NativeFanShroud"
+    },
+    "HW_Pi4Heatsink": {
+      "model": "Official Raspberry Pi 4 Case Fan Kit Heatsink",
+      "verification_status": "datasheet_verified",
+      "source": "Raspberry Pi 4 Case Fan product brief",
+      "dimensions_mm": [10.0, 18.0, 18.0],
+      "expected_mount_part": "HW_RaspberryPi4"
+    },
+    "HW_MAX7219_Driver": {
+      "model": "MAX7219 8x8 Driver Breakout (AliExpress / EU)",
+      "quantity": 2,
+      "verification_status": "provisional_measure_before_print",
+      "source": "https://www.analog.com/en/products/MAX7219.html (IC only; breakout PCB outline provisional)",
+      "dimensions_mm": [1.6, 32.0, 32.0],
+      "provisional_fields": ["pcb_outline_mm", "connector_height_mm"],
+      "expected_mount_part": "MatrixLeftBackRetainer"
+    },
+    "HW_LevelShifter_74AHCT125": {
+      "model": "74AHCT125 3.3V-to-5V Logic Level Shifter Breakout",
+      "verification_status": "provisional_measure_before_print",
+      "source": "Provisional breakout envelope; verify exact purchased breakout PCB before printing HeadElectronicsTray",
+      "dimensions_mm": [6.0, 15.0, 20.0],
+      "provisional_fields": ["pcb_outline_mm", "pin_header_height_mm"],
+      "expected_mount_part": "HeadElectronicsTray"
+    },
+    "HW_SCS0009_StockHorn_POM": {
+      "model": "FEETECH SCS0009 Modified Stock POM Cross Horn (AmazingHand)",
+      "verification_status": "provisional_measure_before_print",
+      "source": "references/hardware/manufacturer/pollen-scs0009-trimmed-stock-horn.stl (source-project CAD; verify delivered horn batch)",
+      "provisional_fields": ["delivered_horn_batch_tolerances"],
+      "expected_mount_part": "FixedTurnHub"
+    },
+    "HW_RearPanel": {
+      "model": "Compact Rear Foot Interface (USB-C, DC Jack, Rocker Switch, 5 mm LED)",
+      "verification_status": "provisional_measure_before_print",
+      "source": "references/design/user-reachy-rear-interface.png (layout reference; verify purchased bulkhead cutouts & current rating)",
+      "provisional_fields": ["panel_cutout_dimensions_mm", "connector_rear_depth_mm"],
+      "expected_mount_part": "ParametricFoot"
+    }
+  }
+}

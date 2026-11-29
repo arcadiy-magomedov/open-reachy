@@ -1,0 +1,122 @@
+{
+  "exterior_scale": 1.2,
+  "shell_wall_mm": 2.4,
+  "mechanism_dz_mm": 37.19999999999999,
+  "printable_parts_count": 31,
+  "checks": {
+    "solids_and_stls": {
+      "pass": true,
+      "stl_failures": [],
+      "core_one_plus_failures": []
+    },
+    "step_roundtrip": {
+      "pass": true,
+      "step_solids": 31,
+      "expected_solids": 31,
+      "relative_volume_error": 4.3296446486870235e-05
+    },
+    "zero_outer_protrusions": {
+      "pass": true,
+      "protrusions": []
+    },
+    "antenna_closure_smooth_head": {
+      "pass": true,
+      "wall_thickness_at_former_antennas_mm": [
+        2.98,
+        2.97,
+        2.99,
+        2.98,
+        2.95,
+        3.0
+      ]
+    },
+    "six_rod_to_head_connections": {
+      "pass": true,
+      "rod_to_carrier_errors_mm": [
+        0.0001,
+        0.0004,
+        0.0002,
+        0.0001,
+        0.0001,
+        0.0003
+      ],
+      "ball_to_carrier_errors_mm": [
+        0.0,
+        0.0002,
+        0.0001,
+        0.0002,
+        0.0002,
+        0.0003
+      ]
+    },
+    "static_clearances": {
+      "pass": true,
+      "part_clashes": [],
+      "hardware_clashes": []
+    },
+    "body_yaw_sweep_and_stops": {
+      "pass": true,
+      "underside_rear_sealed": true,
+      "sweep_failures": [],
+      "stop_engagement_at_pm63_mm3": {
+        "-63.0": 44.24,
+        "63.0": 44.24
+      }
+    },
+    "full_6dof_workspace_sweep": {
+      "pass": true,
+      "valid_extreme_poses": 19,
+      "clearances": [
+        {
+          "name": "HW_RaspberryPi4",
+          "min_rod_clearance_mm": 19.34,
+          "min_arm_clearance_mm": 6.6
+        },
+        {
+          "name": "HW_OfficialCaseFan",
+          "min_rod_clearance_mm": 34.84,
+          "min_arm_clearance_mm": 24.64
+        },
+        {
+          "name": "HW_VisatonFRS5X",
+          "min_rod_clearance_mm": 1.33,
+          "min_arm_clearance_mm": 6.11
+        },
+        {
+          "name": "HW_WaveshareServoAdapterA",
+          "min_rod_clearance_mm": 16.12,
+          "min_arm_clearance_mm": 6.88
+        },
+        {
+          "name": "Pi4FanCarrier",
+          "min_rod_clearance_mm": 14.84,
+          "min_arm_clearance_mm": 3.29
+        },
+        {
+          "name": "NativeFanShroud",
+          "min_rod_clearance_mm": 11.64,
+          "min_arm_clearance_mm": 1.56
+        },
+        {
+          "name": "LowerBoardTray",
+          "min_rod_clearance_mm": 15.02,
+          "min_arm_clearance_mm": 6.33
+        }
+      ]
+    },
+    "live_parametric_recompute": {
+      "pass": true,
+      "test_edit": "ShellWall 2.4->3.0 mm, ExteriorScale 1.20->1.24",
+      "BodyUpper_vol_mm3": [
+        154761.0,
+        200749.0
+      ],
+      "HeadRear_vol_mm3": [
+        122881.0,
+        157150.0
+      ],
+      "failed_parts": []
+    }
+  },
+  "all_passed": true
+}

@@ -1,0 +1,134 @@
+"""FreeCAD GUI macro to style and capture comprehensive studio review renders of CAD v2."""
+import json
+import os
+from pathlib import Path
+import FreeCAD as App
+import FreeCADGui as Gui
+from PySide import QtCore, QtGui
+
+ROOT = Path("/Users/magom001/Documents/projects/pi-bot")
+NATIVE = ROOT / "outputs/cad/reachy-mini-parametric.FCStd"
+RENDERS = ROOT / "outputs/cad/renders"
+RENDERS.mkdir(parents=True, exist_ok=True)
+READY = RENDERS / "renders-ready.json"
+
+COLORS = {
+    "white": (0.94, 0.93, 0.90),
+    "dark": (0.14, 0.15, 0.17),
+    "grey": (0.62, 0.65, 0.69),
+    "diffuser": (0.08, 0.16, 0.24),
+    "pcb": (0.12, 0.45, 0.22),
+    "metal": (0.72, 0.75, 0.78),
+    "blue_led": (0.12, 0.68, 1.00),
+    "red_led": (0.92, 0.20, 0.18),
+    "brass": (0.82, 0.68, 0.28),
+}
+
+
+def style_objects(doc):
+    for o in doc.Objects:
+        vo = getattr(o, "ViewObject", None)
+        if vo is None or not hasattr(vo, "ShapeColor"):
+            continue
+        if hasattr(vo, "Transparency"):
+            vo.Transparency = 0
+        if hasattr(vo, "DisplayMode"):
+            try:
+                vo.DisplayMode = "Shaded"
+            except Exception:
+                pass
+        rc = getattr(o, "RenderColor", "")
+        if rc in COLORS:
+            vo.ShapeColor = COLORS[rc]
+            if rc == "diffuser" and hasattr(vo, "Transparency"):
+                vo.Transparency = 45
+        elif o.Name.startswith("HW_BlueMatrixPixels"):
+            vo.ShapeColor = COLORS["blue_led"]
+        elif o.Name.startswith("HW_BlueMatrix_"):
+            vo.ShapeColor = (0.08, 0.10, 0.13)
+        elif o.Name == "HW_Bearing_85x110x13":
+            vo.ShapeColor = (0.68, 0.78, 0.86)
+        elif o.Name in ("HW_FEETECH_SCS0009", "HW_VisatonFRS5X", "HW_OfficialCaseFan", "HW_RearPanel_PowerSwitch", "HW_PiCamera_Rev13"):
+            vo.ShapeColor = (0.14, 0.15, 0.17)
+        elif o.Name == "HW_RearPanel_StatusLED":
+            vo.ShapeColor = COLORS["blue_led"]
+        elif o.Name.startswith("HW_"):
+            vo.ShapeColor = COLORS["pcb"]
+        elif o.Name.startswith("StewartRef_"):
+            vo.ShapeColor = (0.55, 0.58, 0.62)
+        elif o.Name.startswith("Fast_"):
+            vo.ShapeColor = COLORS["metal"]
+
+
+def set_vis(doc, predicate, transparencies=None):
+    transparencies = transparencies or {}
+    for o in doc.Objects:
+        vo = getattr(o, "ViewObject", None)
+        if vo is None or o.TypeId == "App::DocumentObjectGroup" or o.Name == "MasterParameters":
+            continue
+        if hasattr(vo, "Visibility"):
+            vo.Visibility = bool(predicate(o))
+        if hasattr(vo, "Transparency"):
+            vo.Transparency = int(transparencies.get(o.Name, 45 if getattr(o, "RenderColor", "") == "diffuser" else 0))
+
+
+def shoot(view, filename, cam_fn, w=1400, h=1400):
+    cam_fn(view)
+    view.fitAll()
+    QtGui.QApplication.processEvents()
+    view.saveImage(str(RENDERS / filename), w, h, "White")
+
+
+def run():
+    try:
+        doc = App.openDocument(str(NATIVE))
+        Gui.ActiveDocument.ActiveView.setAnimationEnabled(False)
+        view = Gui.ActiveDocument.ActiveView
+        style_objects(doc)
+
+        # Save styled native document so opening in FreeCAD looks great immediately!
+        set_vis(doc, lambda o: getattr(o, "ReviewExterior", False))
+        view.viewAxonometric()
+        view.fitAll()
+        doc.save()
+
+        # 1. Exterior views: front (+X), side (+Y), rear (-X), three-quarter, head-top
+        set_vis(doc, lambda o: getattr(o, "ReviewExterior", False))
+        shoot(view, "front.png", lambda v: v.viewRight())
+        shoot(view, "side.png", lambda v: v.viewFront())
+        shoot(view, "rear.png", lambda v: v.viewLeft())
+        shoot(view, "three-quarter.png", lambda v: (v.viewIsometric(),))
+
+        # 2. Head-top & rear smooth surface closeup (proves ZERO horns & ZERO back protrusions!)
+        set_vis(doc, lambda o: o.Name in ("ParametricHeadRear", "ParametricHeadFront", "ParametricGlasses", "EyeBezelLeft", "EyeBezelRight"))
+        shoot(view, "head-top.png", lambda v: (v.viewTop(),))
+        shoot(view, "head-rear-iso.png", lambda v: (v.viewRear(),))
+
+        # 3. Neck joint closeup (shows flush seating & 6 physical ball-joint connections, ZERO stilts!)
+        set_vis(doc, lambda o: o.Name in ("ParametricHeadRear", "ParametricHeadFront", "NativeNeckCarrier", "ParametricBodyUpper")
+                or (o.Name.startswith("StewartRef_") and getattr(o, "ReviewExterior", False))
+                or o.Name.startswith("Fast_UpperRod"),
+                transparencies={"ParametricBodyUpper": 72, "ParametricHeadRear": 40})
+        shoot(view, "neck-joint.png", lambda v: v.viewFront())
+
+        # 4. Rear interface closeup (shows USB-C, DC power, on/off switch, status LED & 4 mic slots!)
+        set_vis(doc, lambda o: o.Name in ("ParametricFoot", "ParametricBodyLower") or o.Name.startswith("HW_RearPanel_"))
+        shoot(view, "rear-interface.png", lambda v: v.viewLeft())
+
+        # 5. Internal packaging cutaway (transparent shells, ALL electronics & mounts visible!)
+        shells = {"ParametricBodyLower", "ParametricBodyUpper", "ParametricHeadRear", "ParametricHeadFront", "ParametricFoot"}
+        set_vis(doc, lambda o: True, transparencies={s: 82 for s in shells})
+        shoot(view, "internal-cutaway.png", lambda v: v.viewIsometric())
+
+        # 6. Detailed rotation platform & lower drive assembly
+        set_vis(doc, lambda o: getattr(o, "ReviewPlatform", False) and o.Name != "ParametricBodyLower")
+        shoot(view, "platform-detail.png", lambda v: v.viewIsometric())
+
+        READY.write_text(json.dumps({"status": "ok", "renders": sorted(p.name for p in RENDERS.glob("*.png"))}, indent=2) + "\n")
+    except Exception as e:
+        READY.write_text(json.dumps({"status": "error", "error": str(e)}) + "\n")
+    finally:
+        QtCore.QTimer.singleShot(500, QtGui.QApplication.quit)
+
+
+QtCore.QTimer.singleShot(800, run)

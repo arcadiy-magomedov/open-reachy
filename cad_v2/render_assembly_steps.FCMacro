@@ -1,0 +1,217 @@
+"""Render 10 progressive step-by-step CAD assembly illustrations directly from
+outputs/cad_v2/reachy-mini-parametric.FCStd.
+
+Each step highlights newly installed parts in vivid color while keeping already-
+installed context parts in muted neutral tones (or semi-transparent where needed).
+"""
+import json
+from pathlib import Path
+import FreeCAD as App
+import FreeCADGui as Gui
+from PySide import QtCore, QtGui
+
+ROOT = Path("/Users/magom001/Documents/projects/pi-bot")
+NATIVE = ROOT / "outputs/cad/reachy-mini-parametric.FCStd"
+IMG_DIR = ROOT / "outputs/assembly-guide/images"
+IMG_DIR.mkdir(parents=True, exist_ok=True)
+READY = IMG_DIR / "steps-ready.json"
+
+# Color palette
+C_WHITE = (0.93, 0.92, 0.89)
+C_DARK = (0.16, 0.17, 0.19)
+C_GREY = (0.64, 0.67, 0.71)
+C_MUTED = (0.78, 0.80, 0.83)
+C_PCB = (0.12, 0.48, 0.24)
+C_NEW_PRINT = (0.18, 0.56, 0.92)     # vivid cobalt highlight for newly added printed parts
+C_NEW_FAST = (0.95, 0.52, 0.12)      # crisp amber highlight for newly added fasteners
+C_METAL = (0.70, 0.74, 0.79)
+C_BEARING = (0.55, 0.76, 0.90)
+C_BLUE_LED = (0.12, 0.70, 1.00)
+C_DIFFUSER = (0.08, 0.16, 0.24)
+
+
+def reset_base_style(doc):
+    for o in doc.Objects:
+        vo = getattr(o, "ViewObject", None)
+        if vo is None or not hasattr(vo, "ShapeColor"):
+            continue
+        if hasattr(vo, "DisplayMode"):
+            try:
+                vo.DisplayMode = "Shaded"
+            except Exception:
+                pass
+        if hasattr(vo, "Transparency"):
+            vo.Transparency = 0
+        rc = getattr(o, "RenderColor", "")
+        if rc == "white":
+            vo.ShapeColor = C_WHITE
+        elif rc == "dark":
+            vo.ShapeColor = C_DARK
+        elif rc == "grey":
+            vo.ShapeColor = C_GREY
+        elif rc == "diffuser":
+            vo.ShapeColor = C_DIFFUSER
+            if hasattr(vo, "Transparency"):
+                vo.Transparency = 45
+        elif o.Name.startswith("HW_BlueMatrixPixels"):
+            vo.ShapeColor = C_BLUE_LED
+        elif o.Name.startswith("HW_BlueMatrix_"):
+            vo.ShapeColor = (0.08, 0.10, 0.13)
+        elif o.Name == "HW_Bearing_85x110x13":
+            vo.ShapeColor = C_BEARING
+        elif o.Name in ("HW_FEETECH_SCS0009", "HW_VisatonFRS5X", "HW_OfficialCaseFan", "HW_RearPanel_PowerSwitch", "HW_PiCamera_Rev13"):
+            vo.ShapeColor = C_DARK
+        elif o.Name == "HW_RearPanel_StatusLED":
+            vo.ShapeColor = C_BLUE_LED
+        elif o.Name.startswith("HW_"):
+            vo.ShapeColor = C_PCB
+        elif o.Name.startswith("StewartRef_"):
+            vo.ShapeColor = (0.52, 0.56, 0.61)
+        elif o.Name.startswith("Fast_"):
+            vo.ShapeColor = C_METAL
+
+
+def match_any(name, patterns):
+    for pat in patterns:
+        if pat.endswith("*"):
+            if name.startswith(pat[:-1]):
+                return True
+        elif name == pat:
+            return True
+    return False
+
+
+def show_step(doc, view, filename, show_pats, highlight_pats=(), trans_map=None, cam="iso", w=1400, h=1050):
+    trans_map = trans_map or {}
+    reset_base_style(doc)
+    for o in doc.Objects:
+        vo = getattr(o, "ViewObject", None)
+        if vo is None or o.TypeId == "App::DocumentObjectGroup" or o.Name == "MasterParameters":
+            continue
+        vis = match_any(o.Name, show_pats)
+        if hasattr(vo, "Visibility"):
+            vo.Visibility = vis
+        if not vis:
+            continue
+        if match_any(o.Name, highlight_pats) and hasattr(vo, "ShapeColor"):
+            if o.Name.startswith("Fast_"):
+                vo.ShapeColor = C_NEW_FAST
+            elif not o.Name.startswith("HW_") and not o.Name.startswith("StewartRef_"):
+                vo.ShapeColor = C_NEW_PRINT
+        for tpat, tval in trans_map.items():
+            if match_any(o.Name, (tpat,)) and hasattr(vo, "Transparency"):
+                vo.Transparency = int(tval)
+
+    if cam == "iso":
+        view.viewIsometric()
+    elif cam == "front":
+        view.viewRight()
+    elif cam == "side":
+        view.viewFront()
+    elif cam == "rear":
+        view.viewLeft()
+    elif cam == "top":
+        view.viewTop()
+    elif cam == "rear_iso":
+        # Rotate isometric around Z by 180 deg to view rear-left cleanly
+        view.viewIsometric()
+        cam_node = view.getCameraNode()
+        from pivy import coin
+        rot = coin.SbRotation(coin.SbVec3f(0, 0, 1), 3.14159)
+        cam_node.orientation.setValue(cam_node.orientation.getValue() * rot)
+    elif cam == "front_iso":
+        view.viewIsometric()
+        cam_node = view.getCameraNode()
+        from pivy import coin
+        rot = coin.SbRotation(coin.SbVec3f(0, 0, 1), -0.35)
+        cam_node.orientation.setValue(cam_node.orientation.getValue() * rot)
+
+    view.fitAll()
+    QtGui.QApplication.processEvents()
+    view.saveImage(str(IMG_DIR / filename), w, h, "White")
+
+
+def run():
+    try:
+        doc = App.openDocument(str(NATIVE))
+        view = Gui.ActiveDocument.ActiveView
+        view.setAnimationEnabled(False)
+
+        # Collect StewartRef subsets by OriginalMesh
+        stew_motors = [o.Name for o in doc.Objects if getattr(o, "OriginalMesh", "").startswith("dc15_a01_")]
+        stew_arms = [o.Name for o in doc.Objects if getattr(o, "OriginalMesh", "") in ("mp01062_stewart_arm_3.stl", "stewart_link_ball.stl")]
+        stew_rods = [o.Name for o in doc.Objects if getattr(o, "OriginalMesh", "") in ("stewart_link_rod.stl", "stewart_link_ball__2.stl")]
+
+        # Step 01: Full Assembled Hero Reference (Exterior)
+        ext_objs = [o.Name for o in doc.Objects if getattr(o, "ReviewExterior", False)]
+        show_step(doc, view, "step01_overview.png", ext_objs, cam="front_iso")
+
+        # Step 02: Stationary Foot + Rear Interface + ReSpeaker Lite (XMOS XU316) + AudioEdgeClamps
+        s2 = ["ParametricFoot", "HW_ReSpeaker_Lite_XU316", "HW_RearPanel_*", "AudioEdgeClamp*", "Fast_AudioClamp*"]
+        show_step(doc, view, "step02_foot_audio.png", s2,
+                  highlight_pats=("AudioEdgeClamp*", "Fast_AudioClamp*"),
+                  trans_map={"ParametricFoot": 35}, cam="rear_iso")
+
+        # Step 03: Bearing 85x110x13 + FixedTurnHub + ParametricBodyLower + 3x BearingClips
+        s3 = s2 + ["HW_Bearing_85x110x13", "FixedTurnHub", "Fast_FixedHub*", "ParametricBodyLower", "BearingClip*", "Fast_BearingClip*"]
+        show_step(doc, view, "step03_bearing_base.png", s3,
+                  highlight_pats=("FixedTurnHub", "BearingClip*", "Fast_FixedHub*", "Fast_BearingClip*"),
+                  trans_map={"ParametricBodyLower": 68, "ParametricFoot": 25}, cam="iso")
+
+        # Step 04: BearingCarrierRiser + YawMotorCassette + FEETECH SCS0009 + POM Stock Horn
+        s4 = s3 + ["BearingCarrierRiser", "Fast_RiserBot*", "YawMotorCassette", "Fast_YawCassette*",
+                   "HW_FEETECH_SCS0009", "HW_SCS0009_StockHorn_POM", "Fast_SCS*"]
+        show_step(doc, view, "step04_yaw_drive.png", s4,
+                  highlight_pats=("BearingCarrierRiser", "YawMotorCassette", "Fast_RiserBot*", "Fast_YawCassette*", "Fast_SCS*"),
+                  trans_map={"ParametricBodyLower": 80, "ParametricFoot": 35}, cam="iso")
+
+        # Step 05: Pi4FanCarrier + Pi 4 + Heatsink + FanShroud + Case Fan + LowerBoardTray + Waveshare Adapter (A)
+        s5 = s4 + ["Pi4FanCarrier", "HW_RaspberryPi4", "HW_Pi4Heatsink", "NativeFanShroud", "HW_OfficialCaseFan",
+                   "Fast_Pi4*", "LowerBoardTray", "HW_WaveshareServoAdapterA"]
+        show_step(doc, view, "step05_body_electronics.png", s5,
+                  highlight_pats=("Pi4FanCarrier", "NativeFanShroud", "LowerBoardTray", "Fast_Pi4*"),
+                  trans_map={"ParametricBodyLower": 85, "ParametricFoot": 45}, cam="rear_iso")
+
+        # Step 06: NativeMainplate + 6x FEETECH SCS0009 Head Motors + Arms + NativeTricap + SpeakerCradle + Visaton FRS 5 X
+        s6 = s5 + ["NativeMainplate", "Fast_Mainplate*", "NativeTricap", "Fast_Tricap*",
+                   "NativeSpeakerCradle", "HW_VisatonFRS5X", "Fast_Speaker*", "HW_HeadSCS0009_*"] + stew_arms
+        show_step(doc, view, "step06_stewart_cage_speaker.png", s6,
+                  highlight_pats=("NativeMainplate", "NativeTricap", "NativeSpeakerCradle", "Fast_Mainplate*", "Fast_Tricap*", "Fast_Speaker*"),
+                  trans_map={"ParametricBodyLower": 88, "ParametricFoot": 50}, cam="front_iso")
+
+        # Step 07: ParametricBodyUpper Closure (showing interlocking lip, front grille & rear vents)
+        s7 = s6 + ["ParametricBodyUpper"]
+        show_step(doc, view, "step07_body_upper.png", s7,
+                  highlight_pats=(),
+                  trans_map={"ParametricBodyUpper": 55, "ParametricBodyLower": 35}, cam="front_iso")
+
+        # Step 08: 6x Stewart Rods + Upper Balls + NativeNeckCarrier + 6x M3x18 + Captive M3 Nuts
+        s8 = ["ParametricBodyUpper", "NativeTricap", "NativeNeckCarrier", "Fast_UpperRod*"] + stew_arms + stew_rods
+        show_step(doc, view, "step08_neck_linkages.png", s8,
+                  highlight_pats=("NativeNeckCarrier", "Fast_UpperRod*"),
+                  trans_map={"ParametricBodyUpper": 72}, cam="side")
+
+        # Step 09: Head Front Optical Subassembly (HeadFront + Glasses + Bezels + Diffusers + Matrices + Cassettes + MAX7219 + Camera)
+        s9 = ["ParametricHeadFront", "ParametricGlasses", "EyeBezel*", "EyeDiffuser*",
+              "Matrix*Cassette", "Matrix*BackRetainer", "HW_BlueMatrix*", "HW_MAX7219_*",
+              "HW_PiCamera_Rev13", "CameraBackRetainer"]
+        show_step(doc, view, "step09_head_optics.png", s9,
+                  highlight_pats=("Matrix*Cassette", "Matrix*BackRetainer", "CameraBackRetainer"),
+                  trans_map={"ParametricHeadFront": 50}, cam="rear_iso")
+
+        # Step 10: HeadElectronicsTray (Pico 2 + 74AHCT125) + HeadRear + Final Head Closure
+        s10 = s9 + ["NativeNeckCarrier", "HeadElectronicsTray", "HW_RaspberryPi_Pico2", "HW_LevelShifter_74AHCT125",
+                    "Fast_Pico2*", "Fast_HeadNeck*", "ParametricHeadRear", "Fast_HeadSeam*"] + stew_rods
+        show_step(doc, view, "step10_head_final.png", s10,
+                  highlight_pats=("HeadElectronicsTray", "Fast_Pico2*", "Fast_HeadNeck*", "Fast_HeadSeam*"),
+                  trans_map={"ParametricHeadRear": 65, "ParametricHeadFront": 55}, cam="iso")
+
+        READY.write_text(json.dumps({"status": "ok", "images": sorted(p.name for p in IMG_DIR.glob("step*.png"))}, indent=2) + "\n")
+    except Exception as e:
+        import traceback
+        READY.write_text(json.dumps({"status": "error", "error": str(e), "trace": traceback.format_exc()}, indent=2) + "\n")
+    finally:
+        QtCore.QTimer.singleShot(500, QtGui.QApplication.quit)
+
+
+QtCore.QTimer.singleShot(800, run)

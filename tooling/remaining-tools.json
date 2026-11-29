@@ -1,0 +1,21 @@
+{
+  "structural_analysis": {
+    "freecad_fem_api": "Import verified in FreeCAD's bundled Python.",
+    "calculix_solver": "Not detected on PATH; a solver execution has not been validated.",
+    "status": "not-configured",
+    "required_before": "Any claim of structural-analysis validation."
+  },
+  "print_preparation": {
+    "prusa_slicer": "Not detected on PATH or at /Applications/PrusaSlicer.app.",
+    "status": "not-configured",
+    "required_before": "Printer-specific slicing and reviewed print release.",
+    "printer": "Prusa CORE One+",
+    "installed_nozzle": "Not yet confirmed",
+    "available_filament": "Not yet confirmed"
+  },
+  "remote_compute": {
+    "server_specifications": "Not provided.",
+    "server_connection": "Not attempted.",
+    "status": "out-of-scope-for-local-smoke-checks"
+  }
+}

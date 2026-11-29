@@ -1,0 +1,14 @@
+component,selection,quantity,placement,source,status
+Cooler,Raspberry Pi 4 Case Fan kit including heatsink,1,Stationary base,https://www.raspberrypi.com/products/raspberry-pi-4-case-fan/,Selected; custom mounting and enclosure thermal/acoustic test required
+Audio board,Seeed ReSpeaker XVF3800 USB 4-Mic Array without XIAO,1,Stationary base acoustic deck,https://wiki.seeedstudio.com/respeaker_xvf3800_introduction/,Selected; USB firmware and exact mechanical drawing to verify
+Speaker,Visaton FRS 5 X 8 Ohm article 2235,1,Isolated front baffle in base,https://www.visaton.de/index.php/en/products/drivers/fullrange-systems/frs-5-x-8-ohm,Selected; verify amplifier connection and acoustic performance
+Motor interface,ROBOTIS U2D2,1,Stationary base,https://emanual.robotis.com/docs/en/parts/interface/u2d2/,Selected; supplies communication only not motor power
+USB service and Pi power hub,Raspberry Pi USB 3 Hub,1,External desk accessory,https://www.raspberrypi.com/products/usb-3-hub/,Selected prototype; verify downstream current and operation without host connected
+Pi power adapter,Official Raspberry Pi 15 W USB-C supply,1,External; feeds hub power input,https://www.raspberrypi.com/products/type-c-power-supply/,Selected; complete Pi/peripheral power test required
+Motor power adapter,Mean Well GST120A12-R7B 12 V 8.5 A,1,External certified mains adapter,https://www.meanwell.com/Upload/PDF/GST120A/GST120A-SPEC.PDF,Selected; R7B pinout and mating connector must be checked
+Motor regulator,Pololu D42V110F5 fixed 5 V item5671,2,Ventilated external low-voltage box,https://www.pololu.com/product/5671/,Selected; branch current and thermal limits must be checked under load
+Motor stop and distribution,DC-rated latching stop with fused branch distribution,1,External low-voltage box,,Required; exact contact connector wire and fuse specifications await current review
+Existing camera,Original Raspberry Pi Camera Module rev1.3 OV5647,1,Moving head,https://www.raspberrypi.com/documentation/accessories/camera.html,Selected; fixed-focus desk readability and ribbon routing require testing
+Animated eye display,Blue monochrome 8x8 common-cathode LED matrix with MAX7219 driver,2,Moving head front face,https://www.analog.com/en/products/MAX7219.html,Required in initial build; exact AliExpress blue module driver board dimensions and current settings unverified
+Eye controller,Raspberry Pi Pico 2 non-wireless,1,Moving head near displays,https://www.raspberrypi.com/products/raspberry-pi-pico-2/,Selected; local firmware USB command link and display supply circuitry to implement and validate
+Eye logic translator,74AHCT125 3.3V-to-5V logic translation,1,Moving head near Pico and LED drivers,,Required; exact board packaging and electrical wiring to validate

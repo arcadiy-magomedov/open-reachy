@@ -1,0 +1,348 @@
+{
+  "project": "Full-motion DIY Reachy-style learning companion",
+  "stage": "cad-paused-awaiting-user-authorization",
+  "robot_manufacturing_ready": false,
+  "parametric_printable_cad": {
+    "required": true,
+    "source": "Use the authoritative original STL shells as reconstruction references, preserving original Reachy contours, proportions and rotation-platform architecture.",
+    "native_model": "Reconstruct all intended printable shells and structural parts as genuinely parameter-driven FreeCAD geometry with editable dimensions, wall thicknesses and attachment features that regenerate on recompute.",
+    "not_acceptable": "Imported reference meshes, editable placements, faceted mesh-to-solid conversion or smoothed renderings are not a fully parametric printable design.",
+    "geometry": "Each printable part must be a valid closed solid with appropriate walls, clearances and fastener interfaces, no self-intersections or unintended openings/protrusions. Close obsolete antenna openings and include complete physical rod-to-head connections.",
+    "attachment_containment": "Internal mounts and their fasteners must not protrude through the head/body outer silhouette. Design against the actual curved inner surface and verify outside-outer-envelope geometry, not merely shell intersections or bounding boxes. Preserve containment after meaningful parameter edits and required motion samples; intentional external interfaces must be identified explicitly.",
+    "antenna_free_surface": "Remove obsolete antenna bases and horn-like bulges as well as bores. Reconstruct a smooth continuous head surface through those locations using controlled profiles and tangents; do not preserve antenna geometry in sampled profiles or conceal peaks with shading.",
+    "outputs": "Deliver native parametric FCStd, complete solid STEP and individual printable-part STLs, with assembly placements, purchased-component references, fasteners and print guidance.",
+    "purchased_parts": "Motors, bearings, electronics and purchased hardware remain real-sized reference components, not printed substitutes.",
+    "validation": "Verify parameter edits and recomputation, native save/reopen, solid validity, exported STL manifoldness, reference-shape deviations, actual component fit, assembly access and Prusa CORE One+ print-volume compatibility.",
+    "approval": "Do not claim manufacturing readiness or final approval while reconstruction, physical attachments, printable geometry or required fit checks remain incomplete."
+  },
+  "design_review": {
+    "appearance_direction_approved": true,
+    "final_cad_design_approved": false,
+    "manufacturing_release_approved": false,
+    "review_requirement": "Present the actual updated FreeCAD model, readable exterior/front view, internal view and rotation-mechanism detail for explicit user review. Sketch approval is not final CAD sign-off.",
+    "draft_model": "outputs/cad/reachy-mini-parametric.FCStd",
+    "pause_status": "Clean-sheet Budget Edition CAD & MuJoCo simulation built, validated (9/9 CAD checks + 50 Hz MuJoCo simulation), and cleaned to canonical outputs/{cad,simulation,assembly-guide}/."
+  },
+  "attachment_strategy": {
+    "priority": "Reduce part count and mounting complexity by attaching components directly to the inside faces of the body/head where structurally and mechanically appropriate.",
+    "integrated_features": "Prefer shell-integrated bosses, ribs, standoff seats, cable clips and motor-bay features over redundant secondary chassis and stacked brackets.",
+    "exceptions": "Use separate structural supports where loads, rotary isolation, access or stiffness require them; do not transfer motor/bearing loads to unsupported cosmetic walls.",
+    "reference_check": "Consult original Reachy Mini assembly photographs, diagrams and instructions before finalizing the mounting layout, recording sources and reused principles.",
+    "primary_internal_layout_reference": {
+      "url": "https://huggingface.co/spaces/pollen-robotics/Reachy_Mini_BETA_Assembly_Guide",
+      "direct_app": "https://pollen-robotics-reachy-mini-beta-assembly-guide.static.hf.space",
+      "available_assets": "Public static index.html/script.js and 56 image files verified through Space metadata.",
+      "role": "Primary reference for internal electronics arrangement, attachments, integrated shell mounts and cable routing.",
+      "inspection_status": "Access and inventory verified; detailed step/photo analysis assigned to CAD agent.",
+      "revision_policy": "Treat Beta as a specific reference revision; verify differences from our purchased hardware and production geometry before reuse."
+    },
+    "assembly_guide": {
+      "url": "https://huggingface.co/spaces/pollen-robotics/Reachy_Mini_LITE_Assembly_Guide",
+      "direct_app": "https://pollen-robotics-reachy-mini-lite-assembly-guide.static.hf.space",
+      "metadata_api": "https://huggingface.co/api/spaces/pollen-robotics/Reachy_Mini_LITE_Assembly_Guide",
+      "available_assets": "index.html, script.js and assets/step1.jpg through assets/step47.jpg",
+      "inspection_status": "Public static app and photo inventory verified; detailed step/photo analysis assigned to CAD agent.",
+      "scope": "Original Lite mounting/assembly reference, not measured dimensions or proof of internal Pi 4 fit."
+    },
+    "assembly_video": {
+      "url": "https://www.youtube.com/watch?v=PC5Yx950nMY",
+      "title": "Reachy Mini LITE assembly guide.",
+      "publisher": "Pollen Robotics",
+      "scope": "Official Lite assembly architecture and fastening reference; does not establish fit for our internal Pi 4 or changed electronics.",
+      "inspection_status": "Metadata verified; detailed frame/timestamp analysis assigned to CAD agent."
+    },
+    "validation": "Check load paths, hardware access, disassembly order, shell strength, fastener alignment and moving-shell versus stationary-core clearances."
+  },
+  "motor_attachment_requirements": {
+    "scope": "Include complete attachment assemblies for all seven motors, not just motor case envelopes.",
+    "frame_attachments": "Model motor bays/brackets and corresponding screws, nuts/inserts or spacers with actual mating positions and mechanically relevant mounting patterns.",
+    "output_attachments": "Model horns/hubs/couplings, output retention, head arm/link attachments and yaw transmission attachments as applicable.",
+    "printed_bays": "Custom motor bays/brackets are editable 3D-printable candidates, preferably integrated with supported inner-shell features where this reduces part count; separate parts only where needed for strength/access. Include cable exits, ribs and parameterized fit allowances. Printing suitability remains subject to load and thermal validation.",
+    "materials": "PLA for fit prototypes; select final PLA/PETG or another justified solution based on stiffness, temperature, creep and loads. Do not substitute precision purchased parts solely to make everything printable.",
+    "documentation": "Record each motor-to-bay and motor-to-output attachment, fastener size/length/quantity, source geometry, material candidate, assembly order and print-orientation considerations.",
+    "validation": "Check mounting-hole alignment, output coaxiality, fastener engagement, cable/tool access, load path and swept interference.",
+    "unknown_interfaces": "Unverified spline, horn or mounting dimensions remain explicit blockers; simplified threads do not justify guessed mating geometry."
+  },
+  "electronics_cad_requirements": {
+    "component_models": "Include sourced 3D references for installed electronics, preserving mechanically relevant board outlines, thicknesses, mounting holes, connectors and access features. Manufacturer STEP is preferred; drawing-based reconstructions must be labelled.",
+    "attachments": "Model actual fasteners, standoffs, brackets, clips, inserts or nuts as applicable, with named mating placements and correct sizes/lengths/quantities. Do not assume every board has mounting holes.",
+    "documentation": "Record source/model revision, verified versus provisional dimensions, component-to-mount mapping, fastener BOM and assembly order.",
+    "validation": "Check hole alignment, fastener engagement, board clearance, connector/tool access and yaw/head-swept attachment interference.",
+    "unknown_interfaces": "Unverified holes, connector details or mounting dimensions must remain explicit blockers, not invented as manufacturer geometry.",
+    "reference_inventory": "references/hardware/electronics/source-inventory.json"
+  },
+  "appearance_requirements": {
+    "reference": "Use the original Reachy Mini body design, shape and rotation-platform design, not a reinterpretation.",
+    "original_assembly_source": {
+      "url": "https://github.com/pollen-robotics/reachy_mini/blob/main/src/reachy_mini/descriptions/reachy_mini/urdf/robot_no_collision.urdf",
+      "commit": "44ef44873ed3e8cb8052801771b799dd85522b6a",
+      "local_urdf": "references/design/original-robot-no-collision.urdf",
+      "upstream_mesh_directory": "src/reachy_mini/descriptions/reachy_mini/urdf/assets",
+      "scope": "Original assembly with 45 links, 44 joints and 41 unique STL references. Reuse original shell and platform geometry with its visual and joint transforms instead of approximating the exterior.",
+      "limitations": "XML alone is not a self-contained viewing model. Referenced meshes are tessellated geometry, not editable manufacturing CAD; the URDF contains no collision elements and does not establish mounting tolerances or validate closed-chain dynamics."
+    },
+    "approved_visual_reference": "references/design/approved-appearance-sketch.png",
+    "user_original_design_references": {
+      "shape_and_dimensions": "references/design/user-reachy-shape-dimensions.png",
+      "rear_interface": "references/design/user-reachy-rear-interface.png",
+      "disassembled_major_parts": "references/design/user-reachy-disassembled-parts.png",
+      "role": "Original design references take precedence over generated sketches and improvised body/platform shapes. Photos are not tolerance or mounting-hole drawings."
+    },
+    "original_dimension_baseline": {
+      "upright_height_without_antennas_mm": 300,
+      "body_width_mm": 155,
+      "upright_body_depth_mm": 155,
+      "antenna_extension_mm": 140,
+      "antennas_included": false,
+      "sleeping_view_extent_mm": 200,
+      "interpretation": "The 200 mm annotation belongs to the illustrated sleeping-pose projection, not the normal body depth. Uniform scaling, if needed, must be reported explicitly."
+    },
+    "visual_approval": "User approved this sketch as the appearance direction; this is not approval of component fit, manufacturing geometry or restarting paused agents.",
+    "base": "Restore the original Reachy Mini body contours, upper opening, lower support profile and original rotation-platform architecture. No custom pot-shaped body, thick exposed pedestal or side electronics pod.",
+    "head": "Softly rounded Reachy-style head and friendly face; no box-shaped exterior replacing the reference silhouette.",
+    "proportions": "Preserve original Reachy Mini body geometry and head-to-body ratios. Only proportional overall exterior size adjustment is permitted where needed; no altered body contour or selective stretching.",
+    "packaging_priority": "Mount Pi 4 vertically and optimize internal placement first. If more space is required, enlarge the overall exterior proportionally; no elongated tube or squat garden-pot redesign.",
+    "mechanism_relocation": "Keep purchased components and Stewart geometry at their real dimensions. Proportional exterior enlargement must use appropriate internal mounts, not fictitious scaling of motors or stretching linkages.",
+    "internal_envelopes": "Rectangular component envelopes may appear in separately labelled engineering/cutaway views, not as the final exterior.",
+    "initial_features_preserved": "Both animated eyes, separate camera, full head/body motion and required cooling remain included; antennas are omitted.",
+    "antenna_removal_geometry": "Close both obsolete antenna openings in the actual derived head-shell geometry, preserving original exterior curvature and proper wall thickness. Remove antenna-only mounting features where applicable; preserve unrelated microphone, ventilation, camera and fastening openings. Hiding holes or deleting only rods/motors does not satisfy removal. Verify closure geometrically and in the saved native CAD.",
+    "viewable_outputs": "Provide an exterior preview with the rounded shell visible, separately from any transparent packaging view."
+  },
+  "procurement_policy": {
+    "preferred_marketplace": "AliExpress",
+    "shipping_origin_constraint": "The user cannot order from the USA. Source this robot's components from European suppliers or AliExpress/China-to-Europe shipping; verify destination eligibility and delivered cost before purchase.",
+    "exclusive_marketplace": false,
+    "scope": "Components for this robot project.",
+    "selection_priority": "Prefer readily obtainable documented components and manufacturer storefronts where seller identity can be verified.",
+    "substitution_policy": "Review specialist selections for AliExpress-compatible alternatives, but do not substitute solely on appearance or advertised headline ratings. Verify electrical compatibility, exact board revision, dimensions and firmware support before freezing CAD.",
+    "safety_exceptions": "Buy mains adapters from traceable suppliers with applicable compliance evidence; prefer authorised sources for genuine actuators and critical motor/power electronics when marketplace provenance is unclear.",
+    "preserved_requirements": "Full Reachy motion, Pi 4, separate camera, two animated eyes in the initial build, USB-C service access and cooling.",
+    "availability_evidence": "Indexed AliExpress results show MAX7219 common-cathode 8x8 LED matrix listings, including blue variants. Exact seller, assembled versus bare matrix variant, delivery and live stock are not verified.",
+    "specialist_components_to_review": [
+      "ReSpeaker XVF3800 USB audio board",
+      "ROBOTIS U2D2 and reference actuators",
+      "Visaton speaker and official cooler",
+      "Pololu motor regulators and powered USB hub"
+    ],
+    "purchase_ready": false
+  },
+  "mechanical_goal": {
+    "head": "Six-actuator closed-chain Stewart platform with translation and rotation",
+    "body": "Powered yaw rotation",
+    "body_support": {
+      "stationary_structure": "Hidden stationary foot/core contacts the table and is fully enclosed by the monolithic outer body; no thick exposed bottom platform.",
+      "rotating_structure": "Single rounded torso/body encloses electronics and pivot, rotating around the hidden stationary support on a mechanically justified rotary support.",
+      "drive": "Dedicated seventh actuator drives body yaw through the original Reachy rotation-platform architecture. Source its actual support/drive parts; explicitly label unavailable original interfaces rather than inventing a replacement as original.",
+      "reference_architecture_required": "Use the original body rotation platform design and load path as the baseline; adapt internal electronics attachments without introducing a new platform design.",
+      "yaw_motor_cost_goal": "Seek a suitable body-yaw motor substantially cheaper than the user's observed USD 37 original motor price. The original custom motor SKU is not mandatory; preserve the platform architecture and verify replacement torque, voltage, mounts, coupling and control compatibility.",
+      "lower_cost_yaw_candidate": {
+        "model": "FEETECH SCS0009",
+        "source": "https://www.seeedstudio.com/Feetech-SCS0009-Servo-p-6535.html",
+        "manufacturer_datasheet": "https://files.seeedstudio.com/products/Feetech/SCS0009-Specifications.pdf",
+        "observed_unit_price_usd": 9,
+        "european_supplier": {
+          "name": "GoTronic, France",
+          "url": "https://www.gotronic.fr/art-servo-intelligent-49287.htm",
+          "observed_unit_price_eur_including_vat": 10.9,
+          "shipping": "France and Belgium rates published; other destinations calculated in the basket."
+        },
+        "aliexpress_listing": {
+          "url": "https://www.aliexpress.com/item/1005009980824534.html",
+          "verification": "Product metadata identifies FEETECH SCS0009. Seller identity, destination-specific live price, stock and delivery are not verified."
+        },
+        "price_exclusions": "Shipping and duties; listing price is not a delivered-cost guarantee.",
+        "listed_dimensions_mm": [23.2, 12.1, 25.25],
+        "supplier_rated_torque_kg_cm": 0.75,
+        "manufacturer_rated_torque_at_4_8v_kg_cm": 0.65,
+        "supplier_stall_torque_at_6v_kg_cm": 2.3,
+        "control": "TTL serial with position feedback; not a drop-in DYNAMIXEL protocol replacement.",
+        "status": "User-selected CAD yaw-motor baseline. Purchase execution and hardware validation are not approved. Actual supplied horn mounting dimensions remain required before coupling design freeze.",
+        "selected_motion_limits": {
+          "maximum_speed_degrees_per_second": 60,
+          "maximum_acceleration_degrees_per_second_squared": 90
+        },
+        "validation_conditions": "Maintain at least 4.8 V at the servo under load. For the modeled 2x rated-torque margin, verify combined bearing/cable drag no greater than 0.01916 N m across the required motion range; verify actual horn geometry, tracking and thermal/duty behavior. CAD mass and inertia budgets are estimates, not measured robot properties.",
+        "load_assessment": "outputs/cad/corrected-yaw-load-assessment.json"
+      },
+      "detailed_mechanism_required": true,
+      "mechanism_detail": "CAD must include the selected rotary support, axial retention, mounts, fasteners, drive transmission, hard stops and cable crossings as distinct named components. Bearing use is an engineering decision, not a user mandate.",
+      "bearing_documentation": "If the chosen support requires bearings, include them in CAD/BOM and document type, dimensions, quantity, source, load path, fits, retention and assembly order. Otherwise model and justify the actual alternative support. Do not invent manufacturer internal geometry.",
+      "reference_yaw_limit_degrees": 160,
+      "selected_yaw_limit_degrees": 60,
+      "selected_total_yaw_sweep_degrees": 120,
+      "continuous_rotation": false,
+      "wiring": "External leads enter stationary support; internal crossings need strain relief and limited-twist service loops covering combined body/head travel.",
+      "electronics_placement": "All Pi/audio/cooling/eye-interface electronics must fit within the proportionally resized robot body/head. Stationary versus rotating mounts must be chosen from measured swept-volume, airflow, microphone and cable-clearance checks. No separate Pi/audio enclosure.",
+      "viewing": "CAD separates stationary support, bearing/drive concept and rotating body groups; simulation demonstrates real body yaw relative to fixed support."
+    },
+    "antennas": "Removed from the initial design: no antenna rods, motors, mounts or wiring.",
+    "motor_count": 7,
+    "simplifications_authorized": true,
+    "authorized_simplifications": [
+      "Remove both antenna mechanisms and their two actuators."
+    ],
+    "preserved_mechanisms": "Six-actuator closed-chain head and independent powered body yaw remain required; no pan/tilt head substitution.",
+    "scale": "User permits proportional overall exterior enlargement only, preserving original Reachy proportions. Actual reference head linkage and purchased-part dimensions remain unchanged and must be packaged with valid mounts."
+  },
+  "known_equipment": {
+    "printer": "Prusa CORE One+",
+    "printer_setup": {
+      "nozzle": "Factory-standard nozzle",
+      "nominal_nozzle_diameter_mm": 0.4,
+      "nozzle_basis": "User reports the standard nozzle; use the stock 0.4 mm profile unless a replacement is identified.",
+      "available_materials": [
+        "PLA",
+        "PETG"
+      ],
+      "material_policy": "PLA for initial fit prototypes; assess PLA/PETG per part for heat, stiffness, creep and fit. Do not substitute printed plastic for precision metal components without validation."
+    },
+    "cad": "FreeCAD 1.1.4",
+    "computers": [
+      "Raspberry Pi 5",
+      "Raspberry Pi 4",
+      "Raspberry Pi Zero, variant not confirmed"
+    ],
+    "camera_modules": "Selected camera: original standard Raspberry Pi Camera Module rev 1.3. Other available modules are not selected.",
+    "sensors": "Sensor HAT with temperature and humidity; exact manufacturer/model not confirmed",
+    "ai_backend": "Existing home server over LAN; specifications not confirmed"
+  },
+  "confirmed_wired_requirements": {
+    "wired_design": true,
+    "host_service_connector": "USB-C",
+    "host_service_purposes": [
+      "Access from macOS and Windows",
+      "Network configuration",
+      "Future software updates"
+    ],
+    "single_cable_power_requirement": "Not specified; do not assume the computer powers the motors or full robot."
+  },
+  "local_control_requirements": {
+    "implementation_status": "Runtime timing not yet implemented or measured on the physical robot.",
+    "update_rate_target_hz": 50,
+    "cycle_period_target_ms": 20,
+    "cycle_work_target": "Complete local trajectory/kinematics, servo command and feedback work within the 20 ms period, with measured headroom and jitter.",
+    "architecture": "Keep motor coordination and bounded gesture execution local on the Pi, with eye animation local on the Pico; server/LLM operations must not block the control loop.",
+    "reaction_latency": "Measure command-to-output latency separately; a 50 Hz loop does not guarantee sub-20 ms perception, network, mechanical or conversational responses.",
+    "onnx": "Optional learned controller, not required for geometric coordination; any inference must fit the measured control-cycle budget.",
+    "validation": "Measure cycle time, jitter, missed deadlines and command-to-output latency under simultaneous camera, audio, eye and network activity.",
+    "fault_handling": "Use local watchdog and explicit fault reporting with a defined safe hold/stop behavior; retain independent hardware motor-power stop."
+  },
+  "expressive_motion_requirements": {
+    "continuous_motion": true,
+    "head_motion": "Continuous combined translation and rotation, not only isolated tilts or static pose presets.",
+    "transitions": "Blend sequences from the current motion state without resetting pose or abruptly changing velocity/acceleration; validate continuity after inverse kinematics and motion-limit handling.",
+    "coordination": "Synchronize body yaw and LED expression changes with head motion while respecting coupled workspace, speed, acceleration and hardware limits.",
+    "initial_implementation": "Local continuous task-space motion generator with smooth transitions, followed by inverse kinematics and constrained actuator commands.",
+    "learned_motion_path": "An optional ONNX motion generator may supply desired poses/velocities within the same constrained interface. Existing Microduck motor policies are not directly compatible with this different mechanism and observation/action layout; adapt training methodology and retrain as needed.",
+    "simulation_demonstration": "Include a continuous combined-motion sequence and a mid-motion transition, with continuity and tracking diagnostics.",
+    "training_status": "No robot-specific learned policy trained or physically validated."
+  },
+  "selected_hardware_baseline": {
+    "main_computer": "Raspberry Pi 4",
+    "body_yaw_motor": "FEETECH SCS0009, explicitly selected by the user; conservative motion limits and verified coupling required. Six head motors remain unchanged.",
+    "rear_interface": {
+      "reference": "references/design/user-reachy-rear-interface.png",
+      "layout": "Original compact rear interface in the thin dark stationary lower support: USB-C, separate power input, on/off control and status LED.",
+      "cad": "Include actual panel components, attachment hardware, internal wiring access and plug keepouts; do not expose Pi board ports through a redesigned torso.",
+      "electrical_constraints": "Verify connector current ratings and independent USB/power routing; picture appearance does not approve power backfeeding. Define safe Pi shutdown and separate motor-stop behavior."
+    },
+    "main_computer_mounting": "Vertical inside the original-proportioned monolithic body, with verified connector, cooler and yaw-swept clearances.",
+    "sensor_hat_included": false,
+    "cooling_required": true,
+    "cooler": "Official Raspberry Pi 4 Case Fan kit, including its heatsink; custom base mounting and temperature control.",
+    "ReSpeaker_Lite_XMOS_XU316": true,
+    "audio_board": "Seeed ReSpeaker Lite (SKU 107990273, XMOS XU316 2-Mic Array with hardware AEC/NS/AGC + built-in 5 W speaker amp, USB-C UAC2, 35x86 mm, ~EUR 24.76 at Reichelt EU) — selected for budget build with strong far-field voice quality.",
+    "speaker": "Visaton FRS 5 X, 8 Ohm, article 2235 (~EUR 11.60 at Reichelt), driven by ReSpeaker Lite 5 W amplified output.",
+    "motor_interface": "Single Waveshare Bus Servo Adapter (A) (~EUR 5.75 at TinyTronics NL) driving ALL 7 FEETECH SCS0009 serial bus servos (6 head + 1 body yaw); ROBOTIS U2D2 removed in budget edition.",
+    "head_motors": "6x FEETECH SCS0009 (~EUR 10.90 each at GoTronic FR / AliExpress) with compact 25 mm crank arms coupled to modified stock POM horns; conservative motion limits and physical bench load/thermal validation required.",
+    "audio_placement": "Inside the monolithic robot body/head, with unobstructed microphone inlets, isolated speaker baffle and cooling airflow; exact stationary/rotating placement must be clearance-checked.",
+    "animated_eyes": {
+      "required_in_initial_build": true,
+      "implemented": false,
+      "firmware_source_implemented": true,
+      "firmware_source": "firmware/eyes/main.py",
+      "hardware_validated": false,
+      "display_quantity": 2,
+      "display": "Two monochrome blue 8x8 common-cathode LED matrices, each with a MAX7219 driver; AliExpress-first provisional module selection.",
+      "matrix_resolution_leds": [8, 8],
+      "visual_style": "Simple blue/cyan light shapes on a dark face, with thin diffusers for softer pixels; no colour LCDs, realistic iris graphics or detailed screen content.",
+      "mechanical_basis": "Exact LED matrix, driver board, connector and diffuser dimensions remain unverified. Concept envelopes must be labelled provisional; a bare matrix listing is not an assembled driver module.",
+      "supersedes": "The earlier Waveshare GC9A01 LCD selection is removed from the initial build.",
+      "controller": "One Raspberry Pi Pico 2, non-wireless, dedicated to both eyes.",
+      "controller_placement": "Moving head near displays; verify clearance from the Stewart mechanism.",
+      "display_interface": "Short local serial wiring to two MAX7219 drivers with 74AHCT125 3.3V-to-5V logic translation; verify module pinout, orientation and daisy-chain wiring.",
+      "pi_interface": "USB serial commands from a Pi 4 USB-A host port to the Pico; eye rendering runs locally, not on the LLM server.",
+      "power": "Regulated 5V USB peripheral rail with rated distribution, not Pico 3.3V rail or GPIO power. Verify MAX7219 current-setting resistors, worst-case illuminated load and brightness limits within the Pi USB budget before wiring.",
+      "initial_behaviors": [
+        "Coordinated gaze",
+        "Natural blinking",
+        "Happy",
+        "Curious",
+        "Surprised",
+        "Sleepy",
+        "Listening",
+        "Thinking"
+      ],
+      "disconnect_behavior": "Explicit non-interactive idle expression on command timeout; eyes must not falsely indicate that the robot is listening.",
+      "camera_relationship": "Displays are not cameras; retain the separate original Pi camera and its unobstructed field of view.",
+      "cad_requirements": "Two recessed LED matrix mounts, thin diffusers and dark bezels, Pico and logic-translator mounting, driver-board access and strain-relieved head-motion service loop.",
+      "validation": "Verify readable simple 8x8 expressions, synchronization, diffuser brightness, MAX7219 logic/current settings, USB/current budget, dimensions, head mass and centre of gravity, motion clearance and cable durability before manufacturing approval.",
+      "sources": [
+        "https://www.analog.com/en/products/MAX7219.html",
+        "https://www.aliexpress.com/w/wholesale-8x8-led-matrix-module-max7219.html",
+        "https://www.raspberrypi.com/products/raspberry-pi-pico-2/"
+      ]
+    },
+    "power_architecture": {
+      "pi_service": "Official Raspberry Pi 15 W USB-C supply (~EUR 10) feeding Pi 4 via rear USB-C service bulkhead (or optional powered USB hub when connecting Mac/PC for USB gadget access).",
+      "host_connection": "Rear USB-C service port for Mac/PC access; LAN/Wi-Fi for home server AI backend.",
+      "motor_adapter": "Mean Well GST60A05-P1J certified 5 V 6 A (30 W) external desktop PSU (~EUR 19.26 at Reichelt EU) feeding dual fused 5 V branches (Head 6x SCS0009 + Yaw 1x SCS0009) via external latching hardware motor-power stop.",
+      "motor_regulators": "Eliminated separate 12 V brick and two Pololu D42V110F5 bucks in the ~EUR 238 budget edition; verify 5 V rail voltage remains >=4.8 V at servos under load.",
+      "branch_assignment": "Fused Branch A for 6 head SCS0009 servos; Fused Branch B for 1 body-yaw SCS0009 servo. Antenna motors are omitted.",
+      "regulator_location": "External ventilated low-voltage distribution/E-stop box; no mains inside robot.",
+      "protection": "DC-rated latching motor-power stop, rated connectors and fused branch distribution.",
+      "mains_inside_robot": false,
+      "pi_gpio_power_injection": false,
+      "parallel_usb_power_sources": false,
+      "physical_validation": "Required before final release: verify Mean Well GST60A05-P1J voltage dip under simultaneous 7-servo motion (>=4.8 V at servos), ReSpeaker Lite AEC/far-field pickup, SCS0009 head torque/thermal margin with 25 mm crank arms, and cable service-loop durability."
+    },
+    "initial_cameras": 1,
+    "camera_interface": "Single native CSI connector",
+    "camera": {
+      "model": "Original Raspberry Pi Camera Module rev 1.3",
+      "sensor": "OV5647",
+      "resolution_megapixels": 5,
+      "autofocus": false,
+      "pi_4_cable": "Standard 15-pin to 15-pin CSI ribbon",
+      "mechanical_dimensions": "Verify board, lens projection and mounting holes against the actual module before final CAD.",
+      "close_up_readability": "Bench-test at intended desk distance; fixed focus may limit worksheet use."
+    },
+    "additional_computers_installed": false,
+    "ai_processing": "Home server over LAN",
+    "pi_5_upgrade": "Only reconsider if measured performance or a later dual-CSI requirement justifies it.",
+    "head_and_body_motion_goal_unchanged": true,
+    "cooling_and_power": "Concrete prototype components selected; physical power, thermal and acoustic validation remains required."
+  },
+  "research_owned_decisions": [
+    "Select and pin one internally consistent reference hardware/model revision.",
+    "Establish authoritative manufacturing geometry and licences.",
+    "Reconcile exact actuator models, shafts, bearings and linkage interfaces.",
+    "Establish controller, camera, microphone and speaker compatibility.",
+    "Determine rated supply rails and document current-sizing gaps."
+  ],
+  "user_inputs_needed_before_design_freeze": [
+    "Approval of nonprinted precision parts, custom electronics and actuator substitutions."
+  ],
+  "validation_policy": {
+    "statuses": [
+      "draft",
+      "simulation-validated",
+      "prototype-manufacture-ready",
+      "hardware-validated"
+    ],
+    "numeric_acceptance_thresholds": "To be defined from the selected reference and rated components; not inferred from a successful animation.",
+    "cad_simulation_consistency": "Manufacturing CAD and simulation must share component/joint parameters.",
+    "blocking_rule": "Unresolved critical interfaces, dimensions, loads or failed checks block prototype-manufacture-ready.",
+    "physical_validation": "Print fit, strength, wiring durability, acoustic performance and thermal behavior require measured hardware tests. Recheck centre of gravity and tipping stability for any proportionally resized exterior."
+  }
+}

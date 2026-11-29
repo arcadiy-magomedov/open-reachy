@@ -169,7 +169,7 @@
    - Bolt `LowerBoardTray` onto `BearingCarrierRiser`'s `-120°` pad (`2× M2.5×8`).
 3. Slide **Buck 2 (`Hobbywing 5A UBEC`, jumper-set `6.0 V`)** into the lower cradle and the **8-Port `5264-3P` Passive Servo Hub** into the upper cradle of `ServoHubMount`, then bolt `ServoHubMount` onto `BearingCarrierRiser`'s `-35°` pad (`2× M2.5×8`).
 4. Wire power & USB inside the torso:
-   - `12 V` (from rear main switch) → **Buck 1 `VIN`** (`5.0 V` out → Pi 4 `USB-C` power pigtail) AND via **latching E-stop + `5 A` inline fuse** → **Buck 2 `VIN`** (`6.0 V` out → Waveshare Adapter green screw terminal).
+   - `12 V` (from rear main switch) → **Buck 1 `VIN`** (`5.0 V` out → Pi 4 `USB-C` power pigtail) AND via **latching E-stop + `5 A` inline fuse** → **Buck 2 `VIN`** (`6.0 V` out → **8-Port Hub green screw terminal**, feeding all 6 head servos directly + back-feeding Waveshare Adapter & Yaw ID 7 cleanly over the Port 1↔Port 2 3-pin jumper; leave Waveshare DC barrel jack empty!).
    - Pi 4 `USB-A #1` → Waveshare Adapter `USB-C`; Pi 4 `USB-A #2` → ReSpeaker Lite `USB-C` (**2× USB-A ports stay free!**).
    - Waveshare Adapter `Port 1` → Yaw SCS0009 (ID `7`); Waveshare Adapter `Port 2` → **8-Port Hub `Port 1`**.
    - Pi 4 `GPIO 4 / 8 / 9` (`5 V / GPIO14 / GND`) → Case Fan.

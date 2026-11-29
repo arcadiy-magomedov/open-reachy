@@ -13,7 +13,7 @@
       "pass": true,
       "step_solids": 31,
       "expected_solids": 31,
-      "relative_volume_error": 4.2385549560768666e-05
+      "relative_volume_error": 4.101224875304333e-05
     },
     "zero_outer_protrusions": {
       "pass": true,
@@ -100,7 +100,7 @@
         {
           "name": "LowerBoardTray",
           "min_rod_clearance_mm": 15.02,
-          "min_arm_clearance_mm": 4.8
+          "min_arm_clearance_mm": 4.28
         }
       ]
     },

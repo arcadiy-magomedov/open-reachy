@@ -327,10 +327,10 @@
     {
       "name": "LowerBoardTray",
       "material": "PETG",
-      "volume_cm3": 16.87,
+      "volume_cm3": 16.96,
       "size_xyz_mm": [
-        52.72,
-        43.77,
+        54.26,
+        43.52,
         72.0
       ],
       "fits_core_one_plus": true
@@ -338,16 +338,16 @@
     {
       "name": "ServoHubMount",
       "material": "PETG",
-      "volume_cm3": 10.22,
+      "volume_cm3": 11.94,
       "size_xyz_mm": [
-        42.97,
-        50.76,
-        39.4
+        48.76,
+        57.23,
+        39.5
       ],
       "fits_core_one_plus": true
     }
   ],
-  "total_print_volume_cm3": 818.5,
+  "total_print_volume_cm3": 820.3,
   "electronics_count": 29,
   "fastener_count": 60,
   "electronics": [
@@ -417,29 +417,29 @@
       ]
     },
     {
-      "name": "HW_Buck5V_D36V28F5",
+      "name": "HW_Buck5V_TPS40057",
       "frame": "RotatingBody",
-      "basis": "Pololu D36V28F5 fixed 5V 3.2A step-down buck (12V -> 5V Pi 4 logic rail; 17.8x20.3x8.8 mm)",
+      "basis": "RPishop TIB055 (TI TPS40057) fixed 5V 5A step-down buck (~EUR 5.10; 12V -> 5V Pi 4 logic rail; 45x30x15 mm)",
       "bbox_mm": [
-        -59.53,
-        -65.0,
-        46.0,
-        -39.71,
-        -48.48,
-        66.3
+        -58.66,
+        -79.1,
+        43.0,
+        -12.19,
+        -43.61,
+        73.0
       ]
     },
     {
-      "name": "HW_Buck6V_D36V50F6",
+      "name": "HW_Buck6V_UBEC5A",
       "frame": "RotatingBody",
-      "basis": "Pololu D36V50F6 fixed 6V 5.5A step-down buck (12V -> 6V SCS0009 servo rail; 25.4x25.4x9.5 mm)",
+      "basis": "Hobbywing 5A UBEC jumper-set 6.0V (5A cont / 15A peak, ~EUR 11.59; 12V -> 6V SCS0009 servo rail; 50x17x10 mm)",
       "bbox_mm": [
-        -40.04,
-        -80.05,
-        46.0,
-        -13.29,
-        -59.13,
-        71.4
+        34.28,
+        -64.27,
+        42.2,
+        76.88,
+        -13.56,
+        52.2
       ]
     },
     {
@@ -447,12 +447,12 @@
       "frame": "RotatingBody",
       "basis": "8-port 5264-3P passive serial bus servo hub (TTL-5264 8P Hub A, 44x21x14 mm; fans out 6x Head SCS0009)",
       "bbox_mm": [
-        37.64,
-        -61.24,
-        53.0,
-        74.34,
-        -17.17,
-        74.0
+        38.46,
+        -61.81,
+        54.8,
+        75.16,
+        -17.74,
+        75.8
       ]
     },
     {

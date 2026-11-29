@@ -65,12 +65,12 @@ DEFAULT_PARAMS = {
     "BackpackWidth": 20.0,          # Adafruit 959 HT16K33 I2C backpack PCB (20x28x4.0 mm, 12x22 M2 holes)
     "BackpackHeight": 28.0,
     "BackpackDepth": 4.0,
-    "Buck5VWidth": 17.8,            # Pololu D36V28F5 (5V 3.2A Pi 4 logic buck: 17.8x20.3x8.8 mm)
-    "Buck5VHeight": 20.3,
-    "Buck5VDepth": 8.8,
-    "Buck6VWidth": 25.4,            # Pololu D36V50F6 (6V 5.5A SCS0009 servo buck: 25.4x25.4x9.5 mm)
-    "Buck6VHeight": 25.4,
-    "Buck6VDepth": 9.5,
+    "Buck5VWidth": 45.0,            # RPishop TIB055 (TI TPS40057 fixed 5V 5A Pi 4 buck: 45x30x15 mm, ~EUR 5.10)
+    "Buck5VHeight": 30.0,
+    "Buck5VDepth": 15.0,
+    "Buck6VWidth": 50.0,            # Hobbywing 5A UBEC (jumper-set 6.0V 5A/15A peak servo buck: 50x17x10 mm, ~EUR 11.59)
+    "Buck6VHeight": 17.0,
+    "Buck6VDepth": 10.0,
     "ServoHubLen": 44.0,            # 8-port 5264-3P passive serial bus servo hub (44x21x14 mm)
     "ServoHubWid": 21.0,
     "ServoHubDepth": 14.0,

@@ -158,7 +158,7 @@ def run_validation():
         "NativeSpeakerCradle", "Pi4FanCarrier", "NativeFanShroud", "LowerBoardTray",
         "ServoHubMount",
         "HW_RaspberryPi4", "HW_Pi4Heatsink", "HW_OfficialCaseFan", "HW_VisatonFRS5X",
-        "HW_WaveshareServoAdapterA", "HW_Buck5V_D36V28F5", "HW_Buck6V_D36V50F6",
+        "HW_WaveshareServoAdapterA", "HW_Buck5V_TPS40057", "HW_Buck6V_UBEC5A",
         "HW_ServoBusHub8P", "HW_FEETECH_SCS0009",
         "HW_HeadSCS0009_1", "HW_HeadSCS0009_2", "HW_HeadSCS0009_3",
         "HW_HeadSCS0009_4", "HW_HeadSCS0009_5", "HW_HeadSCS0009_6",

@@ -149,24 +149,23 @@ def populate_electronics_and_hardware(doc, p):
     add_hw("HW_WaveshareServoAdapterA", wsa, g_rot, "RotatingBody",
            "Waveshare Bus Servo Adapter (A) official 42x33mm PCB, 37.0x28.0 mm Ø2.5 holes (unified SC/SCS bus for all 7 SCS0009 servos)")
 
-    # Internal DC-DC Buck 1: Pololu D36V28F5 (12V -> 5.0V 3.2A Pi 4 Logic Rail, 17.8x20.3x8.8 mm) on LowerBoardTray (-120 deg)
+    # Internal DC-DC Buck 1: RPishop TIB055 (TI TPS40057 fixed 5V 5A Pi 4 logic buck, 45x30x15 mm, ~EUR 5.10) on LowerBoardTray (-120 deg)
     b5 = Part.makeBox(float(p.Buck5VDepth), float(p.Buck5VWidth), float(p.Buck5VHeight),
-                      App.Vector(78.5 - float(p.Buck5VDepth) - 0.15, -23.5, 46.0))
+                      App.Vector(78.5 - float(p.Buck5VDepth) - 0.15, -float(p.Buck5VWidth) / 2.0, 43.0))
     b5.rotate(App.Vector(), App.Vector(0, 0, 1), -120.0)
-    add_hw("HW_Buck5V_D36V28F5", b5, g_rot, "RotatingBody",
-           "Pololu D36V28F5 fixed 5V 3.2A step-down buck (12V -> 5V Pi 4 logic rail; 17.8x20.3x8.8 mm)")
+    add_hw("HW_Buck5V_TPS40057", b5, g_rot, "RotatingBody",
+           "RPishop TIB055 (TI TPS40057) fixed 5V 5A step-down buck (~EUR 5.10; 12V -> 5V Pi 4 logic rail; 45x30x15 mm)")
 
-    # Internal DC-DC Buck 2: Pololu D36V50F6 (12V -> 6.0V 5.5A Servo Rail, 25.4x25.4x9.5 mm) on LowerBoardTray (-120 deg)
-    b6 = Part.makeBox(float(p.Buck6VDepth), float(p.Buck6VWidth), float(p.Buck6VHeight),
-                      App.Vector(78.5 - float(p.Buck6VDepth) - 0.15, -1.0, 46.0))
-    b6.rotate(App.Vector(), App.Vector(0, 0, 1), -120.0)
-    add_hw("HW_Buck6V_D36V50F6", b6, g_rot, "RotatingBody",
-           "Pololu D36V50F6 fixed 6V 5.5A step-down buck (12V -> 6V SCS0009 servo rail; 25.4x25.4x9.5 mm)")
+    # Internal DC-DC Buck 2: Hobbywing 5A UBEC (jumper-set 6.0V 5A/15A peak, flat 50 wide x 10 tall x 17 deep, ~EUR 11.59) on ServoHubMount (-35 deg)
+    b6 = Part.makeBox(float(p.Buck6VHeight), float(p.Buck6VWidth), float(p.Buck6VDepth),
+                      App.Vector(76.5 - float(p.Buck6VHeight) - 0.15, -float(p.Buck6VWidth) / 2.0, 42.2))
+    b6.rotate(App.Vector(), App.Vector(0, 0, 1), -35.0)
+    add_hw("HW_Buck6V_UBEC5A", b6, g_rot, "RotatingBody",
+           "Hobbywing 5A UBEC jumper-set 6.0V (5A cont / 15A peak, ~EUR 11.59; 12V -> 6V SCS0009 servo rail; 50x17x10 mm)")
 
-    # 8-Port 5264-3P Passive Serial Bus Servo Hub (44x21x14 mm) on ServoHubMount (-35 deg)
-    # Fans out Waveshare Adapter Port 2 into all 6 Head SCS0009 servos with zero extension cables!
+    # 8-Port 5264-3P Passive Serial Bus Servo Hub (44x21x14 mm) on ServoHubMount (-35 deg, right above Buck 2!)
     hub = Part.makeBox(float(p.ServoHubDepth), float(p.ServoHubLen), float(p.ServoHubWid),
-                       App.Vector(75.5 - float(p.ServoHubDepth) - 0.15, -float(p.ServoHubLen) / 2.0, 53.0))
+                       App.Vector(76.5 - float(p.ServoHubDepth) - 0.15, -float(p.ServoHubLen) / 2.0, 54.8))
     hub.rotate(App.Vector(), App.Vector(0, 0, 1), -35.0)
     add_hw("HW_ServoBusHub8P", hub, g_rot, "RotatingBody",
            "8-port 5264-3P passive serial bus servo hub (TTL-5264 8P Hub A, 44x21x14 mm; fans out 6x Head SCS0009)")

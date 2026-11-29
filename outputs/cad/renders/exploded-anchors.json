@@ -8,7 +8,7 @@
     3580
   ],
   "uv_bounds": [
-    0.3143994211287988,
+    0.31693198263386396,
     0.12011173184357538,
     0.6233719247467439,
     0.8502793296089386
@@ -27,11 +27,11 @@
     "Official Pi 4 Case Fan (25x25)": {
       "object": "HW_OfficialCaseFan",
       "u": 0.557163531114327,
-      "v": 0.4513966480446927
+      "v": 0.4519553072625698
     },
     "Raspberry Pi 4 Model B + Heatsink": {
       "object": "HW_RaspberryPi4",
-      "u": 0.5289435600578871,
+      "u": 0.5285817655571635,
       "v": 0.46759776536312847
     },
     "Visaton FRS 5 X Speaker (8 Ohm)": {
@@ -46,28 +46,28 @@
     },
     "8-Port 5264-3P Servo Bus Hub": {
       "object": "HW_ServoBusHub8P",
-      "u": 0.516642547033285,
-      "v": 0.717877094972067
+      "u": 0.5191751085383502,
+      "v": 0.711173184357542
     },
     "Waveshare Bus Servo Adapter (A)": {
       "object": "HW_WaveshareServoAdapterA",
-      "u": 0.34370477568740954,
-      "v": 0.6547486033519553
+      "u": 0.34334298118668594,
+      "v": 0.6553072625698324
     },
-    "Buck 1: Pololu D36V28F5 (12V->5V Pi 4)": {
-      "object": "HW_Buck5V_D36V28F5",
-      "u": 0.32054992764109985,
-      "v": 0.7139664804469275
+    "Buck 1: TPS40057 5V 5A Buck (~EUR 5)": {
+      "object": "HW_Buck5V_TPS40057",
+      "u": 0.3310419681620839,
+      "v": 0.7189944134078212
     },
-    "Buck 2: Pololu D36V50F6 (12V->6V Servos)": {
-      "object": "HW_Buck6V_D36V50F6",
-      "u": 0.3552821997105644,
-      "v": 0.7346368715083799
+    "Buck 2: Hobbywing 5A UBEC 6V (~EUR 11)": {
+      "object": "HW_Buck6V_UBEC5A",
+      "u": 0.5162807525325616,
+      "v": 0.7564245810055866
     },
     "FEETECH SCS0009 (Body Yaw Servo)": {
       "object": "HW_FEETECH_SCS0009",
       "u": 0.45875542691751087,
-      "v": 0.6424581005586592
+      "v": 0.6430167597765364
     },
     "6817 Bearing (85x110x13 mm)": {
       "object": "HW_Bearing_85x110x13",
@@ -76,13 +76,13 @@
     },
     "Seeed ReSpeaker Lite (XMOS XU316)": {
       "object": "HW_ReSpeaker_Lite_XU316",
-      "u": 0.4670767004341534,
-      "v": 0.7759776536312849
+      "u": 0.4667149059334298,
+      "v": 0.776536312849162
     },
     "Rear Panel (12V DC / Switch / LED)": {
       "object": "HW_RearPanel_PowerSwitch",
       "u": 0.40882778581765555,
-      "v": 0.7754189944134078
+      "v": 0.7759776536312849
     }
   }
 }

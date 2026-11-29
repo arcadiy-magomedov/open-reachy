@@ -99,21 +99,21 @@
       },
       "expected_mount_part": "MatrixLeftBackRetainer"
     },
-    "HW_Buck5V_D36V28F5": {
-      "model": "Pololu D36V28F5 5V 3.2A Fixed Step-Down Buck Regulator (#3782, Pi 4 Logic Rail)",
+    "HW_Buck5V_TPS40057": {
+      "model": "RPishop TIB055 (TI TPS40057) Fixed 5V 5A Step-Down Buck (~EUR 5.10, Pi 4 Logic Rail)",
       "verification_status": "datasheet_verified",
-      "source": "https://www.pololu.com/product/3782/specs",
-      "dimensions_mm": [8.8, 17.8, 20.3],
+      "source": "https://rpishop.cz/napajeni/2877-step-down-menic-5v-5a-tps40057.html",
+      "dimensions_mm": [15.0, 45.0, 30.0],
       "mount_method": "edge_cradled_on_LowerBoardTray",
       "expected_mount_part": "LowerBoardTray"
     },
-    "HW_Buck6V_D36V50F6": {
-      "model": "Pololu D36V50F6 6V 5.5A Fixed Step-Down Buck Regulator (#4092, SCS0009 Servo Rail)",
+    "HW_Buck6V_UBEC5A": {
+      "model": "Hobbywing 5A UBEC Jumper-Set 6.0V (5A cont / 15A peak, ~EUR 11.59, SCS0009 Servo Rail)",
       "verification_status": "datasheet_verified",
-      "source": "https://www.pololu.com/product/4092/resources",
-      "dimensions_mm": [9.5, 25.4, 25.4],
-      "mount_method": "edge_cradled_on_LowerBoardTray",
-      "expected_mount_part": "LowerBoardTray"
+      "source": "https://www.rc-modell-shop.de/en/bec-receiver-power-modules/28594-dc-voltage-regulator-ubec-5a.html",
+      "dimensions_mm": [10.0, 50.0, 17.0],
+      "mount_method": "edge_cradled_on_ServoHubMount",
+      "expected_mount_part": "ServoHubMount"
     },
     "HW_ServoBusHub8P": {
       "model": "8-Port 5264-3P Passive Serial Bus Servo Hub (TTL-5264 8P Hub A, fans out 6x Head SCS0009)",

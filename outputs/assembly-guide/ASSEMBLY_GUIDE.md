@@ -1,6 +1,6 @@
 # Open Reachy — Illustrated Assembly Guide (Single 12 V Dual-Buck Edition)
 
-> **Design Status:** Fully parameterized CAD v2 (`outputs/cad/reachy-mini-parametric.FCStd`, uniform scale `k = 1.20`, `186 × 186 × 331 mm`, **`31` printable parts, `818.5 cm³`**, **`9/9` CAD validation checks + `8/8` hardware-mount checks passed**).
+> **Design Status:** Fully parameterized CAD v2 (`outputs/cad/reachy-mini-parametric.FCStd`, uniform scale `k = 1.20`, `186 × 186 × 331 mm`, **`31` printable parts, `820.3 cm³`**, **`9/9` CAD validation checks + `8/8` hardware-mount checks passed**).
 > **Before bulk printing:** Print fit test coupons on your Prusa CORE One+ (`0.4 mm` nozzle) to verify `FitClearance` (`0.25 mm` nominal) for the `85×110×13` bearing seat, M2/M2.5/M3 nut pockets, and shell seam lips. Measure delivered provisional parts (`ServoBusHub8P`, rear panel cutouts, bare Case Fan depth) before printing their brackets.
 
 ![Step 01 — Completed Open Reachy Overview](images/step01_overview.png)
@@ -22,7 +22,7 @@
   - `0.16–0.20 mm` layer height, `3` perimeters, `15%` gyroid infill, organic supports only where overhanging rims require them.
 - **Eye Diffusers (Translucent / Natural PLA or PETG):** `EyeDiffuserLeft`, `EyeDiffuserRight`
   - `0.8 mm` total thickness (`0.16 mm` layers × `5` solid layers, `100%` concentric infill) for soft, even blue LED pixel glow.
-- **Total Print Volume:** **`818.5 cm³`** across **`31` watertight STL files** in `outputs/cad/stl/`. Every part fits the `250 × 220 × 270 mm` CORE One+ build volume.
+- **Total Print Volume:** **`820.3 cm³`** across **`31` watertight STL files** in `outputs/cad/stl/`. Every part fits the `250 × 220 × 270 mm` CORE One+ build volume.
 
 ### Required Tools
 - Hex drivers / Allen keys for **M2**, **M2.5**, **M3**, and **M4** socket/countersunk screws
@@ -43,8 +43,8 @@
 | 1 | **Raspberry Pi 4 Model B** | Main computer (rotating torso) | Vertical on `Pi4FanCarrier` (`58×49 mm` asymmetric M2.5 holes) |
 | 1 | **Official Pi 4 Case Fan Kit** (`25×25` fan + `18×18×10` heatsink) | Pi 4 active cooling | Bare fan in `NativeFanShroud` (no Pi plastic lid) |
 | 1 | **Mean Well GST60A12-P1J** (`12 V / 5 A`, 60 W) | **Single external desk wall brick** | One barrel cable (`5.5×2.1 mm`) into rear foot panel |
-| 1 | **Pololu D36V28F5** (`5.0 V / 3.2 A` fixed buck, `#3782`) | **Buck 1:** Pi 4 logic rail | Seated in `LowerBoardTray` lower-left cradle (`-120°`) |
-| 1 | **Pololu D36V50F6** (`6.0 V / 5.5 A` fixed buck, `#4092`) | **Buck 2:** Servo power rail (behind E-stop + `5 A` fuse) | Seated in `LowerBoardTray` lower-right cradle (`-120°`) |
+| 1 | **RPishop TIB055** (`TI TPS40057`, fixed `5.0 V / 5 A`, ~€5.10) | **Buck 1:** Pi 4 logic rail | Seated in `LowerBoardTray` lower cradle (`-120°`) |
+| 1 | **Hobbywing 5A UBEC** (jumper-set `6.0 V / 5 A`, `15 A` peak, ~€11.59) | **Buck 2:** Servo power rail (behind E-stop + `5 A` fuse) | Seated in `ServoHubMount` lower cradle (`-35°`) *(alt: €1.80 LaskaKit XL4015)* |
 | 7 | **FEETECH SCS0009** (`6 V / 2.3 kg·cm`) + stock POM cross horns | `6×` Stewart head (`25 mm` arms) + `1×` body yaw (`±60°`) | Unified SC/SCS bus; `28.50 mm` M2 ear pitch on all 7 |
 | 1 | **Waveshare Bus Servo Adapter (A)** (`42×33 mm`) | Unified USB-to-TTL bus controller | Upper `37×28 mm` M2.5 standoffs on `LowerBoardTray` |
 | 1 | **8-Port `5264-3P` Passive Servo Bus Hub** (`~44×21×14 mm`) | Fans out Waveshare Port 2 to all `6×` head SCS0009 | Seated in `ServoHubMount` (`-35°`); all 6 stock `15 cm` leads reach! |
@@ -86,8 +86,8 @@
 | `../cad/stl/YawMotorCassette.stl` | Step 04 | PETG | 106.0 × 17.6 × 10.1 | 6.08 cm³ |
 | `../cad/stl/Pi4FanCarrier.stl` | Step 05 | PETG | 61.1 × 47.5 × 69.9 | 12.75 cm³ |
 | `../cad/stl/NativeFanShroud.stl` | Step 05 | PETG | 45.2 × 39.4 × 58.7 | 6.16 cm³ |
-| `../cad/stl/LowerBoardTray.stl` | Step 05 | PETG | 52.7 × 43.8 × 72.0 | 16.87 cm³ |
-| `../cad/stl/ServoHubMount.stl` | Step 05 | PETG | 43.0 × 50.8 × 39.4 | 10.22 cm³ |
+| `../cad/stl/LowerBoardTray.stl` | Step 05 | PETG | 54.3 × 43.5 × 72.0 | 16.96 cm³ |
+| `../cad/stl/ServoHubMount.stl` | Step 05 | PETG | 48.8 × 57.2 × 39.5 | 11.94 cm³ |
 | `../cad/stl/NativeMainplate.stl` | Step 06 | PETG | 139.6 × 144.0 × 32.1 | 37.53 cm³ |
 | `../cad/stl/NativeTricap.stl` | Step 06 | PETG | 124.7 × 144.0 × 17.1 | 18.21 cm³ |
 | `../cad/stl/NativeSpeakerCradle.stl` | Step 06 | PETG | 26.0 × 54.0 × 75.0 | 9.75 cm³ |
@@ -106,7 +106,7 @@
 | `../cad/stl/CameraBackRetainer.stl` | Step 09 | PETG | 2.2 × 31.0 × 18.0 | 0.97 cm³ |
 | `../cad/stl/ParametricHeadRear.stl` | Step 10 | PLA/PETG | 98.7 × 182.1 × 115.6 | 122.88 cm³ |
 
-**Total solid volume:** **`818.5 cm³`** (`31` watertight manifold STLs; complete solid STEP at `outputs/cad/reachy-mini-printable.step`).
+**Total solid volume:** **`820.3 cm³`** (`31` watertight manifold STLs; complete solid STEP at `outputs/cad/reachy-mini-printable.step`).
 
 ---
 
@@ -160,14 +160,14 @@
 ### Step 5 — Rotating Body Electronics (Pi 4, Fan, Dual Bucks, Servo Adapter & 8-Port Hub)
 ![Step 05 — Rotating Body Electronics](images/step05_body_electronics.png)
 
-**Parts:** `Pi4FanCarrier`, `NativeFanShroud`, `LowerBoardTray`, `ServoHubMount`, `Raspberry Pi 4`, `18×18×10` heatsink, `Official 25×25 Case Fan`, `Waveshare Bus Servo Adapter (A)`, `Pololu D36V28F5 (5 V 3.2 A)`, `Pololu D36V50F6 (6 V 5.5 A)`, `8-Port 5264-3P Servo Hub`.
+**Parts:** `Pi4FanCarrier`, `NativeFanShroud`, `LowerBoardTray`, `ServoHubMount`, `Raspberry Pi 4`, `18×18×10` heatsink, `Official 25×25 Case Fan`, `Waveshare Bus Servo Adapter (A)`, `RPishop TIB055 (5 V 5 A, ~€5.10)`, `Hobbywing 5A UBEC (6 V 5 A, ~€11.59)`, `8-Port 5264-3P Servo Hub`.
 
 1. Apply the heatsink to Pi 4, bolt Pi 4 onto `Pi4FanCarrier`'s asymmetric `58 × 49 mm` M2.5 standoffs (`4× M2.5×8`, ports facing inward), slide the bare `25×25` Case Fan into `NativeFanShroud`, attach shroud to `Pi4FanCarrier`, and bolt the assembly onto `BearingCarrierRiser`'s `+120°` pad (`2× M2.5×8`).
 2. On `LowerBoardTray` (`-120°`):
    - Bolt **Waveshare Bus Servo Adapter (A)** onto the top `37 × 28 mm` M2.5 standoffs.
-   - Slide **Buck 1 (`Pololu D36V28F5`, `5.0 V / 3.2 A`)** into the lower-left cradle and **Buck 2 (`Pololu D36V50F6`, `6.0 V / 5.5 A`)** into the lower-right cradle.
+   - Slide **Buck 1 (`RPishop TIB055` / `TPS40057`, `5.0 V / 5 A`)** into the lower cradle below Waveshare Adapter (A).
    - Bolt `LowerBoardTray` onto `BearingCarrierRiser`'s `-120°` pad (`2× M2.5×8`).
-3. Slide the **8-Port `5264-3P` Passive Servo Hub** into `ServoHubMount` and bolt `ServoHubMount` onto `BearingCarrierRiser`'s `-35°` pad (`2× M2.5×8`).
+3. Slide **Buck 2 (`Hobbywing 5A UBEC`, jumper-set `6.0 V`)** into the lower cradle and the **8-Port `5264-3P` Passive Servo Hub** into the upper cradle of `ServoHubMount`, then bolt `ServoHubMount` onto `BearingCarrierRiser`'s `-35°` pad (`2× M2.5×8`).
 4. Wire power & USB inside the torso:
    - `12 V` (from rear main switch) → **Buck 1 `VIN`** (`5.0 V` out → Pi 4 `USB-C` power pigtail) AND via **latching E-stop + `5 A` inline fuse** → **Buck 2 `VIN`** (`6.0 V` out → Waveshare Adapter green screw terminal).
    - Pi 4 `USB-A #1` → Waveshare Adapter `USB-C`; Pi 4 `USB-A #2` → ReSpeaker Lite `USB-C` (**2× USB-A ports stay free!**).
@@ -246,7 +246,7 @@
 ### A. Raspberry Pi 4 Port & GPIO Map
 | Pi 4 Port / Pin | Connected To | Notes |
 |---|---|---|
-| **USB-C (Power)** | **Buck 1 (`Pololu D36V28F5`, `5.0 V / 3.2 A`)** | Short USB-C power pigtail (dedicated isolated logic rail) |
+| **USB-C (Power)** | **Buck 1 (`RPishop TIB055`, `5.0 V / 5 A`)** | Short USB-C power pigtail (dedicated isolated logic rail) |
 | **USB-A #1** | **Waveshare Bus Servo Adapter (A)** (`USB-C`) | Unified 1 Mbps TTL bus for all `7×` FEETECH SCS0009 (IDs `1–7`) |
 | **USB-A #2** | **Seeed ReSpeaker Lite** (`USB-C`) | Flexible USB cable through `FixedTurnHub` `±60°` S-loop (audio + 5 V power) |
 | **USB-A #3 & #4** | **Free Spares** | Available for future expansion / debug |
@@ -274,4 +274,4 @@ Complete every stage **before closing the outer shells**:
 4. **Audio Loopback (ReSpeaker Lite + Visaton FRS 5 X):** Check `arecord -l` / `aplay -l`, play a test tone (`speaker-test -t sine -f 440 -c 1`), and record a 5 s clip (`arecord -d 5 test.wav`).
 5. **Head Servo Bus (`Waveshare Adapter A` + `8-Port Hub` + `6× SCS0009`):** Verify IDs `1–6` respond at `1 Mbps`, zero all 6 horns before fitting rods, then sweep gentle poses while monitoring Buck 2 `6.0 V` rail.
 6. **Yaw Servo & Drag Check (`SCS0009` ID `7`):** Center ID `7` before bolting the trimmed POM horn to `FixedTurnHub`. Verify smooth `±60°` sweeps at `60°/s, 90°/s²` and verify bearing + cable drag stays low with zero cable pinch.
-7. **20-Minute Integrated Thermal & Safety Soak:** Run camera, ReSpeaker audio, I2C blue eyes, and combined 6-DOF + yaw motion simultaneously; verify Pi 4 CPU temp, both Pololu buck temps, servo temps, hardware E-stop cut, and safe Pi shutdown.
+7. **20-Minute Integrated Thermal & Safety Soak:** Run camera, ReSpeaker audio, I2C blue eyes, and combined 6-DOF + yaw motion simultaneously; verify Pi 4 CPU temp, both buck converter temps, servo temps, hardware E-stop cut, and safe Pi shutdown.

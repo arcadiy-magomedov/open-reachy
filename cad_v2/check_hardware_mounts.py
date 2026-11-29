@@ -238,7 +238,7 @@ def run_mount_audit(doc_path: Path = NATIVE_PATH):
         failures.append("adafruit959_12x22_i2c_backpacks")
 
     # Verify both internal DC-DC bucks (5V Pi logic + 6V servo rail) & 8-port servo hub exist and fit!
-    power_bus_ok = all(doc.getObject(n) is not None for n in ("HW_Buck5V_D36V28F5", "HW_Buck6V_D36V50F6", "HW_ServoBusHub8P", "ServoHubMount"))
+    power_bus_ok = all(doc.getObject(n) is not None for n in ("HW_Buck5V_TPS40057", "HW_Buck6V_UBEC5A", "HW_ServoBusHub8P", "ServoHubMount"))
     checks["single_12v_dual_buck_and_8p_servo_hub"] = {"pass": power_bus_ok}
     if not power_bus_ok:
         failures.append("single_12v_dual_buck_and_8p_servo_hub")

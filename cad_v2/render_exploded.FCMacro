@@ -65,14 +65,14 @@ def explosion_offset(name: str) -> tuple[float, float, float]:
         return (-60, -135, 125)
     if name == "HW_WaveshareServoAdapterA":
         return (-95, -205, 138)
-    if name == "HW_Buck5V_D36V28F5":
-        return (-115, -245, 92)
-    if name == "HW_Buck6V_D36V50F6":
-        return (-70, -210, 62)
+    if name == "HW_Buck5V_TPS40057":
+        return (-110, -230, 82)
     if name == "ServoHubMount" or name.startswith("Fast_ServoHub"):
         return (115, -105, 118)
     if name == "HW_ServoBusHub8P":
-        return (165, -145, 118)
+        return (175, -155, 138)
+    if name == "HW_Buck6V_UBEC5A":
+        return (165, -145, 72)
 
     # 4. 6-actuator Stewart motor cage & front speaker
     if name == "NativeMainplate" or name.startswith("Fast_Mainplate"):
@@ -211,8 +211,8 @@ def run():
             "6x FEETECH SCS0009 (Head Servos)": "HW_HeadSCS0009_1",
             "8-Port 5264-3P Servo Bus Hub": "HW_ServoBusHub8P",
             "Waveshare Bus Servo Adapter (A)": "HW_WaveshareServoAdapterA",
-            "Buck 1: Pololu D36V28F5 (12V->5V Pi 4)": "HW_Buck5V_D36V28F5",
-            "Buck 2: Pololu D36V50F6 (12V->6V Servos)": "HW_Buck6V_D36V50F6",
+            "Buck 1: TPS40057 5V 5A Buck (~EUR 5)": "HW_Buck5V_TPS40057",
+            "Buck 2: Hobbywing 5A UBEC 6V (~EUR 11)": "HW_Buck6V_UBEC5A",
             "FEETECH SCS0009 (Body Yaw Servo)": "HW_FEETECH_SCS0009",
             "6817 Bearing (85x110x13 mm)": "HW_Bearing_85x110x13",
             "Seeed ReSpeaker Lite (XMOS XU316)": "HW_ReSpeaker_Lite_XU316",

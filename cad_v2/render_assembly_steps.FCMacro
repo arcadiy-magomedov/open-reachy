@@ -167,8 +167,8 @@ def run():
 
         # Step 05: Pi4FanCarrier + Pi 4 + Heatsink + FanShroud + Case Fan + LowerBoardTray (Adapter + 5V/6V Bucks) + ServoHubMount (8P Hub)
         s5 = s4 + ["Pi4FanCarrier", "HW_RaspberryPi4", "HW_Pi4Heatsink", "NativeFanShroud", "HW_OfficialCaseFan",
-                   "Fast_Pi4*", "LowerBoardTray", "HW_WaveshareServoAdapterA", "HW_Buck5V_D36V28F5", "HW_Buck6V_D36V50F6",
-                   "ServoHubMount", "HW_ServoBusHub8P", "Fast_ServoHub*"]
+                   "Fast_Pi4*", "LowerBoardTray", "HW_WaveshareServoAdapterA", "HW_Buck5V_TPS40057",
+                   "ServoHubMount", "HW_ServoBusHub8P", "HW_Buck6V_UBEC5A", "Fast_ServoHub*"]
         show_step(doc, view, "step05_body_electronics.png", s5,
                   highlight_pats=("Pi4FanCarrier", "NativeFanShroud", "LowerBoardTray", "ServoHubMount", "Fast_Pi4*", "Fast_ServoHub*"),
                   trans_map={"ParametricBodyLower": 85, "ParametricFoot": 45}, cam="rear_iso")

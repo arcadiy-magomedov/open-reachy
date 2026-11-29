@@ -90,17 +90,17 @@
 
   <!-- Buck 1 -->
   <rect x="542" y="162" width="215" height="92" rx="10" fill="#ffffff" stroke="#ea580c" stroke-width="2"/>
-  <text x="556" y="185" font-size="13.5" font-weight="700" fill="#0f172a">Buck 1: Pololu D36V28F5</text>
-  <text x="556" y="204" font-size="12" font-weight="600" fill="#ea580c">12 V → 5.0 V / 3.2 A (Fixed)</text>
-  <text x="556" y="222" font-size="11.5" fill="#475569">Pi 4 Logic Rail (Zero brownouts)</text>
+  <text x="556" y="185" font-size="13.5" font-weight="700" fill="#0f172a">Buck 1: TPS40057 (€5.10)</text>
+  <text x="556" y="204" font-size="12" font-weight="600" fill="#ea580c">12 V → 5.0 V / 5 A (Fixed)</text>
+  <text x="556" y="222" font-size="11.5" fill="#475569">RPishop TIB055 · Pi 4 Logic</text>
   <text x="556" y="240" font-size="11" fill="#64748b">Mounted on LowerBoardTray (-120°)</text>
 
   <!-- Buck 2 -->
   <rect x="780" y="162" width="220" height="92" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="2"/>
-  <text x="794" y="185" font-size="13.5" font-weight="700" fill="#0f172a">Buck 2: Pololu D36V50F6</text>
-  <text x="794" y="204" font-size="12" font-weight="600" fill="#d97706">12 V → 6.0 V / 5.5 A (Fixed)</text>
-  <text x="794" y="222" font-size="11.5" fill="#475569">SCS0009 Servo Rail (+25% torque!)</text>
-  <text x="794" y="240" font-size="11" fill="#64748b">Mounted on LowerBoardTray (-120°)</text>
+  <text x="794" y="185" font-size="13.5" font-weight="700" fill="#0f172a">Buck 2: 5A UBEC (€11.59)</text>
+  <text x="794" y="204" font-size="12" font-weight="600" fill="#d97706">12 V → 6.0 V / 5 A (15 A peak)</text>
+  <text x="794" y="222" font-size="11.5" fill="#475569">Hobbywing UBEC (or €1.80 XL4015)</text>
+  <text x="794" y="240" font-size="11" fill="#64748b">Mounted on ServoHubMount (-35°)</text>
 
   <!-- Raspberry Pi 4 -->
   <rect x="542" y="285" width="225" height="225" rx="10" fill="#ffffff" stroke="#16a34a" stroke-width="2.5"/>

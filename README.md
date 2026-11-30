@@ -36,7 +36,7 @@ An open-source, **fully parameterized, 3D-printable Raspberry Pi 4 desktop compa
 | **MuJoCo Motion Video & Diagnostics** | [`outputs/simulation/motion.mp4`](outputs/simulation/motion.mp4), [`outputs/simulation/motion.gif`](outputs/simulation/motion.gif), [`outputs/simulation/diagnostics.json`](outputs/simulation/diagnostics.json) |
 | **Direct Pi 4 I2C LED Eye Driver** | [`firmware/eyes/ht16k33.py`](firmware/eyes/ht16k33.py) & [`firmware/eyes/eye_patterns.py`](firmware/eyes/eye_patterns.py) |
 | **50 Hz Motion Planner & MuJoCo Backend** | [`robot_runtime/`](robot_runtime/) |
-| **Polyglot Interaction & Socratic Tutor** | [`interaction/`](interaction/) & [`docs/INTERACTION_ARCHITECTURE.md`](docs/INTERACTION_ARCHITECTURE.md) *(RU/CS/EN standby/wake, Layers A+B+D chatter filter, Piper TTS + WALL-E chirps, dual child-safety guard)* |
+| **Polyglot Interaction & Socratic Tutor** | [`interaction/`](interaction/) & [`docs/INTERACTION_ARCHITECTURE.md`](docs/INTERACTION_ARCHITECTURE.md) *(RU/CS/EN standby/wake, [`huggingface/speech-to-speech`](https://github.com/huggingface/speech-to-speech) Realtime voice roadmap, Layers A+B+D chatter filter, Piper fallback + WALL-E chirps, dual child-safety guard)* |
 | **Hardware Spec Registry & CAD Guardrails** | [`cad_v2/hardware_specs.json`](cad_v2/hardware_specs.json), [`.github/copilot-instructions.md`](.github/copilot-instructions.md) |
 | **Engineering Research History** | [`RESEARCH_REPORT.md`](RESEARCH_REPORT.md) |
 

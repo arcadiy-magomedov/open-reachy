@@ -42,13 +42,21 @@ Open Reachy is a safe, curious, polyglot (**Russian / Czech / English**) desktop
 
 ---
 
-## 3. Polyglot On-Device Voice & WALL-E Chirps (`interaction/voice.py`)
-- **Instant `<20 ms` Reaction Chirps:** Procedurally synthesized musical WALL-E/EVE chirps (`wake`, `sleep`, `curious`, `happy`, `thinking`, `oops`) play immediately on the Pi 4 to mask LLM latency.
-- **On-Device Polyglot Piper TTS (pluggable `TTSBackend`):**
+## 3. Polyglot Speech-to-Speech & WALL-E Chirps (`interaction/voice.py`)
+- **Primary LAN Voice Pipeline — [`huggingface/speech-to-speech`](https://github.com/huggingface/speech-to-speech) *(Roadmap Target)*:**
+  - Production open-source conversation backend already powering Reachy Mini robots (`Silero VAD → STT → LLM → TTS`, every stage swappable) exposing the **OpenAI Realtime protocol** over WebSocket/WebRTC (`ws://<lan-host>:8765/v1/realtime`).
+  - **Recommended Split Deployment:** Run `speech-to-speech serve --host 0.0.0.0` locally on an Apple Silicon Mac (MLX `Qwen3.5-4B` + `Parakeet TDT` / `mlx-audio-whisper` + `Qwen3-TTS` / `OmniVoice` — 100% offline, zero API fees) while the **Raspberry Pi 4** acts as a lightweight Realtime client streaming ReSpeaker Lite hardware-AEC audio and driving the 50 Hz Stewart head, ±60° yaw, and I2C blue eyes.
+  - **Key Native Capabilities for Open Reachy:**
+    - Built-in **voice barge-in / interruption** (paired with ReSpeaker Lite hardware AEC).
+    - Optional **streaming speaker diarization (`--diarization`)** to separate the child's voice from parents talking nearby (supercharging Layer A chatter filtering).
+    - Optional **speech-to-viseme timing (`--enable_visemes`)** to drive synced head-bobs and eye expressions while speaking.
+    - **Local Python tool modules (`--tool-module`)** to wire in `SocraticTutorPolicy`, offline Kiwix Wikipedia (`cs`/`ru`/`en`), and `STANDBY`/`AWAKE` robot controls.
+- **Instant `<20 ms` Reaction Chirps:** Procedurally synthesized musical WALL-E/EVE chirps (`wake`, `sleep`, `curious`, `happy`, `thinking`, `oops`) play immediately on the Pi 4 to mask inference latency.
+- **Standalone On-Device Pi 4 Fallback — Polyglot Piper TTS (pluggable `TTSBackend`):**
   - `ru` → `ru_RU-irina-medium`
   - `cs` → `cs_CZ-jirka-medium`
   - `en` → `en_US-lessac-medium`
-- Cloud neural voices (Azure `AnaNeural`, OpenAI `gpt-4o-mini-tts`, ElevenLabs) can be dropped in later via the same `TTSBackend` protocol without changing state-machine or safety code.
+  - Runs 100% on Pi 4 when no LAN Mac/GPU `speech-to-speech` host is running; cloud neural voices (Azure `AnaNeural`, OpenAI `gpt-4o-mini-tts`) also drop in via the same `TTSBackend` protocol.
 
 ---
 
@@ -76,7 +84,7 @@ Open Reachy achieves natural, expressive companion behavior **without requiring 
 
 ### A. Weighted Idle Curiosity Policy (When `AWAKE` & Quiet)
 Inspired by Pollen Robotics' `idle_policy.py` and tuned for Open Reachy's antenna-free eyes and FEETECH SCS0009 thermal duty:
-- **60% Calm Stillness:** Base organic breathing + automatic `3.5 s` Pico 2 eye blinking only.
+- **60% Calm Stillness:** Base organic breathing + automatic `3.5 s` blue I2C eye blinking only.
 - **16% Subtle Emotion / Micro-Tilt:** Gentle curious head roll (`±6–10°`) with coordinated eye gaze shift.
 - **16% Environmental Glance:** Slow, smooth look left/right/up as if noticing something in the room (`±15°` head yaw, coordinated blue eye gaze).
 - **8% Playful Mini-Wiggle:** Brief cheerful nod or happy eye squint.
@@ -84,11 +92,11 @@ Inspired by Pollen Robotics' `idle_policy.py` and tuned for Open Reachy's antenn
   - **100% disabled** in `STANDBY` and `BEDTIME` (head stays drooped, motors relaxed/low-power).
   - **Instant `<50 ms` freeze** the moment local Silero VAD hears speech—idle fidgeting stops immediately and Open Reachy locks into attentive `listening` eyes + face tracking.
 
-### B. Voice-Envelope Speech Head-Bobs
-- As Piper TTS streams `16 kHz` PCM audio to the ReSpeaker Lite / Visaton speaker, a lightweight 50 Hz envelope follower computes smoothed RMS loudness (`0.0–1.0`) and modulates subtle, natural pitch nods (`±4°`) and micro-roll (`±2°`) synced to spoken syllables—so Open Reachy moves naturally while speaking in Russian, Czech, or English without pre-scripted animations.
+### B. Voice-Envelope & Viseme Speech Head-Bobs
+- As audio streams from `huggingface/speech-to-speech` (or fallback Piper TTS) to the ReSpeaker Lite / Visaton speaker, a lightweight 50 Hz envelope follower (plus optional `--enable_visemes` timing events) computes smoothed RMS loudness (`0.0–1.0`) and modulates subtle, natural pitch nods (`±4°`) and micro-roll (`±2°`) synced to spoken syllables—so Open Reachy moves naturally while speaking in Russian, Czech, or English without pre-scripted animations.
 
-### C. Coordinated Blue 8×8 Eye Reflexes
-- The Pico 2 (`firmware/eyes/main.py`) runs autonomous `3.5 s` natural blinks and `3 s` safety idle fallback locally, while the Pi 4 streams JSON gaze coordinates synced directly to face-tracking targets and idle glance angles.
+### C. Coordinated Direct Pi 4 I2C Blue 8×8 Eye Reflexes
+- The Pi 4 drives both **Adafruit 959** blue 8×8 HT16K33 I2C matrices (`0x70` / `0x71`, `firmware/eyes/ht16k33.py`) directly over `I2C1` (zero flicker thanks to on-chip HT16K33 display RAM), keeping automatic `3.5 s` natural blinks and gaze coordinates synced directly to face-tracking targets and idle glance angles.
 
 ---
 
@@ -96,16 +104,16 @@ Inspired by Pollen Robotics' `idle_policy.py` and tuned for Open Reachy's antenn
 
 | Module | Status | Location / Notes |
 |---|---|---|
-| **Pico 2 Blue 8×8 Eye Firmware** (7 expressions, gaze, auto-blink, watchdog) | **Built & Host-Tested** | `firmware/eyes/` (12 pytest tests passing; hardware bench test pending) |
+| **Direct Pi 4 I2C Blue 8×8 Eye Driver** (`HT16K33DualMatrix`, 7 expressions, gaze, safety cap) | **Built & Unit-Tested** | `firmware/eyes/ht16k33.py` & `eye_patterns.py` (hardware bench test pending) |
 | **50 Hz C² Smooth Motion Planner & MuJoCo Backend** | **Built & Sim-Tested** | `robot_runtime/` & `simulation/cad_v2_sim.py` (`0.34 ms` mean cycle) |
-| **Polyglot Standby/Wake State Machine, Layers A+B+D, Socratic & Dual Safety Guard** | **Built & Unit-Tested** | `interaction/` (`tests/test_interaction.py`, 46/46 total pytest passing) |
-| **On-Device Piper TTS Wrapper (RU/CS/EN) & WALL-E Chirp Synth** | **Built & Unit-Tested** | `interaction/voice.py` (pluggable `TTSBackend` for future cloud TTS) |
+| **Polyglot Standby/Wake State Machine, Layers A+B+D, Socratic & Dual Safety Guard** | **Built & Unit-Tested** | `interaction/` (`tests/test_interaction.py`, 47/47 total pytest passing) |
+| **On-Device Piper TTS Wrapper (RU/CS/EN) & WALL-E Chirp Synth** | **Built & Unit-Tested** | `interaction/voice.py` (standalone Pi 4 fallback + instant `<20 ms` chirps) |
+| **[`huggingface/speech-to-speech`](https://github.com/huggingface/speech-to-speech) Realtime Voice Bridge** (`Silero VAD → STT → Qwen3.5-4B → TTS`, OpenAI Realtime WS, `--diarization`, `--enable_visemes`, `--tool-module`) | **Planned (v1 Speech Core)** | Run `speech-to-speech serve` on LAN Apple Silicon Mac / GPU host; Pi 4 streams ReSpeaker Lite audio over `ws://<host>:8765/v1/realtime` with RU/CS/EN STT/TTS selection & pre-TTS child-safety filter |
 | **Weighted Idle Curiosity Engine** (60/16/16/8% micro-behaviors + VAD freeze) | **Planned (v1 Pi Runtime)** | Plugs into `robot_runtime/planner.py` additive layer |
-| **Speech Audio-Envelope Head-Bob Follower** (50 Hz RMS → pitch/roll nods) | **Planned (v1 Pi Runtime)** | Consumes Piper WAV/PCM playback frames in real time |
-| **Live Silero VAD + Multilingual STT Stream** (`whisper.cpp` / LAN `faster-whisper`) | **Planned (v1 Pi Runtime)** | Feeds `SpeechEvent` into `interaction.InteractionEngine` |
+| **Speech Audio-Envelope & Viseme Head-Bob Follower** (50 Hz RMS → pitch/roll nods) | **Planned (v1 Pi Runtime)** | Consumes Realtime / Piper PCM playback frames + optional `--enable_visemes` events |
 | **Pi Camera v1.3 Face Tracker** (2–5 FPS OpenCV/MediaPipe) | **Planned (v1 Pi Runtime)** | Supplies Layer B `face_present` + smooth eye-contact gaze target |
-| **FEETECH SCS0009 Unified Serial Driver** (IDs 1–7 via Waveshare Adapter A) | **Planned (v1 Hardware)** | Enforces `±60°` yaw, `60°/s`, `90°/s²`, compact `25 mm` arm IK & thermal/drag limits |
-| **Copilot SDK Tutor Agent + Offline Kiwix Wikipedia (`cs`/`ru`/`en`)** | **Planned (v1 Pi Runtime)** | Uses `SocraticTutorPolicy.copilot_tool_schemas()` decoupled from 50 Hz loop |
+| **FEETECH SCS0009 Unified Serial Driver** (IDs 1–7 via Waveshare Adapter A + 8-Port Hub) | **Planned (v1 Hardware)** | Enforces `±60°` yaw, `60°/s`, `90°/s²`, compact `25 mm` arm IK & `6.0 V` limits |
+| **Socratic Tool Bridge & Offline Kiwix Wikipedia (`cs`/`ru`/`en`)** | **Planned (v1 Pi Runtime)** | Registered via `speech-to-speech --tool-module` (or Copilot SDK agent) using `SocraticTutorPolicy.copilot_tool_schemas()` |
 
 ---
 

@@ -1,5 +1,5 @@
-"""Generate a full exploded view of Open Reachy (all 31 printed parts, 28 hardware
-models, and 62 fasteners cleanly separated along logical assembly axes).
+"""Generate a full exploded view of Open Reachy (all 32 printed parts, 30 hardware
+models, and 62 screw fasteners cleanly separated along logical assembly axes).
 
 Outputs:
 - outputs/cad/open-reachy-exploded.FCStd   (editable exploded assembly — does NOT modify main FCStd)
@@ -94,11 +94,15 @@ def explosion_offset(name: str) -> tuple[float, float, float]:
     if name == "NativeNeckCarrier" or name.startswith("Fast_UpperRod"):
         return (0, 0, 465)
 
-    # 6. Head stack (exploded backward -X and forward +X cleanly — ZERO Pico 2 / DIP / MAX7219!)
+    # 6. Head stack (exploded backward -X and forward +X cleanly — with horizontal GY-521 Head IMU!)
     if name == "ParametricHeadRear":
-        return (-120, 0, 520)
+        return (-155, 0, 520)
+    if name == "HeadIMUMount":
+        return (-85, 0, 520)
+    if name == "HW_IMU_GY521" or name.startswith("Fast_IMUM3x6_"):
+        return (-52, 0, 528)
     if name.startswith("Fast_HeadNeck"):
-        return (-20, 0, 520)
+        return (-18, 0, 520)
     if name.startswith(("MatrixLeftBackRetainer", "MatrixRightBackRetainer", "HW_EyeI2CBackpack_")):
         return (40, 0, 520)
     if name.startswith(("MatrixLeftCassette", "MatrixRightCassette", "HW_BlueMatrix", "CameraBackRetainer", "HW_PiCamera_Rev13")):
@@ -159,7 +163,7 @@ def style_all(doc):
 def run():
     try:
         doc = App.openDocument(str(SRC))
-        doc.Label = "Open Reachy — Full Exploded View (All 31 Printed Parts, 28 Hardware, 62 Fasteners)"
+        doc.Label = "Open Reachy — Full Exploded View (All 32 Printed Parts, 30 Hardware, 62 Fasteners)"
         view = Gui.ActiveDocument.ActiveView
         view.setAnimationEnabled(False)
 
@@ -204,6 +208,7 @@ def run():
         # Record EXACT 2D viewport pixel projections of every electronic/mechatronic component + global bounds!
         targets = {
             "2x Adafruit 959 Blue 8x8 I2C Eyes (0x70/0x71)": "HW_EyeI2CBackpack_Right",
+            "GY-521 MPU-6050 Head IMU (I2C 0x68)": "HW_IMU_GY521",
             "Pi Camera Module rev 1.3 (OV5647)": "HW_PiCamera_Rev13",
             "Official Pi 4 Case Fan (25x25)": "HW_OfficialCaseFan",
             "Raspberry Pi 4 Model B + Heatsink": "HW_RaspberryPi4",

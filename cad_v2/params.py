@@ -78,6 +78,10 @@ DEFAULT_PARAMS = {
     "CameraPCBHeight": 24.0,
     "CameraPCBThick": 1.6,
     "CameraLensDia": 8.6,
+    "IMULength": 21.2,              # GY-521 MPU-6050 6-axis IMU breakout (21.2x16.4 mm, I2C 0x68)
+    "IMUWidth": 16.4,
+    "IMUHeight": 4.5,
+    "IMUHolePitch": 15.5,           # 2x M3 mounting holes (15.1-15.5 mm across GY-521 batches)
     "DiffuserThick": 0.8,           # Thin translucent eye diffuser lens
     # --- Prusa CORE One+ Build Volume (mm) ---
     "PrinterMaxX": 250.0,
@@ -153,7 +157,8 @@ class MasterParameters:
 
     def onChanged(self, obj, prop):
         if prop in ("ExteriorScale", "ShellWall", "RefNeckTopZ", "BodySeamZRef", "HeadSeamXRef", "RefHeadCenterZ",
-                    "FootWall", "FootFloor", "FitClearance", "SeamClearance", "YawLimitDeg"):
+                    "FootWall", "FootFloor", "FitClearance", "SeamClearance", "YawLimitDeg",
+                    "IMULength", "IMUWidth", "IMUHeight", "IMUHolePitch"):
             try:
                 self._update_derived(obj)
                 # Propagate live parameter edits to every dependent part in the document!

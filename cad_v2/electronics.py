@@ -280,6 +280,27 @@ def populate_electronics_and_hardware(doc, p):
     add_hw("HW_PiCamera_Rev13", cam_pcb.fuse(cam_lens), g_head, "MovingHead",
            "Original Raspberry Pi Camera Module rev 1.3 (OV5647) 25x24 PCB + lens barrel", exterior=True)
 
+    # GY-521 (MPU-6050) 6-Axis Head IMU Breakout (I2C 0x68, shares head 3.3V I2C1 bus)
+    # Seated DEAD-LEVEL HORIZONTALLY (Z-normal = +Z) on HeadIMUMount M3 standoffs
+    imu_l = float(p.IMULength)
+    imu_w = float(p.IMUWidth)
+    imu_h = float(p.IMUHeight)
+    imu_pitch = float(p.IMUHolePitch)
+    z_imu_pcb = 201.9 + dz + 6.3  # 0.1 mm above HeadIMUMount standoffs (z_post + 6.2)
+    x_imu_front = -12.3
+    x_imu_back = x_imu_front - imu_w
+    x_imu_hole = x_imu_back + 3.0
+    imu_pcb = Part.makeBox(imu_w, imu_l, 1.6, App.Vector(x_imu_back, -imu_l / 2.0, z_imu_pcb))
+    imu_ic = Part.makeBox(4.0, 4.0, 0.9, App.Vector(0.5 * (x_imu_back + x_imu_front) - 2.0, -2.0, z_imu_pcb + 1.6))
+    imu_hdr = Part.makeBox(2.5, 17.8, imu_h - 1.6, App.Vector(x_imu_front - 3.0, -8.9, z_imu_pcb + 1.6))
+    imu_sh = imu_pcb.fuse(imu_ic).fuse(imu_hdr)
+    for sgn in (-1.0, 1.0):
+        imu_sh = imu_sh.cut(Part.makeCylinder(1.5, imu_h + 2.0,
+                                              App.Vector(x_imu_hole, sgn * (imu_pitch / 2.0), z_imu_pcb - 1.0),
+                                              App.Vector(0, 0, 1)))
+    add_hw("HW_IMU_GY521", imu_sh, g_head, "MovingHead",
+           "GY-521 MPU-6050 6-Axis IMU Breakout (21.2x16.4 mm, 15.5 mm M3 pitch, horizontal Z-normal, I2C 0x68)")
+
     # =========================================================================
     # 4. ELEVATED ORIGINAL STEWART 6-ACTUATOR REFERENCE HARDWARE (shifted +MechanismDZ)
     # =========================================================================
@@ -379,6 +400,12 @@ def populate_electronics_and_hardware(doc, p):
     # 4x NeckCarrier -> HeadRear M2.5x10
     for i, (px, py) in enumerate(((-18, -26), (-18, 26), (13, -44), (13, 44)), 1):
         add_screw(f"Fast_HeadNeckM25x10_{i}", App.Vector(px, py, 201.9 + dz + 3.0), (0, 0, -1), 2.5, 10.0, "HeadRear to NeckCarrier post")
+
+    # 2x GY-521 IMU -> HeadIMUMount M3x6 screws
+    for i, sgn in enumerate((-1.0, 1.0), 1):
+        add_screw(f"Fast_IMUM3x6_{i}",
+                  App.Vector(x_imu_hole, sgn * (imu_pitch / 2.0), z_imu_pcb + 1.6),
+                  (0, 0, -1), 3.0, 6.0, "GY-521 IMU to HeadIMUMount M3 standoff")
 
     # 2x ServoHubMount -> BearingCarrierRiser M2.5x8 at -35 deg
     rot_m35 = App.Rotation(App.Vector(0, 0, 1), -35.0)

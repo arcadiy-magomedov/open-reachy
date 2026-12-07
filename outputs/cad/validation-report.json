@@ -2,7 +2,7 @@
   "exterior_scale": 1.2,
   "shell_wall_mm": 2.4,
   "mechanism_dz_mm": 37.19999999999999,
-  "printable_parts_count": 31,
+  "printable_parts_count": 32,
   "checks": {
     "solids_and_stls": {
       "pass": true,
@@ -11,9 +11,9 @@
     },
     "step_roundtrip": {
       "pass": true,
-      "step_solids": 31,
-      "expected_solids": 31,
-      "relative_volume_error": 4.101224875304333e-05
+      "step_solids": 32,
+      "expected_solids": 32,
+      "relative_volume_error": 4.0873203078591954e-05
     },
     "zero_outer_protrusions": {
       "pass": true,

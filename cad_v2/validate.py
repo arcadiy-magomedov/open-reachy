@@ -167,7 +167,9 @@ def run_validation():
         "ParametricHeadRear", "ParametricHeadFront",
         "MatrixLeftCassette", "MatrixRightCassette",
         "MatrixLeftBackRetainer", "MatrixRightBackRetainer", "CameraBackRetainer",
+        "HeadIMUMount",
         "HW_EyeI2CBackpack_Left", "HW_EyeI2CBackpack_Right",
+        "HW_IMU_GY521",
     ]
     protrusions = []
     for name in internal_body_names:
@@ -425,7 +427,8 @@ def run_validation():
     App.closeDocument(doc.Name)
     results["all_passed"] = all(v["pass"] for v in results["checks"].values())
     REPORT.write_text(json.dumps(results, indent=2) + "\n")
-    print(f"\nOVERALL VALIDATION: {'ALL 8 CHECKS PASSED!' if results['all_passed'] else 'ISSUES FOUND — SEE REPORT'}", flush=True)
+    n_chk = len(results["checks"])
+    print(f"\nOVERALL VALIDATION: {'ALL ' + str(n_chk) + '/' + str(n_chk) + ' CHECKS PASSED!' if results['all_passed'] else 'ISSUES FOUND — SEE REPORT'}", flush=True)
 
 
 if __name__ == "__main__":

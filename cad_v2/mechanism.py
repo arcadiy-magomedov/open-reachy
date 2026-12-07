@@ -626,3 +626,90 @@ class ServoHubMount:
 
     def dumps(self): return None
     def loads(self, s): pass
+
+
+class HeadIMUMount:
+    """Compact, ultra-lightweight horizontal IMU bridge bolted cleanly ON TOP of the 2 rear
+    NativeNeckCarrier posts (-18, ±26) at Z = 201.9 + MechanismDZ + 0.1.
+    Seats GY-521 (MPU-6050, I2C 0x68) DEAD-LEVEL HORIZONTALLY (Z-normal = +Z) on 2x M3
+    standoffs (15.5 mm spacing, micro-slotted 15.0..15.5 mm for batch tolerance) + subtle
+    U-shaped edge guide rails, strictly clear of the front Ø22 mm neck cable bore (X < -11)."""
+
+    def __init__(self, obj):
+        obj.addProperty("App::PropertyLink", "Params", "Master")
+        obj.Proxy = self
+
+    def execute(self, obj):
+        p = obj.Params or _params(obj)
+        dz = float(p.MechanismDZ)
+        clr = float(p.FitClearance)
+        imu_l = float(p.IMULength)
+        imu_w = float(p.IMUWidth)
+        imu_pitch = float(p.IMUHolePitch)
+
+        z_post = 201.9 + dz
+        z_base = z_post + 0.1
+        t_base = 2.9
+        z_seat = z_base + t_base + 3.2  # z_post + 6.2 (6.1 mm total depth for M3x6 screws)
+
+        # Keep entire mount strictly behind X = -11.0 mm (front Ø22 mm cable bore X=-11..+11, Y=-11..+11)
+        x_pcb_front = -12.3
+        x_pcb_back = x_pcb_front - imu_w
+        x_hole = x_pcb_back + 3.0
+        y_hole = imu_pitch / 2.0
+
+        gap = clr + 0.15
+        rail_t = 1.8
+        y_in = imu_l / 2.0 + gap
+        y_out = y_in + rail_t
+        x_in_back = x_pcb_back - gap
+        x_out_back = x_in_back - rail_t
+
+        # 1. Horizontal bridge spanning rear NeckCarrier posts (-18, ±26), X = -23.4..-12.6
+        bridge = rounded_plate(-23.4, -31.0, 10.8, 62.0, 4.5, z_base, t_base)
+        # 2. Central horizontal IMU deck (X = x_out_back .. -12.0, Y = -y_out .. +y_out, flat bottom z_base)
+        deck = Part.makeBox(-12.0 - x_out_back, 2.0 * y_out, t_base, App.Vector(x_out_back, -y_out, z_base))
+        shape = bridge.fuse(deck)
+
+        # Central weight-relief & under-board ventilation window
+        win_x0 = x_hole + 3.4
+        win_x1 = -14.2
+        if win_x1 - win_x0 > 2.5:
+            shape = shape.cut(Part.makeBox(win_x1 - win_x0, 10.0, t_base + 2.0,
+                                           App.Vector(win_x0, -5.0, z_base - 1.0)))
+
+        # 3. Subtle U-shaped edge guide rails (left, right, rear; open +X front for I2C wires)
+        h_rail = (z_seat + 1.8) - z_base
+        rail_x_len = (x_pcb_front - 2.5) - x_out_back
+        rail_l = Part.makeBox(rail_x_len, rail_t, h_rail, App.Vector(x_out_back, -y_out, z_base))
+        rail_r = Part.makeBox(rail_x_len, rail_t, h_rail, App.Vector(x_out_back, y_in, z_base))
+        rail_b = Part.makeBox(rail_t, 2.0 * y_out, h_rail, App.Vector(x_out_back, -y_out, z_base))
+        shape = shape.fuse(rail_l).fuse(rail_r).fuse(rail_b)
+
+        # 4. Two dead-level M3 standoffs (15.5 mm spacing, micro-slotted 15.0..15.5 mm for batch tolerance)
+        for sgn in (-1.0, 1.0):
+            yh = sgn * y_hole
+            yh_in = sgn * (y_hole - 0.25)
+            boss = Part.makeCylinder(2.8, z_seat - z_base, App.Vector(x_hole, yh, z_base))
+            boss_in = Part.makeCylinder(2.8, z_seat - z_base, App.Vector(x_hole, yh_in, z_base))
+            shape = shape.fuse(boss).fuse(boss_in)
+
+        # 5. Rear NeckCarrier M2.5 mounting holes at (-18, ±26)
+        for py in (-26.0, 26.0):
+            shape = shape.cut(Part.makeCylinder(1.4, t_base + 4.0, App.Vector(-18.0, py, z_base - 1.0)))
+
+        # 6. Coaxial M3 pilot/clearance bores through standoffs & base (15.0..15.5 mm micro-slot)
+        for sgn in (-1.0, 1.0):
+            yh = sgn * y_hole
+            yh_in = sgn * (y_hole - 0.25)
+            y_lo = min(yh, yh_in)
+            bore_a = Part.makeCylinder(1.42, (z_seat - z_base) + 4.0, App.Vector(x_hole, yh, z_base - 1.0))
+            bore_b = Part.makeCylinder(1.42, (z_seat - z_base) + 4.0, App.Vector(x_hole, yh_in, z_base - 1.0))
+            slot_box = Part.makeBox(2.84, abs(yh - yh_in), (z_seat - z_base) + 4.0,
+                                    App.Vector(x_hole - 1.42, y_lo, z_base - 1.0))
+            shape = shape.cut(bore_a.fuse(bore_b).fuse(slot_box))
+
+        obj.Shape = _ensure_solid(shape.removeSplitter(), "HeadIMUMount")
+
+    def dumps(self): return None
+    def loads(self, s): pass

@@ -273,6 +273,64 @@ def run_mount_audit(doc_path: Path = NATIVE_PATH):
     if not mat_ok:
         failures.append("blue_20x20_matrices_centered")
 
+    # -------------------------------------------------------------------------
+    # 8. GY-521 (MPU-6050) Dead-Level Horizontal Head Mount & 15.5 mm M3 Bores
+    # -------------------------------------------------------------------------
+    imu_hw = doc.getObject("HW_IMU_GY521").Shape
+    imu_mnt = doc.getObject("HeadIMUMount").Shape
+    imu_screws = [doc.getObject(f"Fast_IMUM3x6_{i}").Shape for i in (1, 2)]
+    imu_bb = imu_hw.BoundBox
+    imu_w = float(p.IMUWidth)
+    imu_l = float(p.IMULength)
+    imu_h = float(p.IMUHeight)
+    imu_pitch = float(p.IMUHolePitch)
+
+    # Verify horizontal levelness: thin Z axis vertical, X/Y aligned with robot head frame, PCB normal = ±Z
+    planar_faces = [f for f in imu_hw.Faces if isinstance(f.Surface, Part.Plane)]
+    largest_face = max(planar_faces, key=lambda f: f.Area)
+    n_pcb = largest_face.normalAt(0.0, 0.0)
+    level_ok = (
+        imu_bb.ZLength < min(imu_bb.XLength, imu_bb.YLength)
+        and abs(imu_bb.XLength - imu_w) < 0.15
+        and abs(imu_bb.YLength - imu_l) < 0.15
+        and abs(imu_bb.ZLength - imu_h) < 0.15
+        and abs(imu_bb.Center.y) < 0.15
+        and abs(abs(n_pcb.z) - 1.0) < 1e-4
+    )
+
+    x_imu_hole = -12.3 - imu_w + 3.0
+    z_post = 201.9 + dz
+    z_imu_pcb = z_post + 6.3
+    imu_bores_ok = True
+    imu_screws_ok = True
+    for sgn in (-1.0, 1.0):
+        yh = sgn * (imu_pitch / 2.0)
+        if not _has_open_bore_along_axis(imu_hw, App.Vector(x_imu_hole, yh, z_imu_pcb + 0.8), App.Vector(0, 0, 1), 2.2):
+            imu_bores_ok = False
+        if not _has_open_bore_along_axis(imu_mnt, App.Vector(x_imu_hole, yh, z_post + 3.15), App.Vector(0, 0, 1), 5.5):
+            imu_bores_ok = False
+        if not any(sc.isInside(App.Vector(x_imu_hole, yh, z_post + 4.5), 1e-2, True) for sc in imu_screws):
+            imu_screws_ok = False
+
+    post_bores_ok = all(
+        _has_open_bore_along_axis(imu_mnt, App.Vector(-18.0, py, z_post + 1.55), App.Vector(0, 0, 1), 2.5)
+        for py in (-26.0, 26.0)
+    )
+    cable_bore_clear = (imu_mnt.BoundBox.XMax < -11.0) and (imu_bb.XMax < -11.0)
+    imu_pass = level_ok and imu_bores_ok and imu_screws_ok and post_bores_ok and cable_bore_clear
+    checks["gy521_head_imu_horizontal_mount"] = {
+        "pass": imu_pass,
+        "expected_m3_pitch_mm": imu_pitch,
+        "pcb_normal_z": round(abs(float(n_pcb.z)), 5),
+        "horizontal_and_robot_frame_aligned": level_ok,
+        "both_imu_and_mount_m3_bores_open": imu_bores_ok,
+        "both_m3x6_screws_coaxial": imu_screws_ok,
+        "rear_neck_post_bores_open": post_bores_ok,
+        "central_22mm_cable_bore_clear": cable_bore_clear,
+    }
+    if not imu_pass:
+        failures.append("gy521_head_imu_horizontal_mount")
+
     App.closeDocument(doc.Name)
     report = {
         "all_passed": len(failures) == 0,
@@ -280,7 +338,8 @@ def run_mount_audit(doc_path: Path = NATIVE_PATH):
         "checks": checks,
     }
     AUDIT_OUT.write_text(json.dumps(report, indent=2) + "\n")
-    print(f"HARDWARE MOUNT AUDIT: {'ALL 8/8 MOUNT CHECKS PASSED!' if report['all_passed'] else 'FAIL: ' + str(failures)}", flush=True)
+    n_chk = len(checks)
+    print(f"HARDWARE MOUNT AUDIT: {'ALL ' + str(n_chk) + '/' + str(n_chk) + ' MOUNT CHECKS PASSED!' if report['all_passed'] else 'FAIL: ' + str(failures)}", flush=True)
     if not report["all_passed"]:
         print(json.dumps(report, indent=2), flush=True)
         sys.exit(1)

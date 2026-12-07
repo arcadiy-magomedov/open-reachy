@@ -21,7 +21,7 @@ from cad_v2.profiles import fit_reference_profiles, CACHE_JSON
 from cad_v2.mechanism import (
     FixedTurnHub, BearingClip, BearingCarrierRiser, YawMotorCassette,
     MotorStructure, NeckCarrier, SpeakerCradle, Pi4FanCarrier, FanShroud,
-    LowerBoardTray, ServoHubMount,
+    LowerBoardTray, ServoHubMount, HeadIMUMount,
 )
 from cad_v2.shells import (
     ParametricFoot, AudioEdgeClamp, ParametricBodyLower, ParametricBodyUpper,
@@ -105,6 +105,7 @@ def build(overrides=None, export_artifacts=True):
     add_part("NativeFanShroud", FanShroud, exterior=False, platform=False, material="PETG", color="grey")
     add_part("LowerBoardTray", LowerBoardTray, exterior=False, platform=False, material="PETG", color="grey")
     add_part("ServoHubMount", ServoHubMount, exterior=False, platform=False, material="PETG", color="grey")
+    add_part("HeadIMUMount", HeadIMUMount, exterior=False, platform=False, material="PETG", color="grey")
 
     doc.recompute()
 

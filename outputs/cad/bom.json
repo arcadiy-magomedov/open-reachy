@@ -3,7 +3,7 @@
   "exterior_scale": 1.2,
   "shell_wall_mm": 2.4,
   "mechanism_dz_mm": 37.19999999999999,
-  "printable_part_count": 31,
+  "printable_part_count": 32,
   "printable_parts": [
     {
       "name": "ParametricFoot",
@@ -345,11 +345,22 @@
         39.5
       ],
       "fits_core_one_plus": true
+    },
+    {
+      "name": "HeadIMUMount",
+      "material": "PETG",
+      "volume_cm3": 2.79,
+      "size_xyz_mm": [
+        18.9,
+        62.0,
+        7.9
+      ],
+      "fits_core_one_plus": true
     }
   ],
-  "total_print_volume_cm3": 820.3,
-  "electronics_count": 29,
-  "fastener_count": 60,
+  "total_print_volume_cm3": 823.1,
+  "electronics_count": 30,
+  "fastener_count": 62,
   "electronics": [
     {
       "name": "HW_RaspberryPi4",
@@ -726,6 +737,19 @@
         50.47,
         12.5,
         264.74
+      ]
+    },
+    {
+      "name": "HW_IMU_GY521",
+      "frame": "MovingHead",
+      "basis": "GY-521 MPU-6050 6-Axis IMU Breakout (21.2x16.4 mm, 15.5 mm M3 pitch, horizontal Z-normal, I2C 0x68)",
+      "bbox_mm": [
+        -28.7,
+        -10.6,
+        245.4,
+        -12.3,
+        10.6,
+        249.9
       ]
     }
   ],
@@ -1288,6 +1312,26 @@
         13.0,
         44.0,
         242.1
+      ]
+    },
+    {
+      "name": "Fast_IMUM3x6_1",
+      "size": "M3x6",
+      "purpose": "GY-521 IMU to HeadIMUMount M3 standoff",
+      "seat_mm": [
+        -25.7,
+        -7.75,
+        247.0
+      ]
+    },
+    {
+      "name": "Fast_IMUM3x6_2",
+      "size": "M3x6",
+      "purpose": "GY-521 IMU to HeadIMUMount M3 standoff",
+      "seat_mm": [
+        -25.7,
+        7.75,
+        247.0
       ]
     },
     {

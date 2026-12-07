@@ -178,6 +178,24 @@
       "source": "references/design/user-reachy-rear-interface.png (layout reference; verify purchased bulkhead cutouts & current rating)",
       "provisional_fields": ["panel_cutout_dimensions_mm", "connector_rear_depth_mm"],
       "expected_mount_part": "ParametricFoot"
+    },
+    "HW_IMU_GY521": {
+      "model": "GY-521 MPU-6050 6-Axis IMU Breakout (I2C 0x68, shares head 3.3V I2C1 bus)",
+      "verification_status": "provisional_measure_before_print",
+      "source": "https://www.laskakit.cz/en/arduino-gyroskop-a-akcelerometr-gy-521--mpu6050/ and https://www.addicore.com/products/gy-521-mpu6050-3-axis-gyroscope-and-accelerometer-imu (LaskaKit 21x15x1.2 mm bare PCB; generic GY-521 clone envelope 21.2x16.4x3.3 mm, 6.0 mm total Z clearance for right-angle header/wires, 2x M3 holes at 15.1-15.5 mm batch pitch)",
+      "dimensions_mm": [21.2, 16.4, 3.3],
+      "cad_envelope_mm": [21.2, 16.4, 4.5],
+      "header_wire_clearance_z_mm": 6.0,
+      "orientation_warning": "MUST mount dead-level horizontally (Z-normal = [0, 0, +1]) with PCB X/Y axes aligned to robot head frame so gravity reads (0, 0, +1g) at neutral.",
+      "hole_pattern_mm": {
+        "pitch_mm": 15.5,
+        "batch_pitch_range_mm": [15.1, 15.5],
+        "hole_dia_mm": 3.0,
+        "fastener": "M3"
+      },
+      "provisional_fields": ["hole_pitch_tolerance_mm", "header_height_mm"],
+      "expected_mount_part": "HeadIMUMount",
+      "expected_fastener_prefix": "Fast_IMUM3x6_"
     }
   }
 }

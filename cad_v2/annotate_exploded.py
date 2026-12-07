@@ -19,6 +19,7 @@ COLORS = {
 
 CATEGORIES = {
     "2x Adafruit 959 Blue 8x8 I2C Eyes (0x70/0x71)": "head",
+    "GY-521 MPU-6050 Head IMU (I2C 0x68)": "head",
     "Pi Camera Module rev 1.3 (OV5647)": "head",
     "Official Pi 4 Case Fan (25x25)": "torso",
     "Raspberry Pi 4 Model B + Heatsink": "torso",
@@ -78,7 +79,7 @@ def main():
     draw.text((50, 32), "Open Reachy — Exploded View & Electronics Callouts", fill=(20, 24, 33), font=f_title)
     draw.text(
         (50, 102),
-        "Single 12 V 5 A Brick -> Dual Internal Bucks (5 V Pi 4 + 6 V Servos)  |  8-Port Servo Hub  |  Direct Pi 4 I2C Blue Eyes",
+        "Single 12 V 5 A Brick -> Dual Internal Bucks (5 V Pi 4 + 6 V Servos)  |  8-Port Servo Hub  |  Direct Pi 4 I2C Eyes + Head IMU",
         fill=(75, 85, 99),
         font=f_sub,
     )

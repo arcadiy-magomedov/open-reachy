@@ -32,6 +32,13 @@
             "panel_cutout_dimensions_mm",
             "connector_rear_depth_mm"
           ]
+        },
+        {
+          "component": "HW_IMU_GY521",
+          "provisional_fields": [
+            "hole_pitch_tolerance_mm",
+            "header_height_mm"
+          ]
         }
       ]
     },
@@ -86,6 +93,16 @@
     },
     "blue_20x20_matrices_centered": {
       "pass": true
+    },
+    "gy521_head_imu_horizontal_mount": {
+      "pass": true,
+      "expected_m3_pitch_mm": 15.5,
+      "pcb_normal_z": 1.0,
+      "horizontal_and_robot_frame_aligned": true,
+      "both_imu_and_mount_m3_bores_open": true,
+      "both_m3x6_screws_coaxial": true,
+      "rear_neck_post_bores_open": true,
+      "central_22mm_cable_bore_clear": true
     }
   }
 }

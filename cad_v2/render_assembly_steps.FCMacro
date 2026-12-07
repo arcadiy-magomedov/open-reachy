@@ -200,11 +200,12 @@ def run():
                   highlight_pats=("Matrix*Cassette", "Matrix*BackRetainer", "CameraBackRetainer"),
                   trans_map={"ParametricHeadFront": 50}, cam="rear_iso")
 
-        # Step 10: HeadRear + Neck Carrier Mounting & Final Head Closure (4 thin I2C wires + CSI ribbon through neck!)
-        s10 = s9 + ["NativeNeckCarrier", "Fast_HeadNeck*", "ParametricHeadRear", "Fast_HeadSeam*"] + stew_rods
+        # Step 10: HeadIMUMount + GY-521 IMU + HeadRear + Neck Carrier Mounting & Final Head Closure (4 thin I2C wires + CSI ribbon through neck!)
+        s10 = s9 + ["NativeNeckCarrier", "HeadIMUMount", "HW_IMU_GY521", "Fast_IMUM3x6_*",
+                    "Fast_HeadNeck*", "ParametricHeadRear", "Fast_HeadSeam*"] + stew_rods
         show_step(doc, view, "step10_head_final.png", s10,
-                  highlight_pats=("Fast_HeadNeck*", "Fast_HeadSeam*"),
-                  trans_map={"ParametricHeadRear": 65, "ParametricHeadFront": 55}, cam="iso")
+                  highlight_pats=("HeadIMUMount", "Fast_IMUM3x6_*", "Fast_HeadNeck*", "Fast_HeadSeam*"),
+                  trans_map={"ParametricHeadRear": 70, "ParametricHeadFront": 55}, cam="iso")
 
         READY.write_text(json.dumps({"status": "ok", "images": sorted(p.name for p in IMG_DIR.glob("step*.png"))}, indent=2) + "\n")
     except Exception as e:

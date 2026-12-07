@@ -1,6 +1,6 @@
 # Open Reachy — Illustrated Assembly Guide (Single 12 V Dual-Buck Edition)
 
-> **Design Status:** Fully parameterized CAD v2 (`outputs/cad/reachy-mini-parametric.FCStd`, uniform scale `k = 1.20`, `186 × 186 × 331 mm`, **`31` printable parts, `820.3 cm³`**, **`9/9` CAD validation checks + `8/8` hardware-mount checks passed**).
+> **Design Status:** Fully parameterized CAD v2 (`outputs/cad/reachy-mini-parametric.FCStd`, uniform scale `k = 1.20`, `186 × 186 × 331 mm`, **`32` printable parts, `823.1 cm³`**, **`9/9` CAD validation checks + `11/11` hardware-mount checks passed**).
 > **Before bulk printing:** Print fit test coupons on your Prusa CORE One+ (`0.4 mm` nozzle) to verify `FitClearance` (`0.25 mm` nominal) for the `85×110×13` bearing seat, M2/M2.5/M3 nut pockets, and shell seam lips. Measure delivered provisional parts (`ServoBusHub8P`, rear panel cutouts, bare Case Fan depth) before printing their brackets.
 
 ![Step 01 — Completed Open Reachy Overview](images/step01_overview.png)
@@ -16,13 +16,13 @@
 ## 1. Tools, Print Settings & Pre-Build Checklist
 
 ### Recommended Prusa CORE One+ Print Settings (`0.4 mm` stock nozzle)
-- **Structural / Load-Bearing / Heat-Adjacent Parts (PETG recommended):** `ParametricFoot`, `ParametricBodyLower`, `FixedTurnHub`, `BearingClip0/120/240`, `BearingCarrierRiser`, `YawMotorCassette`, `NativeMainplate`, `NativeTricap`, `NativeNeckCarrier`, `NativeSpeakerCradle`, `Pi4FanCarrier`, `NativeFanShroud`, `LowerBoardTray`, `ServoHubMount`, `AudioEdgeClampL/R`, `Matrix*Cassette`, `Matrix*BackRetainer`, `CameraBackRetainer`
+- **Structural / Load-Bearing / Heat-Adjacent Parts (PETG recommended):** `ParametricFoot`, `ParametricBodyLower`, `FixedTurnHub`, `BearingClip0/120/240`, `BearingCarrierRiser`, `YawMotorCassette`, `NativeMainplate`, `NativeTricap`, `NativeNeckCarrier`, `NativeSpeakerCradle`, `Pi4FanCarrier`, `NativeFanShroud`, `LowerBoardTray`, `ServoHubMount`, `HeadIMUMount`, `AudioEdgeClampL/R`, `Matrix*Cassette`, `Matrix*BackRetainer`, `CameraBackRetainer`
   - `0.20 mm` layer height, `3–4` perimeters, `20–25%` gyroid infill.
 - **Cosmetic Shells & Bezels (PLA or PETG):** `ParametricBodyUpper`, `ParametricHeadRear`, `ParametricHeadFront`, `ParametricGlasses`, `EyeBezelLeft/Right`
   - `0.16–0.20 mm` layer height, `3` perimeters, `15%` gyroid infill, organic supports only where overhanging rims require them.
 - **Eye Diffusers (Translucent / Natural PLA or PETG):** `EyeDiffuserLeft`, `EyeDiffuserRight`
   - `0.8 mm` total thickness (`0.16 mm` layers × `5` solid layers, `100%` concentric infill) for soft, even blue LED pixel glow.
-- **Total Print Volume:** **`820.3 cm³`** across **`31` watertight STL files** in `outputs/cad/stl/`. Every part fits the `250 × 220 × 270 mm` CORE One+ build volume.
+- **Total Print Volume:** **`823.1 cm³`** across **`32` watertight STL files** in `outputs/cad/stl/`. Every part fits the `250 × 220 × 270 mm` CORE One+ build volume.
 
 ### Required Tools
 - Hex drivers / Allen keys for **M2**, **M2.5**, **M3**, and **M4** socket/countersunk screws
@@ -50,6 +50,7 @@
 | 1 | **8-Port `5264-3P` Passive Servo Bus Hub** (`~44×21×14 mm`) | Fans out Waveshare Port 2 to all `6×` head SCS0009 | Seated in `ServoHubMount` (`-35°`); all 6 stock `15 cm` leads reach! |
 | 2 | **Adafruit Mini 8×8 Blue LED Matrix w/ I2C Backpack (`ADA959`)** | Direct Pi 4 `I2C1` animated blue eyes (`0x70` / `0x71`) | `20×20` matrix + `20×28×4` HT16K33 backpack (`12×22` M2 holes) — **zero Pico 2 / DIP / MAX7219!** |
 | 1 | **Original Raspberry Pi Camera Module rev 1.3** (OV5647) + `30 cm` CSI FFC | Head chin camera (`9.46 mm` true lens offset) | Seated in `ParametricHeadFront` + `CameraBackRetainer` |
+| 1 | **GY-521 MPU-6050 6-Axis Head IMU** (`I2C 0x68`, `21.2×16.4×3.3 mm`, ~€1.50–€4) | Head-pat, tip-over safety & gravity leveling | Bolted dead-level on `HeadIMUMount` (shares 4 head I2C wires!) |
 | 1 | **Seeed Studio ReSpeaker Lite** (`SKU 107990273`, XMOS XU316, `35×86 mm`) | Far-field 2-mic AEC/NS/AGC + onboard `5 W` speaker amp | Edge-clamped in front half of `ParametricFoot` (`AudioEdgeClampL/R`) |
 | 1 | **Visaton FRS 5 X, 8 Ω** (art. `2235`) + `JST-PH 2.0` 2-pin pigtail | Front-facing torso speaker | Bolted into `NativeSpeakerCradle` (`60 mm` M4 lugs) |
 | 1 | **Thin-Section Ball Bearing `6817-2RS`** (`85 × 110 × 13 mm`) | Body rotation platform bearing | Seated between `ParametricFoot` & `ParametricBodyLower` |
@@ -60,6 +61,7 @@
 | Size | Qty | Where Used |
 |---|---:|---|
 | **M3 × 18 mm** + M3 hex nuts | 6 | Upper Stewart ball joints → `NativeNeckCarrier` |
+| **M3 × 6 mm** | 2 | `GY-521 MPU-6050` IMU → `HeadIMUMount` (`15.0–15.5 mm` slotted standoffs) |
 | **M4 × 12 mm** + M4 hex nuts | 2 | Visaton FRS 5 X speaker lugs → `NativeSpeakerCradle` |
 | **M2.5 × 16 mm** + M2.5 hex nuts | 3 | `FixedTurnHub` → `ParametricFoot` bearing core |
 | **M2.5 × 10 mm** + M2.5 hex nuts | 15 | `BearingClip` (3), `BearingCarrierRiser` bottom (3) & top (3), `YawMotorCassette` (2), `HeadRear` → `NeckCarrier` (4) |
@@ -70,7 +72,7 @@
 | **M2 × 6 mm** | 2 | `CameraBackRetainer` (2) |
 | **M2 × 4 mm** | 7 | `7×` SCS0009 central output shaft screws (supplied with servos) |
 
-### C. Complete 3D-Printed Parts BOM (`31` STLs — All Fit Prusa CORE One+)
+### C. Complete 3D-Printed Parts BOM (`32` STLs — All Fit Prusa CORE One+)
 
 | STL File | Assembly Step | Material | Printed Size (X × Y × Z mm) | Solid Volume |
 |---|---|---|---|---:|
@@ -104,9 +106,10 @@
 | `../cad/stl/MatrixRightCassette.stl` | Step 09 | PETG | 6.2 × 44.8 × 44.8 | 3.44 cm³ |
 | `../cad/stl/MatrixRightBackRetainer.stl` | Step 09 | PETG | 6.2 × 32.0 × 30.0 | 2.07 cm³ |
 | `../cad/stl/CameraBackRetainer.stl` | Step 09 | PETG | 2.2 × 31.0 × 18.0 | 0.97 cm³ |
+| `../cad/stl/HeadIMUMount.stl` | Step 10 | PETG | 18.9 × 62.0 × 7.9 | 2.79 cm³ |
 | `../cad/stl/ParametricHeadRear.stl` | Step 10 | PLA/PETG | 98.7 × 182.1 × 115.6 | 122.88 cm³ |
 
-**Total solid volume:** **`820.3 cm³`** (`31` watertight manifold STLs; complete solid STEP at `outputs/cad/reachy-mini-printable.step`).
+**Total solid volume:** **`823.1 cm³`** (`32` watertight manifold STLs; complete solid STEP at `outputs/cad/reachy-mini-printable.step`).
 
 ---
 
@@ -114,7 +117,7 @@
 
 ### Step 1 — Print Verification & Servo ID Pre-Config
 ![Step 01 — Overview](images/step01_overview.png)
-1. Print all `31` STLs from `outputs/cad/stl/` and clean any support material from internal registration lips and captive hex nut slots.
+1. Print all `32` STLs from `outputs/cad/stl/` and clean any support material from internal registration lips and captive hex nut slots.
 2. Pre-seat all captive M2.5 and M3 hex nuts into their pockets (`ParametricFoot`, `ParametricBodyLower`, `BearingCarrierRiser`, `NativeNeckCarrier`, `Pi4FanCarrier`).
 3. **Pre-configure ALL 7 FEETECH SCS0009 servo IDs on the bench** (connect one at a time to **Waveshare Bus Servo Adapter A** powered at `6.0 V`): assign IDs **`1–6`** to the 6 head servos and ID **`7`** to the body yaw servo, and center every servo to its neutral midpoint (`512`).
 4. Solder both **Adafruit 959** blue 8×8 matrices onto their HT16K33 I2C backpacks; **bridge jumper `A0`** on the **right-eye** backpack so Left = `0x70` and Right = `0x71`.
@@ -222,13 +225,14 @@
 
 ---
 
-### Step 10 — Head Closure & First Bring-Up
+### Step 10 — Head IMU Mount, Closure & First Bring-Up
 ![Step 10 — Head Final Closure](images/step10_head_final.png)
 
-**Parts:** `ParametricHeadRear`, `4× M2.5×10` neck bolts, `2× M2.5×6` countersunk seam screws.
+**Parts:** `HeadIMUMount`, `GY-521 MPU-6050` IMU (`0x68`), `ParametricHeadRear`, `2× M3×6` IMU bolts, `4× M2.5×10` neck bolts, `2× M2.5×6` countersunk seam screws.
 
-1. Lower `ParametricHeadRear` **flush** onto `NativeNeckCarrier`'s 4 posts (zero exposed stilts, empty rear cavity with effortless cable routing!) and bolt with `4× M2.5×10` screws.
-2. Plug the CSI ribbon and 4-wire I2C harness cleanly inside the head, slide `ParametricHeadFront` onto `ParametricHeadRear`'s interlocking lip, and fasten the **2 hidden underside `M2.5×6` countersunk screws**.
+1. Fasten the **GY-521 MPU-6050** dead-level onto `HeadIMUMount`'s `15.0–15.5 mm` slotted M3 standoffs (`2× M3×6`), tap its 4 pins (`VCC, GND, SDA, SCL`) in parallel onto the same 4-wire head I2C harness (`0x68`), and seat `HeadIMUMount` cleanly on top of the two rear `NativeNeckCarrier` posts `(-18, ±26)`.
+2. Lower `ParametricHeadRear` **flush** onto `NativeNeckCarrier`'s 4 posts (zero exposed stilts!) and bolt with `4× M2.5×10` screws.
+3. Plug the CSI ribbon and 4-wire I2C harness cleanly inside the head, slide `ParametricHeadFront` onto `ParametricHeadRear`'s interlocking lip, and fasten the **2 hidden underside `M2.5×6` countersunk screws**.
 
 ---
 
@@ -251,7 +255,7 @@
 | **USB-A #2** | **Seeed ReSpeaker Lite** (`USB-C`) | Flexible USB cable through `FixedTurnHub` `±60°` S-loop (audio + 5 V power) |
 | **USB-A #3 & #4** | **Free Spares** | Available for future expansion / debug |
 | **CSI Port** | **Pi Camera rev 1.3** (`30 cm` 15-pin FFC) | Routed cleanly through `NativeNeckCarrier` `Ø22 mm` bore |
-| **GPIO Pin 1 / 3 / 5 / 6** | **2× Adafruit 959 Blue 8×8 I2C Eyes** | `3.3 V` (Pin 1), `SDA1` (Pin 3), `SCL1` (Pin 5), `GND` (Pin 6) — `0x70` left, `0x71` right |
+| **GPIO Pin 1 / 3 / 5 / 6** | **2× Adafruit 959 Blue Eyes + GY-521 IMU** | `3.3 V` (Pin 1), `SDA1` (Pin 3), `SCL1` (Pin 5), `GND` (Pin 6) — Eyes `0x70`/`0x71`, IMU `0x68` |
 | **GPIO Pin 4 / 8 / 9** | **Official Pi 4 Case Fan** | `5 V` (Pin 4), `GPIO14` (Pin 8), `GND` (Pin 9) — enable in `raspi-config` |
 
 ### B. Moving Head I2C Eye Wiring (4 Thin Wires Total!)
@@ -270,7 +274,7 @@ Complete every stage **before closing the outer shells**:
 
 1. **Cold Continuity & Dual-Buck Trim (Pi 4 & Servos Unplugged):** Confirm zero shorts across `12 V`, `5 V`, `6 V`, and `GND`. Power `Mean Well GST60A12-P1J` (`12 V`) and verify **Buck 1 = `5.00 V ± 0.15 V`** and **Buck 2 = `6.00 V ± 0.15 V`**. Verify the **latching E-stop** drops Buck 2 cleanly to `0 V` while Buck 1 stays steady at `5.0 V`.
 2. **Pi 4, Fan & Camera:** Connect Buck 1 to Pi 4. Enable **I2C** and **GPIO14 Fan** in `raspi-config`. Verify `Pi Camera rev 1.3` (`rpicam-still -o test.jpg`).
-3. **Direct Pi 4 I2C Blue Eyes Test:** Run `i2cdetect -y 1` and confirm BOTH **`0x70`** (left eye) and **`0x71`** (right eye) appear immediately. Test expressions using `firmware/eyes/ht16k33.py` + `eye_patterns.py` (`idle`, `happy`, `curious`, `sleepy`, auto-blink).
+3. **Direct Pi 4 I2C Blue Eyes Test:** Run `i2cdetect -y 1` and confirm **`0x68`** (GY-521 IMU), **`0x70`** (left eye), and **`0x71`** (right eye) all appear immediately. Test expressions using `firmware/eyes/ht16k33.py` + `eye_patterns.py` (`idle`, `happy`, `curious`, `sleepy`, auto-blink).
 4. **Audio Loopback (ReSpeaker Lite + Visaton FRS 5 X):** Check `arecord -l` / `aplay -l`, play a test tone (`speaker-test -t sine -f 440 -c 1`), and record a 5 s clip (`arecord -d 5 test.wav`).
 5. **Head Servo Bus (`Waveshare Adapter A` + `8-Port Hub` + `6× SCS0009`):** Verify IDs `1–6` respond at `1 Mbps`, zero all 6 horns before fitting rods, then sweep gentle poses while monitoring Buck 2 `6.0 V` rail.
 6. **Yaw Servo & Drag Check (`SCS0009` ID `7`):** Center ID `7` before bolting the trimmed POM horn to `FixedTurnHub`. Verify smooth `±60°` sweeps at `60°/s, 90°/s²` and verify bearing + cable drag stays low with zero cable pinch.

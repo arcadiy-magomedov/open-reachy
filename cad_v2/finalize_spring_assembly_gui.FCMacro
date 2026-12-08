@@ -1,0 +1,98 @@
+"""Finalize outputs/cad/spring-prototype/spring-latch-assembly.FCStd INSIDE FreeCAD GUI
+so ViewProviderGroundedJoint, ViewProviderJoint, GuiDocument.xml, colors, visibility,
+and camera are 100% valid and immediately visible when opened in FreeCAD GUI!"""
+import json
+from pathlib import Path
+import FreeCAD as App
+import FreeCADGui as Gui
+import Part
+from PySide import QtCore, QtGui
+
+ROOT = Path("/Users/magom001/Documents/projects/pi-bot")
+OUT = ROOT / "outputs/cad/spring-prototype"
+FCSTD = OUT / "spring-latch-assembly.FCStd"
+READY = OUT / "gui-finalize-ready.json"
+
+
+def run():
+    try:
+        # Read the exact B-Rep solids from the headlessly built document
+        src = App.openDocument(str(FCSTD))
+        base_sh = src.getObject("SpringCyl_Base").Shape.copy()
+        up_sh = src.getObject("SpringCyl_Upper").Shape.copy()
+        App.closeDocument(src.Name)
+
+        # Build a clean GUI-native FreeCAD 1.1.4 Assembly with proper ViewProviders & GuiDocument.xml!
+        doc = App.newDocument("CylindricalSpringLatchAssembly")
+        doc.Label = "Open Reachy Cylindrical Vertical-Spring Wedge-Latch Prototype (FreeCAD Assembly)"
+        asm = doc.addObject("Assembly::AssemblyObject", "Assembly")
+        import JointObject
+        jgrp = asm.newObject("Assembly::JointGroup", "Joints")
+
+        o_base = asm.newObject("Part::Feature", "SpringCyl_Base")
+        o_base.Shape = base_sh
+        o_up = asm.newObject("Part::Feature", "SpringCyl_Upper")
+        o_up.Shape = up_sh
+        doc.recompute()
+
+        # Assign real GUI ViewProviders to both joints so dragging & recomputing works cleanly in FreeCAD GUI!
+        gj = jgrp.newObject("App::FeaturePython", "Ground_Base")
+        JointObject.GroundedJoint(gj, o_base)
+        JointObject.ViewProviderGroundedJoint(gj.ViewObject)
+
+        sj = jgrp.newObject("App::FeaturePython", "VerticalSlide_Slider")
+        JointObject.Joint(sj, 3)  # 3 = Slider along +Z
+        JointObject.ViewProviderJoint(sj.ViewObject)
+        sj.Reference1 = (o_base, ["Edge1"])
+        sj.Reference2 = (o_up, ["Edge1"])
+        sj.Placement1 = App.Placement(App.Vector(0, 0, 16.0), App.Rotation())
+        sj.Placement2 = App.Placement(App.Vector(0, 0, 16.0), App.Rotation())
+        sj.EnableLengthMin = True
+        sj.EnableLengthMax = True
+        sj.LengthMin = 0.0
+        sj.LengthMax = 25.0
+
+        # Style parts cleanly & hide noisy Origin planes so opening the file shows the assembly front & center!
+        o_base.ViewObject.ShapeColor = (0.18, 0.54, 0.90)
+        o_up.ViewObject.ShapeColor = (0.93, 0.91, 0.87)
+        o_base.ViewObject.DisplayMode = "Shaded"
+        o_up.ViewObject.DisplayMode = "Shaded"
+        o_base.ViewObject.Visibility = True
+        o_up.ViewObject.Visibility = True
+        for o in doc.Objects:
+            if o.TypeId in ("App::Origin", "App::Line", "App::Plane", "App::Point"):
+                if hasattr(o, "ViewObject"):
+                    o.ViewObject.Visibility = False
+
+        doc.recompute()
+        rc = asm.solve()
+        assert rc == 0 and asm.isPartGrounded(o_base) and asm.isPartConnected(o_up), f"Solve failed: {rc}"
+
+        view = Gui.ActiveDocument.ActiveView
+        view.setAnimationEnabled(False)
+        view.viewIsometric()
+        view.fitAll()
+        QtGui.QApplication.processEvents()
+        doc.saveAs(str(FCSTD))
+
+        # PROOF CHECK: Close and RE-OPEN the saved FCStd directly in FreeCAD GUI & screenshot it!
+        App.closeDocument(doc.Name)
+        reopened = App.openDocument(str(FCSTD))
+        reopened.recompute()
+        rview = Gui.ActiveDocument.ActiveView
+        rview.setAnimationEnabled(False)
+        rview.viewIsometric()
+        rview.fitAll()
+        QtGui.QApplication.processEvents()
+        rview.saveImage(str(OUT / "_verify_fcstd_reopen.png"), 1000, 800, "White")
+
+        proxies = {o.Name: type(getattr(o.ViewObject, "Proxy", None)).__name__ for o in reopened.Objects if o.Name in ("Ground_Base", "VerticalSlide_Slider")}
+        READY.write_text(json.dumps({"status": "ok", "solve_rc": rc, "joint_view_proxies": proxies}, indent=2) + "\n")
+    except Exception as e:
+        import traceback
+        READY.write_text(json.dumps({"status": "error", "error": str(e), "trace": traceback.format_exc()}, indent=2) + "\n")
+    finally:
+        QtCore.QTimer.singleShot(500, QtGui.QApplication.quit)
+
+
+QtCore.QTimer.singleShot(700, run)

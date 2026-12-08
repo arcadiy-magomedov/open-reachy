@@ -412,10 +412,29 @@ def populate_electronics_and_hardware(doc, p):
     for tag, sy in (("L", -11.0), ("R", 11.0)):
         add_screw(f"Fast_ServoHubM25x8_{tag}", rot_m35.multVec(App.Vector(61.0, sy, 42.1)), (0, 0, -1), 2.5, 8.0, "ServoHubMount to BearingCarrierRiser")
 
-    # 2x HeadSeam underside M2.5x6 + 4x BodySeam M2.5x8
+    # 2x HeadSeam underside M2.5x6 + 4x BodySeam external radial M2.5x6 (with explicit DriverAccessAxis metadata!)
+    from cad_v2.profiles import eval_body_radius, make_smooth_head_solid
     seam_x = float(p.HeadSeamX)
+    head_outer = make_smooth_head_solid(hp, k, 0.0)
     for i, sy in enumerate((-46.0, 46.0), 1):
-        add_screw(f"Fast_HeadSeamM25x6_{i}", App.Vector(seam_x + 3.0, sy, 188.0 * k), (0, 0, 1), 2.5, 6.0, "HeadFront to HeadRear registration lip")
+        ray = Part.makeLine(App.Vector(seam_x + 3.0, sy, hz - 80.0), App.Vector(seam_x + 3.0, sy, hz))
+        hit = head_outer.common(ray)
+        zb = min(v.Point.z for v in hit.Vertexes) if hit.Vertexes else 188.0 * k
+        sc = add_screw(f"Fast_HeadSeamM25x6_{i}", App.Vector(seam_x + 3.0, sy, zb), (0, 0, 1), 2.5, 6.0, "HeadFront to HeadRear registration lip (underside external access)", exterior=True)
+        sc.addProperty("App::PropertyVector", "DriverAccessAxis", "Tooling").DriverAccessAxis = App.Vector(0, 0, -1)
+        sc.addProperty("App::PropertyVector", "ScrewHeadPoint", "Tooling").ScrewHeadPoint = App.Vector(seam_x + 3.0, sy, zb)
+
+    seam_z = float(p.BodySeamZ)
+    z_screw = seam_z + 3.8
+    bcoef = pdata["body_harmonic_coef"]
+    for i, ang in enumerate((30.0, 150.0, 210.0, 330.0), 1):
+        a = math.radians(ang)
+        ca, sa = math.cos(a), math.sin(a)
+        r_out = eval_body_radius(z_screw / k, a, bcoef) * k
+        head_pt = App.Vector(r_out * ca, r_out * sa, z_screw)
+        sc = add_screw(f"Fast_BodySeamM25x6_{i}", head_pt, (-ca, -sa, 0.0), 2.5, 6.0, "BodyUpper to BodyLower registration lip (external radial access)", exterior=True)
+        sc.addProperty("App::PropertyVector", "DriverAccessAxis", "Tooling").DriverAccessAxis = App.Vector(ca, sa, 0.0)
+        sc.addProperty("App::PropertyVector", "ScrewHeadPoint", "Tooling").ScrewHeadPoint = head_pt
 
     return {"electronics_count": len(bom_items), "fastener_count": len(fasteners),
             "electronics": bom_items, "fasteners": fasteners}

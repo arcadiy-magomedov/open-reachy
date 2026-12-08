@@ -40,3 +40,16 @@ def test_cad_hardware_mount_alignment_gate():
 def test_cad_validation_report_all_passed():
     report = json.loads(VAL_REPORT.read_text())
     assert report["all_passed"] is True, f"CAD validation report has failures: {report}"
+
+
+def test_cad_assembly_insertion_and_screwdriver_access_gate():
+    res = subprocess.run(
+        [sys.executable, str(ROOT / "scripts/run_freecad.py"), str(ROOT / "cad_v2/check_assembly_and_tooling.py")],
+        cwd=str(ROOT),
+        capture_output=True,
+        text=True,
+    )
+    assert res.returncode == 0, f"Assembly/tooling audit failed:\n{res.stdout}\n{res.stderr}"
+    audit = json.loads((ROOT / "outputs/cad/assembly-tooling-audit.json").read_text())
+    assert audit["all_passed"] is True, f"Failed assembly/tooling checks: {audit['failed_checks']}"
+

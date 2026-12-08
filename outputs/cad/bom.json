@@ -19,18 +19,18 @@
     {
       "name": "ParametricBodyLower",
       "material": "PETG",
-      "volume_cm3": 152.14,
+      "volume_cm3": 156.88,
       "size_xyz_mm": [
         184.88,
         187.38,
-        74.3
+        76.2
       ],
       "fits_core_one_plus": true
     },
     {
       "name": "ParametricBodyUpper",
       "material": "PLA/PETG",
-      "volume_cm3": 154.76,
+      "volume_cm3": 152.71,
       "size_xyz_mm": [
         230.59,
         230.49,
@@ -52,7 +52,7 @@
     {
       "name": "ParametricHeadFront",
       "material": "PLA/PETG",
-      "volume_cm3": 62.27,
+      "volume_cm3": 62.25,
       "size_xyz_mm": [
         40.72,
         182.11,
@@ -96,11 +96,11 @@
     {
       "name": "MatrixLeftCassette",
       "material": "PETG",
-      "volume_cm3": 5.74,
+      "volume_cm3": 5.62,
       "size_xyz_mm": [
         6.2,
-        56.8,
-        56.8
+        56.4,
+        56.4
       ],
       "fits_core_one_plus": true
     },
@@ -140,11 +140,11 @@
     {
       "name": "MatrixRightCassette",
       "material": "PETG",
-      "volume_cm3": 3.44,
+      "volume_cm3": 3.37,
       "size_xyz_mm": [
         6.2,
-        44.8,
-        44.8
+        44.4,
+        44.4
       ],
       "fits_core_one_plus": true
     },
@@ -358,9 +358,9 @@
       "fits_core_one_plus": true
     }
   ],
-  "total_print_volume_cm3": 823.1,
+  "total_print_volume_cm3": 825.6,
   "electronics_count": 30,
-  "fastener_count": 62,
+  "fastener_count": 66,
   "electronics": [
     {
       "name": "HW_RaspberryPi4",
@@ -1357,21 +1357,61 @@
     {
       "name": "Fast_HeadSeamM25x6_1",
       "size": "M2.5x6",
-      "purpose": "HeadFront to HeadRear registration lip",
+      "purpose": "HeadFront to HeadRear registration lip (underside external access)",
       "seat_mm": [
         24.0,
         -46.0,
-        225.6
+        219.15
       ]
     },
     {
       "name": "Fast_HeadSeamM25x6_2",
       "size": "M2.5x6",
-      "purpose": "HeadFront to HeadRear registration lip",
+      "purpose": "HeadFront to HeadRear registration lip (underside external access)",
       "seat_mm": [
         24.0,
         46.0,
-        225.6
+        219.15
+      ]
+    },
+    {
+      "name": "Fast_BodySeamM25x6_1",
+      "size": "M2.5x6",
+      "purpose": "BodyUpper to BodyLower registration lip (external radial access)",
+      "seat_mm": [
+        83.06,
+        47.96,
+        83.6
+      ]
+    },
+    {
+      "name": "Fast_BodySeamM25x6_2",
+      "size": "M2.5x6",
+      "purpose": "BodyUpper to BodyLower registration lip (external radial access)",
+      "seat_mm": [
+        -83.32,
+        48.1,
+        83.6
+      ]
+    },
+    {
+      "name": "Fast_BodySeamM25x6_3",
+      "size": "M2.5x6",
+      "purpose": "BodyUpper to BodyLower registration lip (external radial access)",
+      "seat_mm": [
+        -83.32,
+        -48.1,
+        83.6
+      ]
+    },
+    {
+      "name": "Fast_BodySeamM25x6_4",
+      "size": "M2.5x6",
+      "purpose": "BodyUpper to BodyLower registration lip (external radial access)",
+      "seat_mm": [
+        83.06,
+        -47.96,
+        83.6
       ]
     }
   ]

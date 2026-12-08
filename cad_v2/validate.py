@@ -286,11 +286,9 @@ def run_validation():
         b2 = tight_bb(s_b, m2 if o2.Name not in heavy_step_envelopes else None)
         if not bb_overlap(b1, b2):
             return 0.0
-        if o1.Name in nurbs_shells and o2.Name in nurbs_shells:
-            return 0.0
         if o1.Name not in nurbs_shells and o2.Name not in nurbs_shells:
             return overlap_vol(s_a, s_b)
-        # NURBS shell vs analytic solid: fast distance screen first
+        # NEVER skip NURBS-to-NURBS shell pairs (BodyLower<->BodyUpper, HeadRear<->HeadFront must be checked!)
         if s_a.distToShape(s_b)[0] > 1e-2:
             return 0.0
         return overlap_vol(s_a, s_b)

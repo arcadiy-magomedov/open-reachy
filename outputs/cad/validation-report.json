@@ -13,7 +13,7 @@
       "pass": true,
       "step_solids": 32,
       "expected_solids": 32,
-      "relative_volume_error": 4.0873203078591954e-05
+      "relative_volume_error": 5.416392464649043e-06
     },
     "zero_outer_protrusions": {
       "pass": true,
@@ -108,8 +108,8 @@
       "pass": true,
       "test_edit": "ShellWall 2.4->3.0 mm, ExteriorScale 1.20->1.24",
       "BodyUpper_vol_mm3": [
-        154761.0,
-        200749.0
+        152707.0,
+        199510.0
       ],
       "HeadRear_vol_mm3": [
         122881.0,

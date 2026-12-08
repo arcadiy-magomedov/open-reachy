@@ -194,12 +194,12 @@
 ### Step 7 — Upper Body Shell Closure & Head Harness Routing
 ![Step 07 — Upper Body Shell Closure](images/step07_body_upper.png)
 
-**Parts:** `ParametricBodyUpper`, `4× M2.5×8` seam screws.
+**Parts:** `ParametricBodyUpper`, `4× M2.5×6` countersunk radial seam screws.
 
 1. Route **just 2 lightweight harnesses** upward through the central Tricap opening before closing the shell:
    - **`30 cm` 15-pin CSI camera ribbon** (from Pi 4 CSI port)
-   - **4-wire thin `28 AWG` silicone I2C harness** (`3.3 V, GND, SDA, SCL` from Pi 4 GPIO pins `1, 6, 3, 5` for both Adafruit 959 eyes!)
-2. Align `ParametricBodyUpper`'s front speaker grille (`+X`) and rear cooling vents (`+120°`), seat flush onto `ParametricBodyLower`'s interlocking lip, and tighten the 4 seam screws.
+   - **4-wire thin `28 AWG` silicone I2C harness** (`3.3 V, GND, SDA, SCL` from Pi 4 GPIO pins `1, 6, 3, 5` for both Adafruit 959 eyes + GY-521 IMU!)
+2. Align `ParametricBodyUpper`'s front speaker grille (`+X`) and rear cooling vents (`+120°`), slide its unobstructed hollow lower rim straight down over `ParametricBodyLower`'s `+7 mm` step-lip (`0.35 mm` FDM slip clearance), and drive the **4 external radial `M2.5×6` countersunk screws** cleanly from the outside (`30°, 150°, 210°, 330°`).
 
 ---
 

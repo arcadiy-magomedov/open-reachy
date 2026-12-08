@@ -1,0 +1,128 @@
+{
+  "mini_scale_factor": 0.5,
+  "mini_wall_mm": 1.8,
+  "mini_lip_clearance_mm": 0.35,
+  "mini_total_volume_cm3": 117.1,
+  "fullscale_seam_coupon_volume_cm3": 42.6,
+  "all_joints_passed": true,
+  "parts": [
+    {
+      "name": "Mini_Foot",
+      "volume_cm3": 18.86,
+      "size_xyz_mm": [
+        73.8,
+        75.6,
+        13.5
+      ]
+    },
+    {
+      "name": "Mini_BodyLower",
+      "volume_cm3": 27.89,
+      "size_xyz_mm": [
+        92.3,
+        93.6,
+        37.7
+      ]
+    },
+    {
+      "name": "Mini_BodyUpper",
+      "volume_cm3": 28.88,
+      "size_xyz_mm": [
+        92.5,
+        93.7,
+        65.8
+      ]
+    },
+    {
+      "name": "Mini_HeadRear",
+      "volume_cm3": 22.8,
+      "size_xyz_mm": [
+        44.7,
+        90.8,
+        57.5
+      ]
+    },
+    {
+      "name": "Mini_HeadFront",
+      "volume_cm3": 9.91,
+      "size_xyz_mm": [
+        14.0,
+        90.5,
+        57.2
+      ]
+    },
+    {
+      "name": "Mini_Glasses",
+      "volume_cm3": 1.5,
+      "size_xyz_mm": [
+        3.4,
+        65.5,
+        29.5
+      ]
+    },
+    {
+      "name": "Mini_NeckStub",
+      "volume_cm3": 7.3,
+      "size_xyz_mm": [
+        26.0,
+        52.0,
+        22.8
+      ]
+    },
+    {
+      "name": "FullScale_BodySeam_TestRing_Lower",
+      "volume_cm3": 26.45,
+      "size_xyz_mm": [
+        184.5,
+        187.2,
+        15.0
+      ]
+    },
+    {
+      "name": "FullScale_BodySeam_TestRing_Upper",
+      "volume_cm3": 16.12,
+      "size_xyz_mm": [
+        184.9,
+        187.3,
+        11.8
+      ]
+    }
+  ],
+  "joint_checks": [
+    {
+      "base": "Mini_Foot",
+      "inserted": "Mini_BodyLower",
+      "static_mm3": 0.0,
+      "max_slide_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "base": "Mini_BodyLower",
+      "inserted": "Mini_BodyUpper",
+      "static_mm3": 0.0,
+      "max_slide_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "base": "Mini_HeadRear",
+      "inserted": "Mini_HeadFront",
+      "static_mm3": 0.0,
+      "max_slide_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "base": "Mini_HeadFront",
+      "inserted": "Mini_Glasses",
+      "static_mm3": 0.0,
+      "max_slide_mm3": 0.0,
+      "pass": true
+    },
+    {
+      "base": "Mini_NeckStub",
+      "inserted": "Mini_HeadRear",
+      "static_mm3": 0.0,
+      "max_slide_mm3": 0.0,
+      "pass": true
+    }
+  ]
+}

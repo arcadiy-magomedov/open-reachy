@@ -1,0 +1,246 @@
+{
+  "all_passed": true,
+  "failed_checks": [],
+  "assembly_joints": [
+    {
+      "base": "ParametricBodyLower",
+      "inserted": "ParametricBodyUpper",
+      "slide_dir": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "static_overlap_mm3": 0.0,
+      "max_insertion_overlap_mm3": 0.0,
+      "worst_slide_mm": 0.0,
+      "pass": true
+    },
+    {
+      "base": "ParametricHeadRear",
+      "inserted": "ParametricHeadFront",
+      "slide_dir": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "static_overlap_mm3": 0.0,
+      "max_insertion_overlap_mm3": 0.0,
+      "worst_slide_mm": 0.0,
+      "pass": true
+    },
+    {
+      "base": "ParametricFoot",
+      "inserted": "ParametricBodyLower",
+      "slide_dir": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "static_overlap_mm3": 0.0,
+      "max_insertion_overlap_mm3": 0.0,
+      "worst_slide_mm": 0.0,
+      "pass": true
+    },
+    {
+      "base": "ParametricHeadFront",
+      "inserted": "ParametricGlasses",
+      "slide_dir": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "static_overlap_mm3": 0.0,
+      "max_insertion_overlap_mm3": 0.0,
+      "worst_slide_mm": 0.0,
+      "pass": true
+    },
+    {
+      "base": "NativeNeckCarrier",
+      "inserted": "ParametricHeadRear",
+      "slide_dir": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "static_overlap_mm3": 0.0,
+      "max_insertion_overlap_mm3": 0.0,
+      "worst_slide_mm": 0.0,
+      "pass": true
+    },
+    {
+      "base": "NativeNeckCarrier",
+      "inserted": "HeadIMUMount",
+      "slide_dir": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "static_overlap_mm3": 0.0,
+      "max_insertion_overlap_mm3": 0.0,
+      "worst_slide_mm": 0.0,
+      "pass": true
+    },
+    {
+      "base": "ParametricHeadRear",
+      "inserted": "HeadIMUMount",
+      "slide_dir": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "static_overlap_mm3": 0.0,
+      "max_insertion_overlap_mm3": 0.0,
+      "worst_slide_mm": 0.0,
+      "pass": true
+    },
+    {
+      "base": "ParametricHeadFront",
+      "inserted": "MatrixLeftCassette",
+      "slide_dir": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "static_overlap_mm3": 0.0,
+      "max_insertion_overlap_mm3": 0.0,
+      "worst_slide_mm": 0.0,
+      "pass": true
+    },
+    {
+      "base": "ParametricHeadFront",
+      "inserted": "MatrixRightCassette",
+      "slide_dir": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "static_overlap_mm3": 0.0,
+      "max_insertion_overlap_mm3": 0.0,
+      "worst_slide_mm": 0.0,
+      "pass": true
+    },
+    {
+      "base": "MatrixLeftCassette",
+      "inserted": "MatrixLeftBackRetainer",
+      "slide_dir": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "static_overlap_mm3": 0.0,
+      "max_insertion_overlap_mm3": 0.0,
+      "worst_slide_mm": 0.0,
+      "pass": true
+    },
+    {
+      "base": "MatrixRightCassette",
+      "inserted": "MatrixRightBackRetainer",
+      "slide_dir": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "static_overlap_mm3": 0.0,
+      "max_insertion_overlap_mm3": 0.0,
+      "worst_slide_mm": 0.0,
+      "pass": true
+    },
+    {
+      "base": "ParametricHeadFront",
+      "inserted": "CameraBackRetainer",
+      "slide_dir": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "static_overlap_mm3": 0.0,
+      "max_insertion_overlap_mm3": 0.0,
+      "worst_slide_mm": 0.0,
+      "pass": true
+    },
+    {
+      "base": "ParametricBodyLower",
+      "inserted": "BearingCarrierRiser",
+      "slide_dir": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "static_overlap_mm3": 0.0,
+      "max_insertion_overlap_mm3": 0.0,
+      "worst_slide_mm": 0.0,
+      "pass": true
+    },
+    {
+      "base": "BearingCarrierRiser",
+      "inserted": "NativeMainplate",
+      "slide_dir": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "static_overlap_mm3": 0.0,
+      "max_insertion_overlap_mm3": 0.0,
+      "worst_slide_mm": 0.0,
+      "pass": true
+    },
+    {
+      "base": "NativeMainplate",
+      "inserted": "NativeTricap",
+      "slide_dir": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "static_overlap_mm3": 0.0,
+      "max_insertion_overlap_mm3": 0.0,
+      "worst_slide_mm": 0.0,
+      "pass": true
+    },
+    {
+      "base": "NativeTricap",
+      "inserted": "NativeSpeakerCradle",
+      "slide_dir": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "static_overlap_mm3": 0.0,
+      "max_insertion_overlap_mm3": 0.0,
+      "worst_slide_mm": 0.0,
+      "pass": true
+    }
+  ],
+  "seam_screwdriver_access": [
+    {
+      "screw": "Fast_HeadSeamM25x6_1",
+      "pass": true,
+      "blocked_by": []
+    },
+    {
+      "screw": "Fast_HeadSeamM25x6_2",
+      "pass": true,
+      "blocked_by": []
+    },
+    {
+      "screw": "Fast_BodySeamM25x6_1",
+      "pass": true,
+      "blocked_by": []
+    },
+    {
+      "screw": "Fast_BodySeamM25x6_2",
+      "pass": true,
+      "blocked_by": []
+    },
+    {
+      "screw": "Fast_BodySeamM25x6_3",
+      "pass": true,
+      "blocked_by": []
+    },
+    {
+      "screw": "Fast_BodySeamM25x6_4",
+      "pass": true,
+      "blocked_by": []
+    }
+  ]
+}

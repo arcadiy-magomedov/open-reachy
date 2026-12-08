@@ -211,25 +211,31 @@ class ParametricBodyLower:
             shape = shape.cut(Part.makeCylinder(1.4, 9.0, pt - App.Vector(0, 0, 1.0)))
             shape = shape.cut(hex_prism(pt - App.Vector(0, 0, 0.1), App.Vector(0, 0, 1), 5.2, 2.8))
 
-        # Interlocking upper registration step-lip (protrudes +5mm into BodyUpper inner bore — hollow ring, ZERO diaphragm!)
-        lip_outer = make_smooth_body_solid(bcoef, k, wall + seam_clr, z_min_ref=60.0, z_max_ref=75.0, n_z=8)
-        lip_inner = make_smooth_body_solid(bcoef, k, wall + seam_clr + 2.0, z_min_ref=58.0, z_max_ref=77.0, n_z=8)
-        lip_root = make_smooth_body_solid(bcoef, k, wall * 0.6, z_min_ref=60.0, z_max_ref=75.0, n_z=8).cut(lip_inner).common(
+        # Interlocking upper registration step-lip (+7mm into BodyUpper with generous 0.35mm FDM slip clearance!)
+        lip_clr = seam_clr + 0.15  # 0.35mm total radial slip clearance for effortless FDM slide-on!
+        lip_outer = make_smooth_body_solid(bcoef, k, wall + lip_clr, z_min_ref=60.0, z_max_ref=78.0, n_z=10)
+        lip_inner = make_smooth_body_solid(bcoef, k, wall + lip_clr + 2.6, z_min_ref=58.0, z_max_ref=80.0, n_z=10)
+        lip_root = make_smooth_body_solid(bcoef, k, wall * 0.6, z_min_ref=60.0, z_max_ref=78.0, n_z=10).cut(lip_inner).common(
             Part.makeBox(300.0, 300.0, 2.5, App.Vector(-150.0, -150.0, seam_z - 2.5))
         )
-        lip_clip = Part.makeBox(300.0, 300.0, 7.5, App.Vector(-150.0, -150.0, seam_z - 2.5))
+        lip_clip = Part.makeBox(300.0, 300.0, 9.5, App.Vector(-150.0, -150.0, seam_z - 2.5))
         lip = lip_outer.cut(lip_inner).common(lip_clip).fuse(lip_root)
         shape = shape.fuse(lip)
 
-        # 4 internal seam-fastener bosses at 30, 150, 210, 330 deg (clear of Pi4 & motor bays!)
+        # 4 EXTERNAL-ACCESS radial M2.5x6 seam screw bosses strictly INSIDE the step-lip (30, 150, 210, 330 deg, Z=seam_z+3.8)!
+        # Zero obstruction to vertical slide-on of BodyUpper + 100% straight radial screwdriver access from outside!
+        z_screw = seam_z + 3.8
         for ang in (30.0, 150.0, 210.0, 330.0):
             a = math.radians(ang)
-            r_in = eval_body_radius(seam_z / k, a, bcoef) * k - wall - 4.0
-            pt = App.Vector(r_in * math.cos(a), r_in * math.sin(a), seam_z - 8.0)
-            boss = Part.makeCylinder(4.5, 8.0, pt).common(safe_env)
-            shape = shape.fuse(boss)
-            shape = shape.cut(Part.makeCylinder(1.4, 12.0, pt - App.Vector(0, 0, 1.0)))
-            shape = shape.cut(hex_prism(pt - App.Vector(0, 0, 0.1), App.Vector(0, 0, 1), 5.2, 2.5))
+            ca, sa = math.cos(a), math.sin(a)
+            r_out = eval_body_radius(z_screw / k, a, bcoef) * k
+            r_lip_out = r_out - wall - lip_clr
+            # Internal thickening pad strictly inside lip_outer (R = r_lip_out - 5.5 .. r_lip_out - 0.1) for 5.4mm M2.5 thread depth
+            pad = Part.makeCylinder(4.0, 5.4, App.Vector((r_lip_out - 5.5) * ca, (r_lip_out - 5.5) * sa, z_screw), App.Vector(ca, sa, 0.0))
+            pad = pad.common(lip_outer).common(Part.makeBox(300.0, 300.0, 9.5, App.Vector(-150.0, -150.0, seam_z - 2.5)))
+            shape = shape.fuse(pad)
+            # Radial M2.5 pilot bore (Ø2.2 mm) entering from outside straight into pad!
+            shape = shape.cut(Part.makeCylinder(1.1, 14.0, App.Vector((r_lip_out - 7.0) * ca, (r_lip_out - 7.0) * sa, z_screw), App.Vector(ca, sa, 0.0)))
 
         obj.Shape = _ensure_solid(shape.removeSplitter(), "ParametricBodyLower")
 
@@ -239,8 +245,8 @@ class ParametricBodyLower:
 
 class ParametricBodyUpper:
     """Smooth upper rotating white torso shell with iconic Reachy Mini saddle opening,
-    matching interlocking seam lip + 4 screw seats, front Visaton speaker acoustic grille,
-    and rear-side Pi 4 cooling ventilation slots — ZERO outer boss protrusions!"""
+    unobstructed smooth slide-on lower rim with 4 external-entry radial countersunk M2.5x6
+    screw holes, front Visaton speaker grille, and rear-side Pi 4 cooling vents."""
 
     def __init__(self, obj):
         obj.addProperty("App::PropertyLink", "Params", "Master")
@@ -258,20 +264,23 @@ class ParametricBodyUpper:
 
         outer = make_smooth_body_solid(bcoef, k, 0.0, z_min_ref=60.0, z_max_ref=188.0, n_z=20)
         inner = make_smooth_body_solid(bcoef, k, wall, z_min_ref=58.5, z_max_ref=189.5, n_z=20)
-        safe_env = make_smooth_body_solid(bcoef, k, wall * 0.55, z_min_ref=60.0, z_max_ref=188.0, n_z=20)
         saddle = make_saddle_cut_solid(rcoef, k)
 
+        # Clean unobstructed hollow rim sliding freely over ParametricBodyLower's +7mm step-lip!
         clip = Part.makeBox(300.0, 300.0, 260.0, App.Vector(-150.0, -150.0, seam_z + seam_clr))
         shape = outer.cut(inner).cut(saddle).common(clip)
 
-        # 4 matching internal seam-fastener bosses at 30, 150, 210, 330 deg
+        # 4 EXTERNAL-ACCESS radial M2.5 clearance bores + flush countersinks (30, 150, 210, 330 deg, Z=seam_z+3.8)!
+        z_screw = seam_z + 3.8
         for ang in (30.0, 150.0, 210.0, 330.0):
             a = math.radians(ang)
-            r_in = eval_body_radius(seam_z / k, a, bcoef) * k - wall - 4.0
-            pt = App.Vector(r_in * math.cos(a), r_in * math.sin(a), seam_z + seam_clr)
-            boss = Part.makeCylinder(4.5, 8.0, pt).common(safe_env)
-            shape = shape.fuse(boss)
-            shape = shape.cut(Part.makeCylinder(1.2, 8.0, pt - App.Vector(0, 0, 1.0)))
+            ca, sa = math.cos(a), math.sin(a)
+            r_out = eval_body_radius(z_screw / k, a, bcoef) * k
+            # Ø2.8 mm M2.5 clearance bore through outer shell wall
+            shape = shape.cut(Part.makeCylinder(1.4, 12.0, App.Vector((r_out - 6.0) * ca, (r_out - 6.0) * sa, z_screw), App.Vector(ca, sa, 0.0)))
+            # Flush 90-deg countersunk seat on outer face (Ø5.0 -> Ø2.8 mm over 1.2 mm depth)
+            csk = Part.makeCone(1.4, 2.6, 1.3, App.Vector((r_out - 1.2) * ca, (r_out - 1.2) * sa, z_screw), App.Vector(ca, sa, 0.0))
+            shape = shape.cut(csk)
 
         # Front Visaton FRS 5 X speaker acoustic grille (aligned parametrically with SpeakerCradle)
         z_spk = 65.1 + float(p.MechanismDZ) + float(p.FitClearance) + 3.2 + 38.0
@@ -418,13 +427,14 @@ class ParametricHeadShell:
             for sy in (-14.0, 14.0):
                 shape = shape.cut(Part.makeCylinder(0.95, 10.0, App.Vector(x_cam - 2.0, sy, cam_z), App.Vector(1, 0, 0)))
 
-            # 2 clean underside M2.5 clearance bores into registration lip (away from seam edge -> 100% valid!)
+            # 2 clean underside M2.5 clearance bores + flush countersinks into registration lip (100% external screwdriver access!)
             for sy in (-46.0, 46.0):
                 ray = Part.makeLine(App.Vector(seam_x + 3.0, sy, hz - 80.0), App.Vector(seam_x + 3.0, sy, hz))
                 hit = outer.common(ray)
                 if hit.Vertexes:
                     zb = min(v.Point.z for v in hit.Vertexes)
                     shape = shape.cut(Part.makeCylinder(1.4, 8.0, App.Vector(seam_x + 3.0, sy, zb - 1.0)))
+                    shape = shape.cut(Part.makeCone(2.6, 1.4, 1.3, App.Vector(seam_x + 3.0, sy, zb - 0.1)))
 
         obj.Shape = _ensure_solid(shape.removeSplitter(), f"Parametric{obj.ShellKind}")
 
@@ -543,9 +553,18 @@ class MatrixCassette:
 
         if not obj.IsBack:
             # Flange sits cleanly BEHIND HeadFront backing ring (X = x_front-10.6 .. x_front-8.2 -> ZERO overlap!)
+            # Clipped cleanly against head inner cavity, camera guide pocket & backing ring bore -> 0.00 mm3 overlap!
             x_flange = x_front - 10.6
-            flange = Part.makeCylinder(r_e + 4.4, 2.4, App.Vector(x_flange, y_e, hz), App.Vector(1, 0, 0))
+            inner_cav = make_smooth_head_solid(hp, k, float(p.ShellWall) + 0.35)
+            cam_z = float(p.RefCameraZ) * k
+            cam_keep = Part.makeBox(20.0, 31.6, 28.0, App.Vector(x_flange - 5.0, -15.8, cam_z + 2.54 - 14.0))
+            flange = Part.makeCylinder(r_e + 4.2, 2.4, App.Vector(x_flange, y_e, hz), App.Vector(1, 0, 0)).common(inner_cav).cut(cam_keep)
             box = Part.makeBox(x_mat_front - x_mat_back, ms + 4.8, ms + 4.8, App.Vector(x_mat_back, y_e - (ms + 4.8) / 2.0, hz - (ms + 4.8) / 2.0))
+            # Keep box strictly inside eye aperture bore (r_e - 0.15) in front of the backing ring plane (X > x_front - 8.15)
+            front_keep = Part.makeBox(20.0, 100.0, 100.0, App.Vector(x_front - 8.15, y_e - 50.0, hz - 50.0)).cut(
+                Part.makeCylinder(r_e - 0.15, 24.0, App.Vector(x_front - 10.0, y_e, hz), App.Vector(1, 0, 0))
+            )
+            box = box.cut(front_keep)
             sh = flange.fuse(box)
             # Clear matrix pocket + front viewing aperture + rear relief behind x_mat_back for 20x28 I2C backpack!
             sh = sh.cut(Part.makeBox(md + 2.0, ms + 2 * clr, ms + 2 * clr, App.Vector(x_mat_back - 2.0, y_e - (ms + 2 * clr) / 2.0, hz - (ms + 2 * clr) / 2.0)))

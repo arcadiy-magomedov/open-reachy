@@ -1,7 +1,7 @@
-"""Render 3 crisp inspection views of the Dual Self-Tightening Wedge-Latch Prototype:
-1. Closed & Wedge-Clamped Assembly (rear-3/4 showing flush thumb pad)
-2. Cross-Section right through the 22-deg Wedge Chamfer (showing downward Z clamping preload!)
-3. Base Detail (both opposite 25.5 mm horizontal-flexing wedge springs + breakaway posts)"""
+"""Render 3 crisp inspection views of the Cylindrical Vertical-Spring Wedge-Latch Prototype:
+1. Closed & Clamped Cylindrical Assembly (3/4 view showing vertical spring bay & flush thumb pad)
+2. Y=0 Cross-Section right through BOTH opposite vertical springs & 30-deg downward chamfers!
+3. Base Cylinder alone showing BOTH 20 mm vertical cantilever springs (100% support-free!)"""
 import json
 from pathlib import Path
 import FreeCAD as App
@@ -29,19 +29,19 @@ def load_font(size):
 
 def run():
     try:
-        doc = App.newDocument("WedgePreview")
+        doc = App.newDocument("CylSpringPreview")
         o_base = doc.addObject("Mesh::Feature", "Base")
-        o_base.Mesh = Mesh.Mesh(str(STL_DIR / "SpringLatch_Base.stl"))
-        o_lid = doc.addObject("Mesh::Feature", "Lid")
-        o_lid.Mesh = Mesh.Mesh(str(STL_DIR / "SpringLatch_Lid.stl"))
+        o_base.Mesh = Mesh.Mesh(str(STL_DIR / "SpringCyl_Base.stl"))
+        o_up = doc.addObject("Mesh::Feature", "Upper")
+        o_up.Mesh = Mesh.Mesh(str(STL_DIR / "SpringCyl_Upper.stl"))
         s_base = doc.addObject("Mesh::Feature", "SecBase")
         s_base.Mesh = Mesh.Mesh(str(OUT / "_Section_Base.stl"))
-        s_lid = doc.addObject("Mesh::Feature", "SecLid")
-        s_lid.Mesh = Mesh.Mesh(str(OUT / "_Section_Lid.stl"))
+        s_up = doc.addObject("Mesh::Feature", "SecUpper")
+        s_up.Mesh = Mesh.Mesh(str(OUT / "_Section_Upper.stl"))
         doc.recompute()
 
         for o, col in ((o_base, (0.18, 0.54, 0.90)), (s_base, (0.18, 0.54, 0.90)),
-                       (o_lid, (0.93, 0.91, 0.87)), (s_lid, (0.93, 0.91, 0.87))):
+                       (o_up, (0.93, 0.91, 0.87)), (s_up, (0.93, 0.91, 0.87))):
             o.ViewObject.ShapeColor = col
             o.ViewObject.DisplayMode = "Shaded"
 
@@ -49,33 +49,33 @@ def run():
         view.setAnimationEnabled(False)
         cam = view.getCameraNode()
 
-        # View 1: Closed & Clamped (3/4 view showing flush wedge-latch thumb pad!)
+        # View 1: Closed & Clamped Cylinder (facing +X vertical spring latch!)
         s_base.ViewObject.Visibility = False
-        s_lid.ViewObject.Visibility = False
+        s_up.ViewObject.Visibility = False
         view.viewIsometric()
-        cam.orientation.setValue(cam.orientation.getValue() * coin.SbRotation(coin.SbVec3f(0, 0, 1), 3.45))
+        cam.orientation.setValue(cam.orientation.getValue() * coin.SbRotation(coin.SbVec3f(0, 0, 1), -0.45))
         view.fitAll()
         QtGui.QApplication.processEvents()
         p1 = OUT / "_v1.png"
         view.saveImage(str(p1), 1000, 800, "White")
 
-        # View 2: Cross-Section right through the 22-deg Wedge Chamfer contact!
+        # View 2: Y=0 Cross-Section slicing straight through BOTH opposite vertical springs & 30-deg downward chamfers!
         o_base.ViewObject.Visibility = False
-        o_lid.ViewObject.Visibility = False
+        o_up.ViewObject.Visibility = False
         s_base.ViewObject.Visibility = True
-        s_lid.ViewObject.Visibility = True
-        view.viewRear()   # Looking straight at the Y=+8.25 mm cut plane!
+        s_up.ViewObject.Visibility = True
+        view.viewFront()
         view.fitAll()
         QtGui.QApplication.processEvents()
         p2 = OUT / "_v2.png"
         view.saveImage(str(p2), 1000, 800, "White")
 
-        # View 3: Base alone (showing BOTH opposite horizontal-flexing wedge springs!)
+        # View 3: Base cylinder alone showing BOTH vertical springs & step-lip (100% support-free!)
         s_base.ViewObject.Visibility = False
-        s_lid.ViewObject.Visibility = False
+        s_up.ViewObject.Visibility = False
         o_base.ViewObject.Visibility = True
         view.viewIsometric()
-        cam.orientation.setValue(cam.orientation.getValue() * coin.SbRotation(coin.SbVec3f(0, 0, 1), 3.25))
+        cam.orientation.setValue(cam.orientation.getValue() * coin.SbRotation(coin.SbVec3f(0, 0, 1), -0.35))
         view.fitAll()
         QtGui.QApplication.processEvents()
         p3 = OUT / "_v3.png"
@@ -84,17 +84,17 @@ def run():
         imgs = [Image.open(p) for p in (p1, p2, p3)]
         sheet = Image.new("RGB", (3000, 880), (255, 255, 255))
         draw = ImageDraw.Draw(sheet)
-        fnt = load_font(26)
+        fnt = load_font(25)
         titles = [
-            "1. Closed & Wedge-Clamped (Two-Finger Pinch Release)",
-            "2. Cross-Section: 22-deg Wedge Chamfer Pulling Parts Together!",
-            "3. Base Detail (2 Opposite 25.5 mm Horizontal Wedge Springs)",
+            "1. Closed Ø60 mm Cylinder (Two-Finger Pinch Release)",
+            "2. Y=0 Cross-Section: BOTH 20 mm Vertical Springs + 30-deg Downward Chamfers",
+            "3. Base Cylinder Alone (2 Opposite Vertical Springs, 100% Support-Free)",
         ]
         for i, (im, title) in enumerate(zip(imgs, titles)):
             sheet.paste(im, (i * 1000, 80))
-            draw.text((i * 1000 + 24, 26), title, fill=(15, 23, 42), font=fnt)
+            draw.text((i * 1000 + 22, 26), title, fill=(15, 23, 42), font=fnt)
         sheet.save(OUT / "spring-prototype-preview.png")
-        for p in (p1, p2, p3, OUT / "_Section_Base.stl", OUT / "_Section_Lid.stl"):
+        for p in (p1, p2, p3, OUT / "_Section_Base.stl", OUT / "_Section_Upper.stl"):
             p.unlink(missing_ok=True)
         READY.write_text(json.dumps({"status": "ok"}) + "\n")
     except Exception as e:

@@ -1,29 +1,28 @@
 {
   "assembly_workbench": "FreeCAD 1.1.4 Native Assembly::AssemblyObject",
-  "joint_type": "Slider (+Z, 0..20 mm)",
-  "latch_design": "2 opposite horizontal-flexing 22-deg self-tightening wedge springs (0.45 mm preload)",
+  "geometry": "Cylindrical \u00d860 mm (matches curved torso seam)",
+  "spring_orientation": "Vertical cantilever perpendicular to seam (+Z, 20 mm beam, 1.6 mm thick, support-free)",
+  "wedge_chamfer": "30-deg downward-facing toward Base (0.65 mm radial preload -> ~1.7 N downward Z clamp)",
   "solver_rc": 0,
-  "base_grounded": true,
-  "lid_connected_slider": true,
-  "total_volume_cm3": 10.4,
-  "estimated_filament_g": 12.9,
+  "total_volume_cm3": 16.52,
+  "estimated_filament_g": 20.5,
   "parts": [
     {
-      "name": "SpringLatch_Base",
-      "volume_cm3": 6.45,
+      "name": "SpringCyl_Base",
+      "volume_cm3": 10.46,
       "size_xyz_mm": [
-        54.0,
-        42.0,
-        13.0
+        60.0,
+        60.0,
+        24.0
       ]
     },
     {
-      "name": "SpringLatch_Lid",
-      "volume_cm3": 3.95,
+      "name": "SpringCyl_Upper",
+      "volume_cm3": 6.06,
       "size_xyz_mm": [
-        54.0,
-        42.0,
-        9.0
+        60.0,
+        60.0,
+        14.0
       ]
     }
   ],
@@ -31,27 +30,27 @@
     {
       "dz_mm": 0.0,
       "rigid_body_overlap_mm3": 0.0,
-      "spring_wedge_preload_mm3": 5.5
+      "spring_wedge_preload_mm3": 11.917
     },
     {
       "dz_mm": 0.5,
       "rigid_body_overlap_mm3": 0.0,
-      "spring_wedge_preload_mm3": 17.875
+      "spring_wedge_preload_mm3": 27.794
     },
     {
       "dz_mm": 1.5,
       "rigid_body_overlap_mm3": 0.0,
-      "spring_wedge_preload_mm3": 42.625
+      "spring_wedge_preload_mm3": 59.336
     },
     {
       "dz_mm": 3.0,
       "rigid_body_overlap_mm3": 0.0,
-      "spring_wedge_preload_mm3": 42.715
+      "spring_wedge_preload_mm3": 76.998
     },
     {
       "dz_mm": 5.0,
       "rigid_body_overlap_mm3": 0.0,
-      "spring_wedge_preload_mm3": 1.961
+      "spring_wedge_preload_mm3": 17.354
     },
     {
       "dz_mm": 8.0,
@@ -59,7 +58,7 @@
       "spring_wedge_preload_mm3": 0.0
     },
     {
-      "dz_mm": 14.0,
+      "dz_mm": 15.0,
       "rigid_body_overlap_mm3": 0.0,
       "spring_wedge_preload_mm3": 0.0
     }

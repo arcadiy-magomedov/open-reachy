@@ -14,13 +14,18 @@ These rules are **mandatory** for every future LLM/agent session modifying CAD, 
 - Preserve uniform scaling (`ExteriorScale`) while keeping all purchased hardware, bearings, and linkages at **real size (`k = 1.0`)** and elevating the Stewart mechanism cleanly by `MechanismDZ` so `NativeNeckCarrier` seats flush inside the head (no floating stilts).
 - Clip all shell-integrated bosses strictly inside `0.55 * ShellWall` so zero internal features ever protrude through the outer skin.
 
-## 3. Mandatory Verification Gate After ANY CAD Redesign
+## 3. Mandatory FreeCAD Assembly Workbench & Verification Gate After ANY CAD Redesign
+- **Always use FreeCAD's native Assembly Workbench (`Assembly::AssemblyObject` + `Assembly::JointGroup` + `JointObject` `GroundedJoint`/`Fixed`/`Revolute`/`Slider`, solved via `asm.solve()`)** for all multi-part designs and mechanism prototypes (`https://wiki.freecad.org/Assembly`).
+- **Never skip NURBS-to-NURBS shell overlap checks** (`BodyLower↔BodyUpper`, `HeadRear↔HeadFront`).
+- Every mating joint MUST pass both static (`d = 0`) AND physical insertion/hinge-swing sweep checks, and every screw MUST pass external screwdriver ray-cast checks.
+
 A CAD change is **not complete** and MUST NOT be presented as validated until **every command below passes with exit code 0**:
 
 ```sh
 python3 scripts/run_freecad.py cad_v2/build.py
 python3 scripts/run_freecad.py cad_v2/validate.py
 python3 scripts/run_freecad.py cad_v2/check_hardware_mounts.py
+python3 scripts/run_freecad.py cad_v2/check_assembly_and_tooling.py
 uv run pytest -q
 ```
 

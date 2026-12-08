@@ -1,0 +1,61 @@
+{
+  "assembly_workbench": "FreeCAD 1.1.4 Native Assembly::AssemblyObject",
+  "solver_rc": 0,
+  "base_grounded": true,
+  "lid_connected_revolute": true,
+  "closed_static_overlap_mm3": 0.0,
+  "total_volume_cm3": 10.06,
+  "estimated_filament_g": 12.5,
+  "parts": [
+    {
+      "name": "SpringLatch_Base",
+      "volume_cm3": 6.24,
+      "size_xyz_mm": [
+        54.0,
+        40.0,
+        12.5
+      ]
+    },
+    {
+      "name": "SpringLatch_Lid",
+      "volume_cm3": 3.82,
+      "size_xyz_mm": [
+        54.0,
+        40.0,
+        8.5
+      ]
+    }
+  ],
+  "hinge_swing_checks": [
+    {
+      "angle_deg": 0.0,
+      "rigid_body_overlap_mm3": 0.0,
+      "spring_deflection_contact_mm3": 0.0
+    },
+    {
+      "angle_deg": 2.0,
+      "rigid_body_overlap_mm3": 0.0,
+      "spring_deflection_contact_mm3": 15.522
+    },
+    {
+      "angle_deg": 4.0,
+      "rigid_body_overlap_mm3": 0.0,
+      "spring_deflection_contact_mm3": 11.888
+    },
+    {
+      "angle_deg": 7.0,
+      "rigid_body_overlap_mm3": 0.376,
+      "spring_deflection_contact_mm3": 0.0
+    },
+    {
+      "angle_deg": 12.0,
+      "rigid_body_overlap_mm3": 10.703,
+      "spring_deflection_contact_mm3": 0.0
+    },
+    {
+      "angle_deg": 15.0,
+      "rigid_body_overlap_mm3": 20.051,
+      "spring_deflection_contact_mm3": 0.0
+    }
+  ]
+}

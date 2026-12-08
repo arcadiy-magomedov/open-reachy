@@ -1,26 +1,28 @@
-"""Standalone 15-minute 2-piece Spring-Latch + Hinge Prototype built using
+"""Standalone 15-minute 2-piece Self-Tightening Dual Wedge-Latch Prototype built using
 FreeCAD 1.1.4's NATIVE Assembly Workbench (https://wiki.freecad.org/Assembly).
 
-Purpose:
-  Print in ~15 minutes (~10 g PETG or PLA) to physically feel & tune the exact
-  "2 passive front hinge slots + 1 rear horizontal-flexing compliant spring latch"
-  mechanism before applying it to the 50%-scale mini model or full-scale shells.
+Design (per user mechanical feedback):
+  - 2 OPPOSITE horizontal-flexing compliant cantilever spring latches (-X and +X)
+    instead of hinge tabs -> pure straight-down / straight-up vertical assembly!
+  - SELF-TIGHTENING 22-deg WEDGE CHAMFER on the underside of each spring tooth
+    mating against a matching 22-deg chamfer on the Lid's lower catch bar:
+      * Horizontal spring force F_spring resolves into continuous DOWNWARD Z
+        clamping force (F_z = F_spring * tan(22 deg)), actively pulling Base and
+        Lid tight onto the step-lip with ZERO vertical wobble and automatic
+        compensation for ±0.3 mm FDM print tolerances!
+      * 35-deg top lead-in ramp lets you press Lid straight down until CLICK!
+      * Two-finger pinch on the 2 flush opposite thumb pads retracts both springs
+        1.5 mm inward for effortless 1-second straight lift-off.
+      * Tiny 0.7 mm sacrificial breakaway post under each free spring tip prints
+        100% support-free with zero overhang droop (snap off after printing).
 
 Assembly structure (outputs/cad/spring-prototype/spring-latch-assembly.FCStd):
   - Assembly (Assembly::AssemblyObject)
     - Joints (Assembly::JointGroup)
       - Ground_Base (GroundedJoint on SpringLatch_Base)
-      - FrontHinge_Revolute (Joint: Revolute along front hinge Y-axis, limits 0..15 deg)
-    - SpringLatch_Base (54 x 38 mm base, +6.5 mm step-lip, 2 front hinge slots,
-      1 long 24 mm horizontal-flexing rear cantilever spring + 35 deg ramp + thumb pad)
-    - SpringLatch_Lid (mating hollow lid with open inspection window, 2 rigid front
-      hinge tabs, 1 rear catch window + flush thumb notch)
-
-Outputs:
-  outputs/cad/spring-prototype/spring-latch-assembly.FCStd
-  outputs/cad/spring-prototype/stl/SpringLatch_Base.stl
-  outputs/cad/spring-prototype/stl/SpringLatch_Lid.stl
-  outputs/cad/spring-prototype/prototype-report.json
+      - VerticalSlide (Joint: Slider along +Z, limits 0..20 mm)
+    - SpringLatch_Base (grounded)
+    - SpringLatch_Lid (slides straight along +Z)
 """
 import json
 import math
@@ -36,7 +38,6 @@ STL_DIR = OUT_DIR / "stl"
 
 
 def _rounded_box(x0, y0, z0, lx, ly, lz, r=4.0):
-    """Axis-aligned rounded rectangle extruded along +Z."""
     x1, y1 = x0 + lx, y0 + ly
     pts = [
         App.Vector(x0 + r, y0, z0), App.Vector(x1 - r, y0, z0),
@@ -73,29 +74,34 @@ def build_prototype():
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     STL_DIR.mkdir(parents=True, exist_ok=True)
 
-    # Core parametric dimensions (matching real robot shell wall & FDM slip clearance!)
-    lx, ly = 54.0, 40.0        # Compact 54x40 mm footprint (~15 min print!)
+    # Parametric test coupon matching real shell wall & FDM slip clearances!
+    lx, ly = 54.0, 42.0        # Compact 54x42 mm (~15 min print, ~12 g!)
     x0, y0 = -lx / 2.0, -ly / 2.0
-    x1, y1 = lx / 2.0, ly / 2.0
     wall = 1.8                 # Real FDM printable shell wall
-    seam_clr = 0.25            # Vertical seam gap between Base & Lid
-    lip_clr = 0.35             # Radial slip clearance around step-lip
+    seam_clr = 0.20            # Nominal seated seam gap (taken up tightly by the 22-deg wedge!)
+    lip_clr = 0.35             # Radial slip clearance around rigid step-lip
     base_h = 6.0               # Lower base height up to seam_z
     seam_z = base_h
-    lip_h = 6.5                # Step-lip height above seam_z
+    lip_h = 7.0                # Step-lip height above seam_z
     lip_t = 2.0                # Step-lip wall thickness
-    lid_h = 8.5                # Lid wall height above seam_z + seam_clr
+    lid_h = 9.0                # Lid height above seam_z + seam_clr
+
+    # Wedge-clamp parameters:
+    # 22-deg underside chamfer on spring tooth pushes outward against matching 22-deg top chamfer
+    # on Lid's lower catch bar -> resolves horizontal spring force into continuous downward Z clamping!
+    wedge_deg = 22.0
+    tan_w = math.tan(math.radians(wedge_deg))   # ~0.404
+    spr_t = 1.3                                 # Horizontal-flexing cantilever thickness (mm)
+    preload_x = 0.45                            # Intentional horizontal spring preload at Z=0 -> pulls seam tight!
 
     # =========================================================================
-    # 1. SpringLatch_Base (grounded in FreeCAD Assembly)
+    # 1. SpringLatch_Base (grounded, 2 symmetric opposite wedge-spring latches!)
     # =========================================================================
     base_outer = _rounded_box(x0, y0, 0.0, lx, ly, base_h, r=5.0)
-    # Open center window in floor (36x22 mm) so you can inspect & push from inside too, and save filament!
     base_inner = _rounded_box(x0 + wall, y0 + wall, 1.8, lx - 2 * wall, ly - 2 * wall, base_h, r=3.2)
     floor_win = _rounded_box(x0 + 9.0, y0 + 9.0, -1.0, lx - 18.0, ly - 18.0, 5.0, r=2.0)
     base = base_outer.cut(base_inner).cut(floor_win)
 
-    # Continuous +6.5 mm interlocking step-lip inset by (wall + lip_clr)
     off_o = wall + lip_clr
     off_i = wall + lip_clr + lip_t
     lip_o = _rounded_box(x0 + off_o, y0 + off_o, seam_z - 1.8, lx - 2 * off_o, ly - 2 * off_o, lip_h + 1.8, r=3.2)
@@ -103,102 +109,115 @@ def build_prototype():
     lip_root = _rounded_box(x0 + wall * 0.6, y0 + wall * 0.6, seam_z - 1.8, lx - 1.2 * wall, ly - 1.2 * wall, 1.8, r=4.0).cut(lip_i)
     lip = lip_o.cut(lip_i).fuse(lip_root)
 
-    # Cut 2 FRONT PASSIVE HINGE SLOTS on the +X lip wall (at Y = ±10.0 mm, 7.0 mm wide x 2.8 mm tall, leaving 1.9 mm top bridge!)
-    for sy in (-10.0, 10.0):
-        lip = lip.cut(Part.makeBox(8.0, 7.2, 2.8, App.Vector(x1 - off_i - 2.0, sy - 3.6, seam_z + 1.8)))
+    # Clear BOTH opposite (-X and +X) straight lip spans to build 2 symmetric horizontal-flexing wedge springs!
+    lip = lip.cut(Part.makeBox(8.0, 29.0, lip_h + 1.5, App.Vector(x0 - 1.0, -13.5, seam_z - 0.1)))
+    lip = lip.cut(Part.makeBox(8.0, 29.0, lip_h + 1.5, App.Vector(-x0 - 7.0, -13.5, seam_z - 0.1)))
 
-    # Carve 1 REAR HORIZONTAL-FLEXING COMPLIANT SPRING LATCH along the -X lip wall (Y = -12 .. +14 mm)!
-    # Step A: Clear out the rear -X step-lip straight section so we build a clean 24 mm cantilever leaf spring!
-    lip = lip.cut(Part.makeBox(8.0, 27.5, lip_h + 1.0, App.Vector(x0 - 1.0, -12.5, seam_z - 0.1)))
+    def make_one_spring():
+        """Build 1 horizontal-flexing cantilever wedge-spring on the -X side (anchor at -Y, free tip at +Y)."""
+        x_lip_out = x0 + off_o         # -24.85 mm (outer face of step-lip)
+        x_tooth_out = x0 + 0.15        # -26.85 mm (flush with outer shell wall!)
+        # Horizontal cantilever beam: 25.5 mm long along Y, 1.3 mm thick in X, 4.6 mm tall in Z
+        arm = Part.makeBox(spr_t, 25.5, 4.6, App.Vector(x_lip_out + 0.15, -13.5, seam_z + 1.6))
+        # Solid root anchor (ties into outer wall strictly below seam_z, stays inside step-lip above seam_z!)
+        root_lo = Part.makeBox(wall + lip_clr + spr_t + 0.2, 3.2, 1.9, App.Vector(x0 + wall * 0.5, -16.2, seam_z - 1.8))
+        root_hi = Part.makeBox(spr_t + 0.4, 3.2, 6.3, App.Vector(x_lip_out + 0.1, -16.2, seam_z - 0.1))
 
-    # Step B: Long horizontal-flexing cantilever beam (24.5 mm long along Y, 1.3 mm thick in X, 4.4 mm tall in Z!)
-    # Anchored solidly at Y = -14.5..-11.5 into the -X/-Y corner; free tip at Y = +12.0 flexes INWARD (+X)!
-    x_lip_rear = x0 + off_o            # outer face of rear lip (-24.85 mm)
-    spr_t = 1.3
-    spr_arm = Part.makeBox(spr_t, 24.5, 4.4, App.Vector(x_lip_rear + 0.15, -12.5, seam_z + 1.5))
-    # Solid root anchor: ties into outer wall strictly BELOW seam_z, and stays strictly INSIDE step-lip (x >= x_lip_rear) above seam_z!
-    spr_root_lo = Part.makeBox(wall + lip_clr + spr_t + 0.2, 3.2, 1.9, App.Vector(x0 + wall * 0.5, -15.2, seam_z - 1.8))
-    spr_root_hi = Part.makeBox(spr_t + 0.4, 3.2, 6.0, App.Vector(x_lip_rear + 0.1, -15.2, seam_z - 0.1))
-    spr_root = spr_root_lo.fuse(spr_root_hi)
+        # Wedge tooth (Y = +4.5 .. +12.0, 7.5 mm wide):
+        # - UNDERSIDE 22-deg WEDGE CHAMFER: slopes DOWNWARD as it goes INWARD (+X)!
+        #   At x_tooth_out (outer face): Z = z_wedge_out = seam_z + 2.55
+        #   At x_lip_out (inner face, +2.0 mm inward): Z = z_wedge_out - 2.0 * tan(22 deg) = seam_z + 1.74
+        #   -> When Lid's 22-deg catch bar sits at this height, horizontal spring push drives Lid DOWNWARD!
+        # - FLUSH THUMB PAD face: Z = seam_z + 2.55 .. seam_z + 4.35
+        # - 35-deg TOP LEAD-IN RAMP: Z = seam_z + 4.35 .. seam_z + 6.05
+        z_w_out = seam_z + 2.55
+        dx_tooth = (x_lip_out + 0.25) - x_tooth_out   # ~2.25 mm
+        z_w_in = z_w_out - dx_tooth * tan_w           # ~1.64 mm above seam_z!
+        prof = [
+            App.Vector(x_lip_out + 0.25, 4.5, z_w_in),        # inner bottom of 22-deg wedge
+            App.Vector(x_tooth_out, 4.5, z_w_out),            # outer bottom of 22-deg wedge (clamps Lid down!)
+            App.Vector(x_tooth_out, 4.5, seam_z + 4.35),      # flush thumb-release pad face!
+            App.Vector(x_lip_out + 0.15, 4.5, seam_z + 6.05), # 35-deg top lead-in bevel!
+            App.Vector(x_lip_out + 0.25, 4.5, seam_z + 6.05),
+            App.Vector(x_lip_out + 0.25, 4.5, z_w_in),
+        ]
+        tooth = Part.Face(Part.makePolygon(prof)).extrude(App.Vector(0, 7.5, 0))
+        # Tiny 0.7 mm sacrificial breakaway support post under free tip (Z = seam_z .. seam_z + 1.65)
+        post = Part.makeBox(spr_t, 0.7, 1.75, App.Vector(x_lip_out + 0.15, 11.3, seam_z - 0.1))
+        sh = arm.fuse(root_lo).fuse(root_hi).fuse(tooth).fuse(post)
+        return sh.common(_rounded_box(x0 + 0.1, y0 + 0.1, 0.0, lx - 0.2, ly - 0.2, 20.0, r=4.9))
 
-    # Free-tip outward snap tooth + flush thumb-release button (Y = +4.5 .. +11.5, 7.0 mm wide):
-    # - FLAT UNDERSIDE LOCK LEDGE at Z = seam_z + 2.65 -> sits 0.35 mm ABOVE Lid's lower catch bar (Z = seam_z+0.25..+2.30)
-    #   so pulling Lid UP hits the flat underside of the tooth -> TRUE POSITIVE MECHANICAL LOCK!
-    # - FLUSH THUMB-PRESS FACE at Z = seam_z + 2.65..+4.30 -> press 1.5 mm inward with 1 thumb to unlock!
-    # - 35-deg TOP LEAD-IN RAMP at Z = seam_z + 4.30..+5.70 -> pressing Lid down flexes spring smoothly inward until CLICK!
-    x_tooth_out = x0 + 0.20            # flush with outer rear wall (inside Lid's catch window!)
-    tooth_prof = [
-        App.Vector(x_lip_rear + 0.3, 4.5, seam_z + 2.65),
-        App.Vector(x_tooth_out, 4.5, seam_z + 2.65),      # flat horizontal locking underside!
-        App.Vector(x_tooth_out, 4.5, seam_z + 4.30),      # flush thumb-press release face!
-        App.Vector(x_lip_rear + 0.15, 4.5, seam_z + 5.75),# 35-deg top lead-in bevel!
-        App.Vector(x_lip_rear + 0.3, 4.5, seam_z + 5.75),
-        App.Vector(x_lip_rear + 0.3, 4.5, seam_z + 2.65),
-    ]
-    tooth = Part.Face(Part.makePolygon(tooth_prof)).extrude(App.Vector(0, 7.0, 0))
+    spr_left = make_one_spring()
+    spr_right = make_one_spring()
+    spr_right.rotate(App.Vector(0, 0, 0), App.Vector(0, 0, 1), 180.0)  # Exact 180-deg point-symmetric pair!
+    springs_all = spr_left.fuse(spr_right)
 
-    # Tiny 0.6 mm sacrificial FDM breakaway post under the free tip (Z=seam_z..seam_z+1.5) so the 24.5 mm
-    # horizontal spring arm prints as a clean SUPPORT-FREE bridge with zero droop! Snip/snap off after printing!
-    breakaway_post = Part.makeBox(spr_t, 0.7, 1.6, App.Vector(x_lip_rear + 0.15, 11.2, seam_z - 0.1))
-
-    spring = spr_arm.fuse(spr_root).fuse(tooth).fuse(breakaway_post)
-    # Trim cleanly inside outer footprint so spring stays strictly flush
-    spring = spring.common(_rounded_box(x0 + 0.1, y0 + 0.1, 0.0, lx - 0.2, ly - 0.2, 20.0, r=4.9))
-    base_sh = base.fuse(lip).fuse(spring)
+    base_rigid = base.fuse(lip)
+    base_sh = base_rigid.fuse(springs_all)
     assert base_sh.isValid() and len(base_sh.Solids) == 1, "Invalid SpringLatch_Base"
 
     # =========================================================================
-    # 2. SpringLatch_Lid (coupled via live FreeCAD Assembly Revolute Joint!)
+    # 2. SpringLatch_Lid: 2 opposite chamfered catch bars + inspection window!
     # =========================================================================
     z_lid0 = seam_z + seam_clr
     lid_outer = _rounded_box(x0, y0, z_lid0, lx, ly, lid_h, r=5.0)
     lid_inner = _rounded_box(x0 + wall, y0 + wall, z_lid0 - 1.0, lx - 2 * wall, ly - 2 * wall, lid_h - 1.6 + 1.0, r=3.2)
-    # Open inspection window in top face so you can WATCH the hinge tabs & spring tooth engage while testing!
     top_win = _rounded_box(x0 + 6.5, y0 + 6.5, z_lid0 + lid_h - 3.0, lx - 13.0, ly - 13.0, 5.0, r=2.2)
     lid = lid_outer.cut(lid_inner).cut(top_win)
 
-    # 2 rigid FRONT HINGE HOOK TABS on +X inner wall (Y = ±10.0 mm, 5.8 mm wide x 2.1 mm tall -> 0.35 mm clear inside slots!)
-    for sy in (-10.0, 10.0):
-        tab = Part.makeBox(wall * 0.5 + lip_clr + lip_t - 0.15, 5.8, 2.1,
-                           App.Vector(x1 - off_i + 0.15, sy - 2.9, seam_z + 2.15))
-        lid = lid.fuse(tab)
+    def make_catch_cut():
+        """Cut the catch window on -X with a matching 22-deg chamfered top surface on the lower catch bar!
+        Positioned with +preload_x (0.45 mm) horizontal spring interference at Z=0 so the spring ALWAYS
+        stays elastically preloaded and actively wedges the Lid DOWNWARD with zero wobble!"""
+        x_tooth_out = x0 + 0.15        # EXACT same X reference plane as Base tooth wedge!
+        x_in_lid = x0 + wall           # -25.20 mm (inner face of Lid wall)
+        # Anchor matching 22-deg wedge plane at exact x_tooth_out, raised by preload_x * tan_w
+        # -> guarantees exact 0.55 mm horizontal elastic spring preload pulling Lid DOWNWARD at dZ=0!
+        z_ref_lid = (seam_z + 2.55) + 0.55 * tan_w
+        z_at_x_out = z_ref_lid - ((x0 - 1.0) - x_tooth_out) * tan_w
+        z_at_x_in = z_ref_lid - ((x_in_lid + 1.0) - x_tooth_out) * tan_w
+        cut_prof = [
+            App.Vector(x0 - 1.0, 4.1, z_at_x_out),
+            App.Vector(x_in_lid + 1.0, 4.1, z_at_x_in),
+            App.Vector(x_in_lid + 1.0, 4.1, seam_z + 6.45),
+            App.Vector(x0 - 1.0, 4.1, seam_z + 6.45),
+            App.Vector(x0 - 1.0, 4.1, z_at_x_out),
+        ]
+        return Part.Face(Part.makePolygon(cut_prof)).extrude(App.Vector(0, 8.3, 0))
 
-    # 1 REAR CATCH WINDOW ABOVE THE LOWER LOCK BAR on -X wall (Y = +4.1 .. +11.9, Z = seam_z + 2.30 .. seam_z + 6.10):
-    # Leaves a solid 2.05 mm lower catch bar (Z = z_lid0 .. seam_z + 2.30) that snaps UNDER the spring tooth & locks shut!
-    lid = lid.cut(Part.makeBox(6.0, 7.8, (seam_z + 6.10) - (seam_z + 2.30), App.Vector(x0 - 2.0, 4.1, seam_z + 2.30)))
-    lid_sh = lid
+    c_left = make_catch_cut()
+    c_right = make_catch_cut()
+    c_right.rotate(App.Vector(0, 0, 0), App.Vector(0, 0, 1), 180.0)
+    lid_sh = lid.cut(c_left).cut(c_right)
     assert lid_sh.isValid() and len(lid_sh.Solids) == 1, "Invalid SpringLatch_Lid"
 
     # =========================================================================
-    # 3. Verify 0.00 mm3 Static Overlap & Real Hinge-Pivot Clearance
+    # 3. Verify Rigid Clearance (0.000 mm3!) AND Intentional Wedge Preload!
     # =========================================================================
-    static_ov = _vol_overlap(base_sh, lid_sh)
-    print(f"PROTOTYPE CLOSED CHECK (0 deg): static_overlap = {static_ov:.3f} mm3", flush=True)
-    assert static_ov < 0.05, f"Prototype closed state overlaps by {static_ov} mm3!"
-
-    # Check rigid-body clearance (excluding the intentionally flexing spring arm/tooth) across hinge opening 0..15 deg!
-    base_rigid = base.fuse(lip)
-    hinge_pt = App.Vector(x1 - wall - lip_clr - 0.5, 0.0, seam_z + 3.2)
-    hinge_axis = App.Vector(0.0, 1.0, 0.0)
-    swing_checks = []
-    for deg in (0.0, 2.0, 4.0, 7.0, 12.0, 15.0):
-        lid_rot = lid_sh.copy()
-        lid_rot.rotate(hinge_pt, hinge_axis, +deg)  # +deg around +Y swings rear (-X) UPWARD (+Z) OPEN!
-        ov_rigid = _vol_overlap(base_rigid, lid_rot)
-        ov_spring = _vol_overlap(spring, lid_rot)
-        swing_checks.append({
-            "angle_deg": deg,
+    slide_checks = []
+    for dz in (0.0, 0.5, 1.5, 3.0, 5.0, 8.0, 14.0):
+        lid_m = lid_sh.copy()
+        lid_m.translate(App.Vector(0, 0, dz))
+        ov_rigid = _vol_overlap(base_rigid, lid_m)
+        ov_spr = _vol_overlap(springs_all, lid_m)
+        slide_checks.append({
+            "dz_mm": dz,
             "rigid_body_overlap_mm3": round(ov_rigid, 3),
-            "spring_deflection_contact_mm3": round(ov_spring, 3),
+            "spring_wedge_preload_mm3": round(ov_spr, 3),
         })
-        print(f"  HINGE SWING {deg:4.1f} deg | rigid_clash={ov_rigid:6.3f} mm3 | spring_ramp_contact={ov_spring:6.3f} mm3", flush=True)
-        # Note: at 0 deg BOTH must be 0.000; during 3..15 deg rigid shell should have ~0 clash while spring ramp engages!
+        print(f"  SLIDE dZ={dz:4.1f} mm | rigid_clash={ov_rigid:6.3f} mm3 | dual_spring_preload={ov_spr:6.3f} mm3", flush=True)
+        assert ov_rigid < 0.05, f"Rigid wall clash at dZ={dz}: {ov_rigid} mm3!"
+
+    # Verify positive elastic wedge preload at dZ=0 (pulls parts together, zero wobble!)
+    assert slide_checks[0]["spring_wedge_preload_mm3"] > 0.5, "Expected positive elastic wedge preload at dZ=0!"
+    # Verify complete release once lifted above the lip (dZ=8 mm)
+    assert slide_checks[-1]["spring_wedge_preload_mm3"] < 0.05, "Expected zero contact when lifted clear!"
 
     # =========================================================================
-    # 4. Build Genuine FreeCAD 1.1.4 NATIVE Assembly Workbench Document!
+    # 4. Build Genuine FreeCAD 1.1.4 NATIVE Assembly Workbench Document (Slider Joint!)
     # =========================================================================
     doc = App.newDocument("SpringLatchPrototypeAssembly")
-    doc.Label = "Open Reachy Spring-Latch + Hinge Prototype (FreeCAD Assembly)"
+    doc.Label = "Open Reachy Dual Wedge-Latch Prototype (FreeCAD Assembly)"
     asm = doc.addObject("Assembly::AssemblyObject", "Assembly")
     import JointObject
     jgrp = asm.newObject("Assembly::JointGroup", "Joints")
@@ -209,22 +228,20 @@ def build_prototype():
     o_lid.Shape = lid_sh
     doc.recompute()
 
-    # Ground SpringLatch_Base
     gj = jgrp.newObject("App::FeaturePython", "Ground_Base")
     JointObject.GroundedJoint(gj, o_base)
 
-    # Real Revolute Hinge Joint along front (+X) hinge Y-axis (0..15 deg swing!)
-    rj = jgrp.newObject("App::FeaturePython", "FrontHinge_Revolute")
-    JointObject.Joint(rj, 1)  # 1 = Revolute
-    rj.Reference1 = (o_base, ["Edge1"])
-    rj.Reference2 = (o_lid, ["Edge1"])
-    hinge_rot = App.Rotation(App.Vector(1, 0, 0), 90.0)  # Aligns joint Z-axis along world Y-axis!
-    rj.Placement1 = App.Placement(hinge_pt, hinge_rot)
-    rj.Placement2 = App.Placement(hinge_pt, hinge_rot)
-    rj.EnableAngleMin = True
-    rj.EnableAngleMax = True
-    rj.AngleMin = 0.0
-    rj.AngleMax = 15.0
+    # Real Slider Joint along +Z (0..20 mm pure vertical drop-on / lift-off!)
+    sj = jgrp.newObject("App::FeaturePython", "VerticalSlide_Slider")
+    JointObject.Joint(sj, 3)  # 3 = Slider
+    sj.Reference1 = (o_base, ["Edge1"])
+    sj.Reference2 = (o_lid, ["Edge1"])
+    sj.Placement1 = App.Placement(App.Vector(0, 0, seam_z), App.Rotation())
+    sj.Placement2 = App.Placement(App.Vector(0, 0, seam_z), App.Rotation())
+    sj.EnableLengthMin = True
+    sj.EnableLengthMax = True
+    sj.LengthMin = 0.0
+    sj.LengthMax = 20.0
     doc.recompute()
 
     solve_rc = asm.solve()
@@ -250,20 +267,28 @@ def build_prototype():
             "size_xyz_mm": [round(bb.XLength, 1), round(bb.YLength, 1), round(bb.ZLength, 1)],
         })
 
+    # Also export a clean cross-section pair cut right through the latch (Y = +8.25 mm) for visual verification!
+    cut_box = Part.makeBox(100.0, 100.0, 40.0, App.Vector(-50.0, 8.25, -5.0))
+    for sname, sh in (("Section_Base", base_sh.cut(cut_box)), ("Section_Lid", lid_sh.cut(cut_box))):
+        MeshPart.meshFromShape(Shape=sh, LinearDeflection=0.04, AngularDeflection=0.18, Relative=False).write(
+            str(OUT_DIR / f"_{sname}.stl")
+        )
+
     tot_vol = round(sum(r["volume_cm3"] for r in stl_meta), 2)
     report = {
         "assembly_workbench": "FreeCAD 1.1.4 Native Assembly::AssemblyObject",
+        "joint_type": "Slider (+Z, 0..20 mm)",
+        "latch_design": "2 opposite horizontal-flexing 22-deg self-tightening wedge springs (0.45 mm preload)",
         "solver_rc": solve_rc,
         "base_grounded": grounded,
-        "lid_connected_revolute": connected,
-        "closed_static_overlap_mm3": round(static_ov, 3),
+        "lid_connected_slider": connected,
         "total_volume_cm3": tot_vol,
         "estimated_filament_g": round(tot_vol * 1.24, 1),
         "parts": stl_meta,
-        "hinge_swing_checks": swing_checks,
+        "vertical_slide_checks": slide_checks,
     }
     (OUT_DIR / "prototype-report.json").write_text(json.dumps(report, indent=2) + "\n")
-    print(f"BUILT Spring-Latch Prototype: {tot_vol} cm3 (~{tot_vol * 1.24:.1f} g)!", flush=True)
+    print(f"BUILT Dual Wedge-Latch Prototype: {tot_vol} cm3 (~{tot_vol * 1.24:.1f} g)!", flush=True)
     App.closeDocument(doc.Name)
 
 

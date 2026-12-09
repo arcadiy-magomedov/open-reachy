@@ -207,7 +207,7 @@
     </div>
 
     <div id="bom-hw" class="bom-panel">
-      <p class="sub" style="margin-top:0">All components sourced for <strong>Czechia / Europe / AliExpress (non-US)</strong>. Uses your owned Pi 4 &amp; Pi Camera rev 1.3; runs off <strong>1&times; single 12 V 5 A brick &rarr; 2 budget internal bucks (~&euro;16.70 total: RPishop TPS40057 5 V + Hobbywing 5 A UBEC 6 V)</strong>, fans out all 6 head servos through an <strong>8-port 5264-3P hub</strong>, and drives <strong>2&times; Adafruit 959 I2C blue eyes</strong> directly from Pi 4 GPIO (eliminating Pico 2, bare DIP chip, and MAX7219!). Clickable store links &amp; exact 85 mm rod specs: <a href="../../docs/SHOPPING_LIST.md"><code>docs/SHOPPING_LIST.md</code></a> &middot; JSON: <a href="../cad/bom.json"><code>outputs/cad/bom.json</code></a>.</p>
+      <p class="sub" style="margin-top:0">All components sourced for <strong>Czechia / Europe / AliExpress (non-US)</strong>. Uses your owned Pi 4 &amp; Pi Camera rev 1.3; runs off <strong>1&times; single 12 V 5 A brick &rarr; 2 budget internal bucks (~&euro;16.70 total: RPishop TPS40057 5 V + Hobbywing 5 A UBEC 6 V)</strong>, fans out all 6 head servos through an <strong>8-port 5264-3P hub</strong>, and drives <strong>2&times; 1.2" 32×32 HT16K33 I2C blue eyes</strong> directly from Pi 4 GPIO (eliminating Pico 2, bare DIP chip, and MAX7219!). Clickable store links &amp; exact 85 mm rod specs: <a href="../../docs/SHOPPING_LIST.md"><code>docs/SHOPPING_LIST.md</code></a> &middot; JSON: <a href="../cad/bom.json"><code>outputs/cad/bom.json</code></a>.</p>
       <div class="tbl-wrap">
         <table>
           <thead><tr><th></th><th>Qty</th><th>Component &amp; Specification</th><th>Location / Role</th><th>EU / AliExpress Est.</th></tr></thead>
@@ -220,7 +220,7 @@
             <tr><td><input type="checkbox" /></td><td><strong>7</strong></td><td><a href="https://www.gotronic.fr/art-servo-intelligent-49287.htm" target="_blank" rel="noopener">FEETECH SCS0009 Serial Bus Servo + included stock POM horns</a><br><span class="sub">23.2&times;12.1&times;25.25 mm; 2.3 kg&middot;cm @6V; 28.5 mm M2 ear pitch; 15 cm 5264-3P cable</span></td><td>ALL 7 actuators: 6&times; Head (IDs 1&ndash;6) + 1&times; Body Yaw (ID 7)</td><td>GoTronic FR (&euro;10.90) / AliExpress &rarr; ~&euro;76</td></tr>
             <tr><td><input type="checkbox" /></td><td><strong>1</strong></td><td><a href="https://www.aliexpress.com/item/1005013108658172.html" target="_blank" rel="noopener">Waveshare Bus Servo Adapter (A)</a><br><span class="sub">42&times;33 mm, 37&times;28 mm M2.5 holes, USB-C + 2&times; 5264-3P sockets</span></td><td>Unified SC/SCS USB bus controller (<code>LowerBoardTray</code>)</td><td>AliExpress (~$6.75) / TinyTronics NL (~&euro;6)</td></tr>
             <tr><td><input type="checkbox" /></td><td><strong>1</strong></td><td><a href="https://www.aliexpress.com/item/1005013541593269.html" target="_blank" rel="noopener">8-Port 5264-3P Passive Serial Bus Servo Hub</a><br><span class="sub">~44&times;21&times;14 mm; fans out Adapter Port 2 to all 6 head SCS0009 (1 spare port! Or ~&euro;1 DIY 2.54 mm 8&times;3 header stripboard)</span></td><td>Head servo distribution (<code>ServoHubMount</code>, -35&deg;)</td><td>AliExpress &rarr; ~&euro;14 (DIY ~&euro;1)</td></tr>
-            <tr><td><input type="checkbox" /></td><td><strong>2</strong></td><td><a href="https://eu.mouser.com/ProductDetail/Adafruit/959" target="_blank" rel="noopener">Adafruit Mini 8&times;8 Blue LED Matrix w/ HT16K33 I2C Backpack (#959)</a><br><span class="sub">20&times;20 blue matrix + 20&times;28&times;4 I2C backpack (12&times;22 M2 holes, 0x70 / 0x71)</span></td><td>Direct Pi 4 I2C1 eyes (4 thin wires &mdash; no Pico / DIP / MAX7219!)</td><td>Mouser EU (&euro;10.28 ea) &rarr; ~&euro;21</td></tr>
+            <tr><td><input type="checkbox" /></td><td><strong>2</strong></td><td><a href="https://www.aliexpress.com/item/1005013126628629.html" target="_blank" rel="noopener">1.2&quot; 32&times;32 mm Blue 8&times;8 LED Matrix w/ HT16K33 I2C Backpack (select Blue)</a><br><span class="sub">40.8&times;32.0 mm PCB, symmetric big &Oslash;48 mm eyes (0x70 / 0x71 via A0 pad)</span></td><td>Direct Pi 4 I2C1 eyes (4 thin wires &mdash; no Pico / DIP / MAX7219!)</td><td>AliExpress (~$6.95 ea) &rarr; ~&euro;13</td></tr>
             <tr><td><input type="checkbox" /></td><td><strong>1</strong></td><td><a href="https://www.laskakit.cz/en/arduino-gyroskop-a-akcelerometr-gy-521--mpu6050/" target="_blank" rel="noopener">GY-521 MPU-6050 6-Axis Head IMU (I2C 0x68)</a><br><span class="sub">21.2&times;16.4&times;3.3 mm; shares 4 head I2C wires (head-pat, tip-over &amp; leveling)</span></td><td>Dead-level head IMU (<code>HeadIMUMount</code>)</td><td>AliExpress (~&euro;1.50) / LaskaKit (&euro;4.02)</td></tr>
             <tr><td><input type="checkbox" /></td><td><strong>1</strong></td><td><a href="https://www.reichelt.com/ie/en/shop/product/respeaker_lite_2-mic_integrated_ai_algorithms-387219" target="_blank" rel="noopener">Seeed Studio ReSpeaker Lite (SKU 107990273, XMOS XU316)</a><br><span class="sub">35&times;86 mm, 64 dBA SNR, USB-C UAC2 + built-in 5 W amp</span></td><td>2-mic far-field AEC/NS/AGC + amp (<code>ParametricFoot</code>)</td><td>Reichelt EU &rarr; ~&euro;25</td></tr>
             <tr><td><input type="checkbox" /></td><td><strong>1</strong></td><td><a href="https://www.reichelt.com/de/en/shop/product/visaton_full-range_speaker_5_cm_8_ohm-100238" target="_blank" rel="noopener">Visaton FRS 5 X, 8 &Omega; (art. 2235) + JST-PH 2.0 2-pin pigtail</a><br><span class="sub">&Oslash;52.5 mm, 60 mm M4 lug pitch; driven by ReSpeaker Lite 5 W amp</span></td><td>Front chest speaker (<code>NativeSpeakerCradle</code>)</td><td>Reichelt EU &rarr; ~&euro;12</td></tr>
@@ -514,12 +514,12 @@
           <span class="pill">EyeBezel + EyeDiffuser (L/R)</span>
           <span class="pill">MatrixCassette + BackRetainer (L/R)</span>
           <span class="pill">CameraBackRetainer</span>
-          <span class="pill hw">2&times; Adafruit 959 Blue 8&times;8 I2C Eyes</span>
+          <span class="pill hw">2&times; 1.2" 32×32 HT16K33 Blue 8&times;8 I2C Eyes</span>
           <span class="pill hw">Pi Camera rev 1.3</span>
         </div>
         <ol>
           <li>Fasten <code>ParametricGlasses</code> into <code>ParametricHeadFront</code> (<code>4&times; M2&times;12</code>), then seat <code>EyeBezelLeft/Right</code> and the <code>0.8 mm</code> translucent <code>EyeDiffuserLeft/Right</code> lenses.</li>
-          <li>Solder both <strong>Adafruit 959</strong> blue 8&times;8 matrices onto their HT16K33 I2C backpacks (bridge jumper <code>A0</code> on the right eye so Left = <code>0x70</code>, Right = <code>0x71</code>), seat them in <code>MatrixLeft/RightCassette</code>, and clamp cleanly with <code>MatrixLeft/RightBackRetainer</code> (open rear windows expose the 4-pin I2C headers!).</li>
+          <li>Solder both <strong>1.2" 32×32 HT16K33</strong> blue 8&times;8 matrices onto their HT16K33 I2C backpacks (bridge jumper <code>A0</code> on the right eye so Left = <code>0x70</code>, Right = <code>0x71</code>), seat them in <code>MatrixLeft/RightCassette</code>, and clamp cleanly with <code>MatrixLeft/RightBackRetainer</code> (open rear windows expose the 4-pin I2C headers!).</li>
           <li>Daisy-chain the 4 thin I2C wires (<code>3.3 V, GND, SDA, SCL</code>) between left and right backpacks.</li>
           <li>Seat <strong>Pi Camera rev 1.3</strong> into the chin pocket (true <code>9.46 mm</code> lens offset centers dead-on in the aperture), connect the CSI ribbon, and lock with <code>CameraBackRetainer</code> (<code>2&times; M2&times;6</code>).</li>
         </ol>
@@ -570,7 +570,7 @@
         <li><strong>Single external 12 V brick only:</strong> Mean Well <code>GST60A12-P1J</code> (12 V / 5 A) keeps mains AC completely outside the robot with one barrel cable on the desk.</li>
         <li><strong>Never bridge 5.0 V and 6.0 V outputs:</strong> Buck 1 (<code>TPS40057</code>, 5 V Pi 4 logic) and Buck 2 (<code>Hobbywing 5A UBEC</code>, 6 V servo rail) share <strong>GND only</strong> &mdash; isolating them prevents servo spikes from rebooting the Pi 4.</li>
         <li><strong>Never power servos through Pi USB:</strong> All 7 FEETECH SCS0009 draw <code>6.0 V</code> solely from Buck 2 through the Waveshare Adapter (A) screw terminal &amp; 8-Port Hub.</li>
-        <li><strong>3.3 V safe I2C eyes:</strong> Power both Adafruit 959 backpacks from Pi 4 <code>3.3 V</code> (Pin 1) &mdash; zero DIP level shifter required and 100% safe for Pi 4 GPIO.</li>
+        <li><strong>3.3 V safe I2C eyes:</strong> Power both HT16K33 I2C eye modules from Pi 4 <code>3.3 V</code> (Pin 1) &mdash; zero DIP level shifter required and 100% safe for Pi 4 GPIO.</li>
       </ul>
     </div>
 
@@ -584,7 +584,7 @@
           <tr><td><strong>USB-A #2</strong></td><td>Seeed ReSpeaker Lite (<code>USB-C</code>)</td><td>Flexible USB cable through <code>FixedTurnHub</code> &plusmn;60&deg; S-loop (audio + 5 V)</td></tr>
           <tr><td><strong>USB-A #3 &amp; #4</strong></td><td><strong>Free Spares</strong></td><td>Available for future expansion / debug</td></tr>
           <tr><td><strong>CSI Camera Port</strong></td><td>Original Pi Camera rev 1.3 (OV5647)</td><td><code>30 cm</code> 15-pin CSI FFC ribbon through <code>NeckCarrier</code> &Oslash;22 mm bore</td></tr>
-          <tr><td><strong>GPIO Pin 1 / 3 / 5 / 6</strong></td><td>2&times; Adafruit 959 Blue Eyes + GY-521 IMU</td><td><code>3.3 V</code> (Pin 1), <code>SDA1</code> (Pin 3), <code>SCL1</code> (Pin 5), <code>GND</code> (Pin 6) &mdash; Eyes <code>0x70</code>/<code>0x71</code>, IMU <code>0x68</code></td></tr>
+          <tr><td><strong>GPIO Pin 1 / 3 / 5 / 6</strong></td><td>2&times; 1.2" 32×32 HT16K33 Blue Eyes + GY-521 IMU</td><td><code>3.3 V</code> (Pin 1), <code>SDA1</code> (Pin 3), <code>SCL1</code> (Pin 5), <code>GND</code> (Pin 6) &mdash; Eyes <code>0x70</code>/<code>0x71</code>, IMU <code>0x68</code></td></tr>
           <tr><td><strong>GPIO Pin 4 / 8 / 9</strong></td><td>Official Pi 4 Case Fan</td><td><code>5 V</code> (Pin 4), <code>GPIO14</code> (Pin 8), <code>GND</code> (Pin 9) &mdash; enable in <code>raspi-config</code></td></tr>
         </tbody>
       </table>
@@ -593,7 +593,7 @@
     <h3 style="margin:14px 0 8px">B. Moving Head I2C Eye Wiring (4 Thin Silicone Wires Total!)</h3>
     <div class="tbl-wrap" style="margin-bottom:16px">
       <table>
-        <thead><tr><th>Signal</th><th>Pi 4 Header Pin</th><th>Left Adafruit 959 (<code>0x70</code>)</th><th>Right Adafruit 959 (<code>0x71</code>, bridge <code>A0</code>)</th></tr></thead>
+        <thead><tr><th>Signal</th><th>Pi 4 Header Pin</th><th>Left HT16K33 Eye (<code>0x70</code>)</th><th>Right HT16K33 Eye (<code>0x71</code>, bridge <code>A0</code>)</th></tr></thead>
         <tbody>
           <tr><td><strong>3.3 V Power</strong></td><td>Pin 1 (<code>3V3</code>)</td><td><code>+</code> / <code>VCC</code></td><td><code>+</code> / <code>VCC</code></td></tr>
           <tr><td><strong>Ground</strong></td><td>Pin 6 (<code>GND</code>)</td><td><code>-</code> / <code>GND</code></td><td><code>-</code> / <code>GND</code></td></tr>

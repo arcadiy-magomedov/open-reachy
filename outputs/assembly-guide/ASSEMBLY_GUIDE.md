@@ -29,7 +29,7 @@
 - Tweezers / needle-nose pliers (for seating captive hex nuts into pockets)
 - Flush cutters & small file (for trimming the included FEETECH SCS0009 POM cross horn)
 - Multimeter (verify **`5.0 V`** Buck 1 and **`6.0 V`** Buck 2 outputs and polarity **before** plugging in Pi 4 or servos!)
-- Soldering iron (for soldering the 2× Adafruit 959 matrices onto their I2C backpacks + bridging `A0` on the right eye, plus DC buck leads)
+- Soldering iron (for soldering the 2× 1.2" 32×32 HT16K33 matrices onto their I2C backpacks + bridging `A0` on the right eye, plus DC buck leads)
 
 ---
 
@@ -48,7 +48,7 @@
 | 7 | **FEETECH SCS0009** (`6 V / 2.3 kg·cm`) + stock POM cross horns | `6×` Stewart head (`25 mm` arms) + `1×` body yaw (`±60°`) | Unified SC/SCS bus; `28.50 mm` M2 ear pitch on all 7 |
 | 1 | **Waveshare Bus Servo Adapter (A)** (`42×33 mm`) | Unified USB-to-TTL bus controller | Upper `37×28 mm` M2.5 standoffs on `LowerBoardTray` |
 | 1 | **8-Port `5264-3P` Passive Servo Bus Hub** (`~44×21×14 mm`) | Fans out Waveshare Port 2 to all `6×` head SCS0009 | Seated in `ServoHubMount` (`-35°`); all 6 stock `15 cm` leads reach! |
-| 2 | **Adafruit Mini 8×8 Blue LED Matrix w/ I2C Backpack (`ADA959`)** | Direct Pi 4 `I2C1` animated blue eyes (`0x70` / `0x71`) | `20×20` matrix + `20×28×4` HT16K33 backpack (`12×22` M2 holes) — **zero Pico 2 / DIP / MAX7219!** |
+| 2 | **1.2" 32×32 mm Blue 8×8 LED Matrix w/ HT16K33 I2C Backpack (`40.8×32.0 mm`)** | Direct Pi 4 `I2C1` animated blue eyes (`0x70` / `0x71`) | Symmetric big `Ø48 mm` eyes (`40.8×32.0 mm` PCB, AliExpress ~$6.95 ea, select Blue) — **zero Pico 2 / DIP / MAX7219!** |
 | 1 | **Original Raspberry Pi Camera Module rev 1.3** (OV5647) + `30 cm` CSI FFC | Head chin camera (`9.46 mm` true lens offset) | Seated in `ParametricHeadFront` + `CameraBackRetainer` |
 | 1 | **GY-521 MPU-6050 6-Axis Head IMU** (`I2C 0x68`, `21.2×16.4×3.3 mm`, ~€1.50–€4) | Head-pat, tip-over safety & gravity leveling | Bolted dead-level on `HeadIMUMount` (shares 4 head I2C wires!) |
 | 1 | **Seeed Studio ReSpeaker Lite** (`SKU 107990273`, XMOS XU316, `35×86 mm`) | Far-field 2-mic AEC/NS/AGC + onboard `5 W` speaker amp | Edge-clamped in front half of `ParametricFoot` (`AudioEdgeClampL/R`) |
@@ -120,7 +120,7 @@
 1. Print all `32` STLs from `outputs/cad/stl/` and clean any support material from internal registration lips and captive hex nut slots.
 2. Pre-seat all captive M2.5 and M3 hex nuts into their pockets (`ParametricFoot`, `ParametricBodyLower`, `BearingCarrierRiser`, `NativeNeckCarrier`, `Pi4FanCarrier`).
 3. **Pre-configure ALL 7 FEETECH SCS0009 servo IDs on the bench** (connect one at a time to **Waveshare Bus Servo Adapter A** powered at `6.0 V`): assign IDs **`1–6`** to the 6 head servos and ID **`7`** to the body yaw servo, and center every servo to its neutral midpoint (`512`).
-4. Solder both **Adafruit 959** blue 8×8 matrices onto their HT16K33 I2C backpacks; **bridge jumper `A0`** on the **right-eye** backpack so Left = `0x70` and Right = `0x71`.
+4. Solder both **1.2" 32×32 Blue HT16K33** I2C matrices onto their HT16K33 I2C backpacks; **bridge jumper `A0`** on the **right-eye** backpack so Left = `0x70` and Right = `0x71`.
 
 ---
 
@@ -198,7 +198,7 @@
 
 1. Route **just 2 lightweight harnesses** upward through the central Tricap opening before closing the shell:
    - **`30 cm` 15-pin CSI camera ribbon** (from Pi 4 CSI port)
-   - **4-wire thin `28 AWG` silicone I2C harness** (`3.3 V, GND, SDA, SCL` from Pi 4 GPIO pins `1, 6, 3, 5` for both Adafruit 959 eyes + GY-521 IMU!)
+   - **4-wire thin `28 AWG` silicone I2C harness** (`3.3 V, GND, SDA, SCL` from Pi 4 GPIO pins `1, 6, 3, 5` for both 1.2" 32×32 HT16K33 eyes + GY-521 IMU!)
 2. Align `ParametricBodyUpper`'s front speaker grille (`+X`) and rear cooling vents (`+120°`), slide its unobstructed hollow lower rim straight down over `ParametricBodyLower`'s `+7 mm` step-lip (`0.35 mm` FDM slip clearance), and drive the **4 external radial `M2.5×6` countersunk screws** cleanly from the outside (`30°, 150°, 210°, 330°`).
 
 ---
@@ -216,10 +216,10 @@
 ### Step 9 — Head Front Optical Subassembly (Direct I2C Blue Eyes & Pi Camera)
 ![Step 09 — Head Optical Subassembly](images/step09_head_optics.png)
 
-**Parts:** `ParametricHeadFront`, `ParametricGlasses`, `EyeBezelLeft/Right`, `EyeDiffuserLeft/Right`, `MatrixLeft/RightCassette`, `MatrixLeft/RightBackRetainer`, `2× Adafruit 959 Blue 8×8 I2C Matrices` (`0x70` left / `0x71` right), `Pi Camera rev 1.3`, `CameraBackRetainer`, M2 screws.
+**Parts:** `ParametricHeadFront`, `ParametricGlasses`, `EyeBezelLeft/Right`, `EyeDiffuserLeft/Right`, `MatrixLeft/RightCassette`, `MatrixLeft/RightBackRetainer`, `2× 1.2" 32×32 Blue HT16K33 I2C Matrices` (`0x70` left / `0x71` right), `Pi Camera rev 1.3`, `CameraBackRetainer`, M2 screws.
 
 1. Fasten `ParametricGlasses` into `ParametricHeadFront` (`4× M2×12`), then seat `EyeBezelLeft/Right` and `0.8 mm` `EyeDiffuserLeft/Right`.
-2. Seat the two **Adafruit 959** assemblies (`20×20` front matrix + `20×28` I2C backpack behind) into `MatrixLeftCassette` and `MatrixRightCassette`, bolt cassettes to `ParametricHeadFront` (`4× M2×10`), and clamp behind with `MatrixLeftBackRetainer` & `MatrixRightBackRetainer` (`4× M2×8` — open rear windows expose the 4-pin I2C headers!).
+2. Seat the two **1.2" 32×32 Blue HT16K33** I2C matrices (`40.8×32.0 mm` PCB) into `MatrixLeftCassette` and `MatrixRightCassette`, bolt cassettes to `ParametricHeadFront` (`4× M2×10`), and clamp behind with `MatrixLeftBackRetainer` & `MatrixRightBackRetainer` (`4× M2×8` — open rear windows expose the 4-pin I2C headers!).
 3. Daisy-chain the 4 thin I2C wires (`3.3 V, GND, SDA, SCL`) between the left (`0x70`) and right (`0x71`) backpacks.
 4. Seat **Pi Camera rev 1.3** into the chin guide pocket (`9.46 mm` lens offset matches aperture dead-center!), connect the CSI ribbon, and lock with `CameraBackRetainer` (`2× M2×6`).
 
@@ -245,7 +245,7 @@
 - **Verify buck outputs before connecting loads:** Measure Buck 1 (`5.00 V ± 0.15 V`) and Buck 2 (`6.00 V ± 0.15 V`) with a multimeter before plugging in Pi 4 or the servo bus.
 - **Never bridge `5.0 V` and `6.0 V` outputs:** Buck 1 and Buck 2 share **GND only** — isolating them prevents servo acceleration spikes from browning out the Raspberry Pi 4.
 - **Never power servos from Pi USB:** All `7×` SCS0009 draw `6.0 V` exclusively from Buck 2 through the Waveshare Adapter (A) screw terminal & 8-Port Hub.
-- **3.3 V safe I2C eyes:** Power both Adafruit 959 backpacks from Pi 4 **`3.3 V` (Pin 1)** — zero level shifter required, 100% safe for Pi 4 GPIO, and soft kid-friendly brightness behind the `0.8 mm` diffusers.
+- **3.3 V safe I2C eyes:** Power both HT16K33 I2C eye modules from Pi 4 **`3.3 V` (Pin 1)** — zero level shifter required, 100% safe for Pi 4 GPIO, and soft kid-friendly brightness behind the `0.8 mm` diffusers.
 
 ### A. Raspberry Pi 4 Port & GPIO Map
 | Pi 4 Port / Pin | Connected To | Notes |
@@ -255,11 +255,11 @@
 | **USB-A #2** | **Seeed ReSpeaker Lite** (`USB-C`) | Flexible USB cable through `FixedTurnHub` `±60°` S-loop (audio + 5 V power) |
 | **USB-A #3 & #4** | **Free Spares** | Available for future expansion / debug |
 | **CSI Port** | **Pi Camera rev 1.3** (`30 cm` 15-pin FFC) | Routed cleanly through `NativeNeckCarrier` `Ø22 mm` bore |
-| **GPIO Pin 1 / 3 / 5 / 6** | **2× Adafruit 959 Blue Eyes + GY-521 IMU** | `3.3 V` (Pin 1), `SDA1` (Pin 3), `SCL1` (Pin 5), `GND` (Pin 6) — Eyes `0x70`/`0x71`, IMU `0x68` |
+| **GPIO Pin 1 / 3 / 5 / 6** | **2× 1.2" 32×32 Blue HT16K33 Eyes + GY-521 IMU** | `3.3 V` (Pin 1), `SDA1` (Pin 3), `SCL1` (Pin 5), `GND` (Pin 6) — Eyes `0x70`/`0x71`, IMU `0x68` |
 | **GPIO Pin 4 / 8 / 9** | **Official Pi 4 Case Fan** | `5 V` (Pin 4), `GPIO14` (Pin 8), `GND` (Pin 9) — enable in `raspi-config` |
 
 ### B. Moving Head I2C Eye Wiring (4 Thin Wires Total!)
-| Wire | Pi 4 Header Pin | Left Adafruit 959 (`0x70`) | Right Adafruit 959 (`0x71`, bridge `A0`) |
+| Wire | Pi 4 Header Pin | Left HT16K33 Eye (`0x70`) | Right HT16K33 Eye (`0x71`, bridge `A0`) |
 |---|---|---|---|
 | **3.3 V Power** | Pin 1 (`3V3`) | `+` / `VCC` | `+` / `VCC` |
 | **Ground** | Pin 6 (`GND`) | `-` / `GND` | `-` / `GND` |

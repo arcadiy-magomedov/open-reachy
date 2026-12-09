@@ -154,9 +154,9 @@
   <text x="1048" y="140" font-size="14" font-weight="700" fill="#1e40af">4. MOVING HEAD (6-DOF)</text>
 
   <rect x="1048" y="168" width="228" height="225" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="2.5"/>
-  <text x="1062" y="194" font-size="14" font-weight="700" fill="#0f172a">2× Adafruit 959 Blue</text>
+  <text x="1062" y="194" font-size="14" font-weight="700" fill="#0f172a">2× 1.2" 32×32 HT16K33 Blue</text>
   <text x="1062" y="213" font-size="14" font-weight="700" fill="#0f172a">8×8 I2C LED Eyes</text>
-  <text x="1062" y="234" font-size="11.5" fill="#2563eb">HT16K33 Backpack (20×28 mm)</text>
+  <text x="1062" y="234" font-size="11.5" fill="#2563eb">HT16K33 I2C (40.8×32.0 mm)</text>
   <text x="1062" y="256" font-size="12" fill="#334155">• Left Eye: I2C addr 0x70</text>
   <text x="1062" y="276" font-size="12" fill="#334155">• Right Eye: 0x71 (bridge A0)</text>
   <text x="1062" y="296" font-size="12" fill="#334155">• Direct Pi 4 I2C1 (3.3 V)</text>
@@ -200,7 +200,7 @@
   <path d="M542 392 L512 392 L512 520 L494 520" stroke="#2563eb" stroke-width="2.5" fill="none" marker-end="url(#arr-data)"/>
   <!-- ReSpeaker -> Speaker -->
   <path d="M494 574 L542 574" stroke="#7c3aed" stroke-width="2.5" fill="none" marker-end="url(#arr-aud)"/>
-  <!-- Pi 4 I2C -> Adafruit 959 Eyes -->
+  <!-- Pi 4 I2C -> 1.2" 32×32 HT16K33 Eyes -->
   <path d="M767 450 L778 450 L778 272 L1048 272" stroke="#2563eb" stroke-width="2.5" fill="none" marker-end="url(#arr-data)"/>
   <!-- Pi 4 CSI -> Pi Camera -->
   <path d="M767 430 L1022 430 L1022 495 L1048 495" stroke="#2563eb" stroke-width="2.5" fill="none" marker-end="url(#arr-data)"/>

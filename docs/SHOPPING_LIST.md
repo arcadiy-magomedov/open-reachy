@@ -13,14 +13,14 @@
 
 | Qty | Component | Store (CZ / EU) | Unit Price | Subtotal (CZK / EUR) |
 |---:|---|---|---:|---:|
-| 1 | **Raspberry Pi 4 Model B** + **Pi Camera rev 1.3** | *Already owned* | `0 Kč` | `0 Kč` (`€0`) |
+| 1 | **Raspberry Pi 4 Model B** + **Pi Camera rev 1.3** *(upper chest mount, stock `15 cm` CSI ribbon — zero neck ribbon wear!)* | *Already owned* | `0 Kč` | `0 Kč` (`€0`) |
 | 1 | **[Seeed ReSpeaker Lite (SKU `107990273`, XMOS XU316)](https://www.reichelt.com/ie/en/shop/product/respeaker_lite_2-mic_integrated_ai_algorithms-387219)** | Reichelt EU | `€24.76` | `619 Kč` (`€24.76`) |
 | 1 | **[Visaton FRS 5 X, 8 Ω (art. `2235`)](https://www.reichelt.com/de/en/shop/product/visaton_full-range_speaker_5_cm_8_ohm-100238)** | Reichelt EU | `€11.60` | `290 Kč` (`€11.60`) |
 | 2 | **[Blue `32×32×13 mm` 8×8 MAX7219 Matrix (`variantId=6290`)](https://www.laskakit.cz/en/8x8-led-matice-s-max7219-3mm-cervena/?variantId=6290)** *(SPI daisy-chain)*<br>*Alt I2C (4-wire shared w/ IMU): [2× Adafruit `#1052` `1.2"` Blue HT16K33 (Mouser EU, €10.28 ea)](https://eu.mouser.com/ProductDetail/Adafruit/1052?qs=GURawfaeGuCKHjOtAIrz9g%3D%3D)* | LaskaKit.cz *(CZ)* | `58 Kč` | **`116 Kč` (`€4.64`)**<br>*(I2C alt: `514 Kč` / `€20.56`)* |
 | 1 | **[GY-521 MPU-6050 6-Axis Head IMU (`I2C 0x68`)](https://www.laskakit.cz/en/arduino-gyroskop-a-akcelerometr-gy-521--mpu6050/)** | LaskaKit.cz *(CZ)* | `98 Kč` | `98 Kč` (`€3.92`) |
 | 1 | **[Official Pi 4 Case Fan + Heatsink (`OFI079`)](https://rpishop.cz/aktivni/3244-raspberry-pi-4-case-fan.html)** | RPishop.cz *(CZ)* | `135 Kč` | `135 Kč` (`€5.40`) |
-| 1 set | `30 cm` Pi Camera CSI ribbon, `JST-PH 2.0` speaker pigtail, `28 AWG` wire + optional €1 `3.3V↔5V` shifter | RPishop / LaskaKit *(CZ)* | `~160 Kč` | `160 Kč` (`€6.40`) |
-| | **Stage 1 Subtotal (Start Software & Voice Today!)** | | | **`1 418 Kč` (`~€57`)** *(I2C alt: `1 816 Kč` / `~€73`)* |
+| 1 set | `JST-PH 2.0` speaker pigtail, `28 AWG` flexible silicone neck wire + optional €1 `3.3V↔5V` shifter *(no `30 cm` CSI needed!)* | RPishop / LaskaKit *(CZ)* | `~100 Kč` | `100 Kč` (`€4.00`) |
+| | **Stage 1 Subtotal (Start Software & Voice Today!)** | | | **`1 358 Kč` (`~€54`)** *(I2C alt: `1 756 Kč` / `~€70`)* |
 
 ---
 
@@ -45,9 +45,9 @@
 
 | Build Variant | Total (CZK) | Total (EUR) |
 |---|---:|---:|
-| **Recommended CZ/EU (LaskaKit Blue `MAX7219` + Hobbywing `UBEC-5A`)** | **`6 106 Kč`** | **`~€244`** |
-| **Ultra-Budget CZ/EU (LaskaKit Blue `MAX7219` + LaskaKit `44 Kč` `XL4015`)** | **`5 751 Kč`** | **`~€230`** |
-| **Cleanest 4-Wire I2C Eyes (Mouser Adafruit `#1052` + Hobbywing `UBEC-5A`)** | **`6 504 Kč`** | **`~€260`** |
+| **Recommended CZ/EU (LaskaKit Blue `MAX7219` + Hobbywing `UBEC-5A`)** | **`6 046 Kč`** | **`~€242`** |
+| **Ultra-Budget CZ/EU (LaskaKit Blue `MAX7219` + LaskaKit `44 Kč` `XL4015`)** | **`5 691 Kč`** | **`~€228`** |
+| **Cleanest 4-Wire I2C Eyes (Mouser Adafruit `#1052` + Hobbywing `UBEC-5A`)** | **`6 444 Kč`** | **`~€258`** |
 
 *(Still under half the ~€550 EU price of Reachy Mini Wireless — with zero non-EU customs surprises!)*
 
@@ -64,6 +64,6 @@
 
 | Board | Used Connections | Spare |
 |---|---|---|
-| **Raspberry Pi 4** | • `USB-C` ← Buck 1 (`RPishop TIB055`, `5.0 V 5 A`)<br>• `USB-A #1` → Waveshare Bus Servo Adapter (A)<br>• `USB-A #2` → Seeed ReSpeaker Lite (`USB-C`)<br>• `CSI` → Pi Camera rev 1.3 (`30 cm` FFC)<br>• `SPI0` (`5V, GND, MOSI, SCLK, CE0`) → 2× Blue `32×32` MAX7219 Eyes (daisy-chained) *(or shared `I2C1` if using Adafruit `#1052`)*<br>• `I2C1` (`3.3V, GND, SDA, SCL`) → GY-521 MPU-6050 Head IMU (`0x68`)<br>• `GPIO 4/8/9` → Official Pi 4 Case Fan | **2× USB-A**, 28+ GPIO |
+| **Raspberry Pi 4** | • `USB-C` ← Buck 1 (`RPishop TIB055`, `5.0 V 5 A`)<br>• `USB-A #1` → Waveshare Bus Servo Adapter (A)<br>• `USB-A #2` → Seeed ReSpeaker Lite (`USB-C`)<br>• `CSI` → Pi Camera rev 1.3 (**upper chest mount**, stock `15 cm` ribbon — zero neck ribbon wear!)<br>• `SPI0` (`5V, GND, MOSI, SCLK, CE0`) → 2× Blue `32×32` MAX7219 Eyes (daisy-chained) *(or shared `I2C1` if using Adafruit `#1052`)*<br>• `I2C1` (`3.3V, GND, SDA, SCL`) → GY-521 MPU-6050 Head IMU (`0x68`)<br>• `GPIO 4/8/9` → Official Pi 4 Case Fan | **2× USB-A**, 28+ GPIO |
 | **Waveshare Adapter (A)** | • `USB-C` ← Pi 4 `USB-A #1`<br>• `5264-3P #1` → Body Yaw SC09 (ID `7`)<br>• `5264-3P #2` → DIY 8-Port `5264-3P` Splitter (powered by `6.0 V` Buck 2 via E-stop + `5 A` fuse) → 6× Head SC09 (IDs `1–6`) | 1 splitter port |
 | **Seeed ReSpeaker Lite** | • `USB-C` ← Pi 4 `USB-A #2` · `JST-PH 2.0` → Visaton FRS 5 X (`8 Ω`) | `3.5 mm` jack |

@@ -182,7 +182,8 @@
     "HW_IMU_GY521": {
       "model": "GY-521 MPU-6050 6-Axis IMU Breakout (I2C 0x68, shares head 3.3V I2C1 bus)",
       "verification_status": "provisional_measure_before_print",
-      "source": "https://www.laskakit.cz/en/arduino-gyroskop-a-akcelerometr-gy-521--mpu6050/ and https://www.addicore.com/products/gy-521-mpu6050-3-axis-gyroscope-and-accelerometer-imu (LaskaKit 21x15x1.2 mm bare PCB; generic GY-521 clone envelope 21.2x16.4x3.3 mm, 6.0 mm total Z clearance for right-angle header/wires, 2x M3 holes at 15.1-15.5 mm batch pitch)",
+      "source": "https://www.laskakit.cz/en/arduino-gyroskop-a-akcelerometr-gy-521--mpu6050/ (LA131009: 21 x 15 x 1.2 mm bare PCB). The larger clone envelope and hole pitch are provisional, not vendor tolerances.",
+      "pcb_thickness_mm": 1.2,
       "dimensions_mm": [21.2, 16.4, 3.3],
       "cad_envelope_mm": [21.2, 16.4, 4.5],
       "header_wire_clearance_z_mm": 6.0,
@@ -193,9 +194,56 @@
         "hole_dia_mm": 3.0,
         "fastener": "M3"
       },
-      "provisional_fields": ["hole_pitch_tolerance_mm", "header_height_mm"],
+      "provisional_fields": ["pcb_outline_mm", "hole_dia_mm", "hole_pitch_tolerance_mm", "hole_row_edge_offset_mm", "header_height_mm"],
       "expected_mount_part": "HeadIMUMount",
       "expected_fastener_prefix": "Fast_IMUM3x6_"
+    },
+    "HW_MAX7219_32x32": {
+      "model": "LaskaKit blue 8x8 LED matrix with MAX7219 (LA141011BL)",
+      "quantity": 2,
+      "verification_status": "provisional_measure_before_print",
+      "source": "https://www.laskakit.cz/en/8x8-led-matice-s-max7219-3mm-cervena/?variantId=6290 (32 x 32 mm matrix, nominal 32 x 32 x 13 mm module. Individual layer depths, solder joints and fitted connectors are not dimensioned.)",
+      "dimensions_mm": [13.0, 32.0, 32.0],
+      "emitter_dimensions_mm": [8.0, 32.0, 32.0],
+      "pcb_dimensions_mm": [1.6, 32.0, 32.0],
+      "lit_span_mm": 29.25,
+      "header_clearance_envelope_mm": [5.0, 50.0, 14.0],
+      "provisional_fields": ["total_stack_thickness_mm", "emitter_dimensions_mm", "pcb_dimensions_mm", "lit_span_mm", "header_clearance_envelope_mm", "pcb_edge_solder_clearance_mm"],
+      "expected_mount_part": "Head_Front"
+    },
+    "HW_UpperRodBall": {
+      "model": "Stewart upper eye, reference geometry; check replacement rod ends before printing shims",
+      "quantity": 6,
+      "verification_status": "provisional_measure_before_print",
+      "source": "references/simulation/mjcf/assets/stewart_link_ball__2.stl and stewart_link_rod.stl (Pollen reference 44ef44873ed3e8cb8052801771b799dd85522b6a, see references/hardware/stewart_link_ball__2-metadata.json). Face distances measured from the 42.5 mm ball center, not half the width. https://traxxas.com/5347-large-rod-ends-with-hollow-balls-12 does not specify the seating offsets.",
+      "bore_mm": 3.0,
+      "center_to_inboard_face_mm": 5.0,
+      "center_to_outboard_face_mm": 3.25,
+      "eye_envelope_mm": [12.0, 5.0],
+      "rod_envelope_diameter_mm": 5.5,
+      "provisional_fields": ["bore_mm", "center_to_inboard_face_mm", "center_to_outboard_face_mm", "eye_envelope_mm", "rod_envelope_diameter_mm"],
+      "expected_mount_part": "Head_Rear"
+    },
+    "HW_HeadM3Nut": {
+      "model": "DIN 934 plain M3 hex nut",
+      "quantity": 6,
+      "verification_status": "datasheet_verified",
+      "source": "https://www.accu.co.uk/hexagon-nuts/154935-HPN-M3-A2-BL",
+      "across_flats_mm": 5.5,
+      "thickness_mm": 2.4,
+      "expected_mount_part": "Head_Rear"
+    },
+    "HW_HeadM3Screws": {
+      "model": "ISO 4762 / DIN 912 M3 full-thread socket cap screws",
+      "verification_status": "datasheet_verified",
+      "source": "https://www.accu.co.uk/metric-cap-head-screws/2801-SSC-M3-18-A2 and https://www.accu.co.uk/metric-cap-head-screws/3817-SSCF-M3-6-A2",
+      "nominal_diameter_mm": 3.0,
+      "pitch_mm": 0.5,
+      "head_diameter_mm": 5.5,
+      "head_height_mm": 3.0,
+      "neck_length_mm": 18.0,
+      "imu_length_mm": 6.0,
+      "expected_mount_part": "Head_Rear"
     }
   }
 }

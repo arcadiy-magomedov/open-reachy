@@ -1,0 +1,182 @@
+{
+  "sketches_total": 58,
+  "assembly": {
+    "seam_sweep_mm": [
+      0,
+      0.25,
+      0.5,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      11,
+      13,
+      35
+    ],
+    "cheek_preload_mm": 0.6,
+    "clip_travel_mm": 0.8,
+    "clip_preload_mm": 0.3
+  },
+  "minimum_loft_wall_mm": {
+    "rear": 2.4294,
+    "front": 2.4334
+  },
+  "neck": {
+    "nut_paths": 6,
+    "driver_paths": 6,
+    "max_axis_error_mm": 0.0,
+    "spacer_mm": 1.172,
+    "thread_beyond_nut_mm": 1.378
+  },
+  "imu": {
+    "pilot_mm": 5.6,
+    "screw_reach_mm": 4.8,
+    "driver_paths": 2,
+    "edge_hole_pitch_mm": 15.5
+  },
+  "motion_clearances": {
+    "neutral": {
+      "torso_mm": 35.084,
+      "rod_mm": 2.238
+    },
+    "x_-10": {
+      "torso_mm": 27.219,
+      "rod_mm": 2.042
+    },
+    "y_-10": {
+      "torso_mm": 34.978,
+      "rod_mm": 1.886
+    },
+    "z_-10": {
+      "torso_mm": 26.994,
+      "rod_mm": 2.238
+    },
+    "roll_-20": {
+      "torso_mm": 18.138,
+      "rod_mm": 1.121
+    },
+    "pitch_-20": {
+      "torso_mm": 32.842,
+      "rod_mm": 0.971
+    },
+    "yaw_-25": {
+      "torso_mm": 25.831,
+      "rod_mm": 1.578
+    },
+    "comboA_-1": {
+      "torso_mm": 22.207,
+      "rod_mm": 1.047
+    },
+    "comboB_-1": {
+      "torso_mm": 25.635,
+      "rod_mm": 0.672
+    },
+    "comboC_-1": {
+      "torso_mm": 10.285,
+      "rod_mm": 0.329
+    },
+    "x_10": {
+      "torso_mm": 30.128,
+      "rod_mm": 1.827
+    },
+    "y_10": {
+      "torso_mm": 34.978,
+      "rod_mm": 1.886
+    },
+    "z_10": {
+      "torso_mm": 40.76,
+      "rod_mm": 2.238
+    },
+    "roll_20": {
+      "torso_mm": 18.138,
+      "rod_mm": 1.121
+    },
+    "pitch_20": {
+      "torso_mm": 19.57,
+      "rod_mm": 1.531
+    },
+    "yaw_25": {
+      "torso_mm": 25.831,
+      "rod_mm": 1.578
+    },
+    "comboA_1": {
+      "torso_mm": 2.389,
+      "rod_mm": 0.574
+    },
+    "comboB_1": {
+      "torso_mm": 16.83,
+      "rod_mm": 0.756
+    },
+    "comboC_1": {
+      "torso_mm": 14.618,
+      "rod_mm": 0.605
+    }
+  },
+  "provisional": {
+    "HW_MAX7219_32x32": [
+      "total_stack_thickness_mm",
+      "emitter_dimensions_mm",
+      "pcb_dimensions_mm",
+      "lit_span_mm",
+      "header_clearance_envelope_mm",
+      "pcb_edge_solder_clearance_mm"
+    ],
+    "HW_IMU_GY521": [
+      "pcb_outline_mm",
+      "hole_dia_mm",
+      "hole_pitch_tolerance_mm",
+      "hole_row_edge_offset_mm",
+      "header_height_mm"
+    ],
+    "HW_UpperRodBall": [
+      "bore_mm",
+      "center_to_inboard_face_mm",
+      "center_to_outboard_face_mm",
+      "eye_envelope_mm",
+      "rod_envelope_diameter_mm"
+    ]
+  },
+  "stls": {
+    "Head_Front": {
+      "facets": 28154,
+      "size_mm": [
+        116.276,
+        181.132,
+        32.8
+      ],
+      "volume_cm3": 94.1277
+    },
+    "Head_Rear": {
+      "facets": 44380,
+      "size_mm": [
+        138.47,
+        181.132,
+        92.368
+      ],
+      "volume_cm3": 186.7193
+    },
+    "RodSpacer": {
+      "facets": 560,
+      "size_mm": [
+        5.494,
+        5.5,
+        1.172
+      ],
+      "volume_cm3": 0.0172
+    },
+    "EyeSocketFit": {
+      "facets": 2140,
+      "size_mm": [
+        55.0,
+        54.998,
+        32.8
+      ],
+      "volume_cm3": 13.4336
+    }
+  },
+  "all_passed": true
+}

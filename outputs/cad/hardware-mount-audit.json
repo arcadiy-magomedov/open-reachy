@@ -39,6 +39,14 @@
             "hole_pitch_tolerance_mm",
             "header_height_mm"
           ]
+        },
+        {
+          "component": "HW_MAX7219_32x32",
+          "provisional_fields": [
+            "pcb_overhang_length_mm",
+            "pcb_mounting_hole_pitch_mm",
+            "header_pin_clearance_mm"
+          ]
         }
       ]
     },

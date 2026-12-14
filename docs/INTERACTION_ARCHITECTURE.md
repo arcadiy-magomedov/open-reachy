@@ -100,7 +100,54 @@ Inspired by Pollen Robotics' `idle_policy.py` and tuned for Open Reachy's antenn
 
 ---
 
-## 6. Software Implementation Status & Pi 4 Integration Roadmap
+## 6. Cross-Platform Companion Display Daemon (Windows & macOS via MCP)
+
+Voice alone struggles with diagrams, math steps, spelling, and maps—yet putting a screen on the robot's face turns it into a tablet instead of a cute desk buddy. Instead, a tiny **background popup daemon** runs silently on the child's **Windows or macOS** computer and turns the monitor into Open Reachy's on-demand shared whiteboard.
+
+```text
+┌──────────────────────────────┐   MCP over LAN (HTTP/SSE + Pairing Token)   ┌──────────────────────────────────┐
+│  Pi 4 Robot / LAN Voice Core │ ──────────────────────────────────────────► │  Kid's PC Background Daemon      │
+│  (speech-to-speech + tools)  │ ◄────────────────────────────────────────── │  (Win/macOS System Tray Service) │
+└──────────────────────────────┘   UI Events (quiz click, dismiss, expand)   └────────────────┬─────────────────┘
+                                                                                              │ spawns / updates
+                                                                                              ▼
+                                                                             ┌──────────────────────────────────┐
+                                                                             │  Native WebView Popup Window     │
+                                                                             │  • Corner Glance Card (non-focus)│
+                                                                             │  • Center Socratic Whiteboard    │
+                                                                             │  • Visual Focus Timer            │
+                                                                             └──────────────────────────────────┘
+```
+
+### A. Zero-Clutter "Popup-on-Demand" UX Rules
+- **Silent until needed:** No permanent dashboard cluttering the desktop; her computer stays a normal computer until the robot has something visual to show.
+- **Named Reusable Window Slots (`card`, `whiteboard`, `timer`):** Updating an existing slot replaces its content cleanly so an LLM can never spawn-bomb dozens of overlapping windows.
+- **Non-Focus-Stealing Corner Mode:** Quick facts, trilingual RU/CS/EN word cards, live subtitles, and timers slide in at a screen corner **without stealing keyboard focus** from games or homework, and auto-dismiss or close with `Esc` / `×`.
+- **Non-Blocking Bidirectional Communication:** Display commands return immediately so voice conversation and barge-in never stall while the child reads or thinks; a dedicated asynchronous return path feeds screen interactions (quiz selections, widget inputs, timer completion, dismissals) back to the robot to drive both immediate local reflexes (eyes/chirps) and spoken follow-up.
+- **Gaze Sync:** Configuring whether the robot sits to the `left` or `right` of the monitor lets the LED eyes glance toward the popup when displaying a visual, then snap back to the child.
+
+### B. Minimal MCP Display Tool Surface
+| MCP Tool | Purpose |
+|---|---|
+| `display_card` | Pop up a concise corner card (trilingual RU/CS/EN vocabulary, syllable breakdown, fact summary). |
+| `display_visual` | Render an SVG diagram, Mermaid chart, or step-by-step Socratic math/spelling board (`reveal_step` progression). |
+| `display_widget` | Open a sandboxed interactive micro-toy (draggable analog clock, fraction pies, moon-phase slider, curated map pin). |
+| `display_quiz` | Show clickable multiple-choice or matching cards and return the child's selection to the robot. |
+| `display_timer` | Launch a visual corner countdown (reading / homework rocket) with a completion callback. |
+| `dismiss_display` | Gracefully close a named popup slot (`card`, `whiteboard`, `timer`, or `all`). |
+
+### C. Cross-Platform Packaging Options (Windows + macOS)
+1. **Fast v1 Prototype — Python Tray Daemon (`FastMCP` + `pywebview`):** Lives directly in this repo (`uv`), uses native OS webviews (`WKWebView` on macOS, `WebView2` on Windows — zero bundled Chromium), runs the GUI loop on the main thread and the LAN MCP HTTP/SSE server on a background thread.
+2. **Polished Release — Tauri v2 Tray Daemon (Rust + lightweight HTML/JS):** Compiles to a single `~5–8 MB` native Windows/macOS installer with built-in system tray, multi-window corner positioning, non-focus-stealing window flags, and auto-start at login.
+
+### D. Hard Child-Safety & OS Sandbox Boundary
+- **Strictly display-only tools:** The daemon exposes **zero** shell, filesystem, process-control, or arbitrary URL-opening MCP tools—even a malformed LLM tool call can only draw inside a disposable popup window.
+- **Strict Content Security Policy (CSP):** Rendered HTML/SVG runs inside a locked-down sandbox (`default-src 'none'; img-src data:; style-src 'unsafe-inline'`) with external network requests blocked (only optional local Kiwix / allowlisted Wikimedia & NASA asset proxy).
+- **Zero-Config Safe LAN Pairing:** Auto-discovers via mDNS (`reachy-display.local`), requires a one-time **4-digit on-screen pairing PIN** to issue a local bearer token, and includes a tray-icon **"Pause Popups"** toggle (plus optional PIN-locked parent quiet hours).
+
+---
+
+## 7. Software Implementation Status & Pi 4 Integration Roadmap
 
 | Module | Status | Location / Notes |
 |---|---|---|
@@ -109,6 +156,7 @@ Inspired by Pollen Robotics' `idle_policy.py` and tuned for Open Reachy's antenn
 | **Polyglot Standby/Wake State Machine, Layers A+B+D, Socratic & Dual Safety Guard** | **Built & Unit-Tested** | `interaction/` (`tests/test_interaction.py`, 47/47 total pytest passing) |
 | **On-Device Piper TTS Wrapper (RU/CS/EN) & WALL-E Chirp Synth** | **Built & Unit-Tested** | `interaction/voice.py` (standalone Pi 4 fallback + instant `<20 ms` chirps) |
 | **[`huggingface/speech-to-speech`](https://github.com/huggingface/speech-to-speech) Realtime Voice Bridge** (`Silero VAD → STT → Qwen3.5-4B → TTS`, OpenAI Realtime WS, `--diarization`, `--enable_visemes`, `--tool-module`) | **Planned (v1 Speech Core)** | Run `speech-to-speech serve` on LAN Apple Silicon Mac / GPU host; Pi 4 streams ReSpeaker Lite audio over `ws://<host>:8765/v1/realtime` with RU/CS/EN STT/TTS selection & pre-TTS child-safety filter |
+| **Cross-Platform Companion Display Daemon** (Win/macOS Tray + LAN MCP Server + Native WebView Popups) | **Planned (v1.1 Multimodal)** | `FastMCP` + `pywebview` prototype (or Tauri v2 native tray app) exposing strictly sandboxed `display_*` tools + Gaze Sync |
 | **Weighted Idle Curiosity Engine** (60/16/16/8% micro-behaviors + VAD freeze) | **Planned (v1 Pi Runtime)** | Plugs into `robot_runtime/planner.py` additive layer |
 | **Speech Audio-Envelope & Viseme Head-Bob Follower** (50 Hz RMS → pitch/roll nods) | **Planned (v1 Pi Runtime)** | Consumes Realtime / Piper PCM playback frames + optional `--enable_visemes` events |
 | **Pi Camera v1.3 Face Tracker** (2–5 FPS OpenCV/MediaPipe) | **Planned (v1 Pi Runtime)** | Supplies Layer B `face_present` + smooth eye-contact gaze target |
@@ -117,7 +165,7 @@ Inspired by Pollen Robotics' `idle_policy.py` and tuned for Open Reachy's antenn
 
 ---
 
-## 7. Physical & Hardware Safety Reminders
+## 8. Physical & Hardware Safety Reminders
 - Add non-slip silicone desk pads + `~150–200 g` ballast inside `ParametricFoot` to prevent tip-over if a cord is tugged.
 - Keep `FEETECH SCS0009` torque limits conservative (`60°/s`, `90°/s²` yaw; gentle head limits) so exposed Stewart neck rods stall harmlessly on finger contact.
 - Use ReSpeaker Lite's onboard RGB LED (or rear status LED) as an unmistakable active-listening indicator.

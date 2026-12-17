@@ -1,0 +1,1370 @@
+{
+  "status": "Offline comparison only; not physical validation or motor commands",
+  "model": "MuJoCo fixed base, six 85 mm rods, reference pivot frames and limits. Every radius re-solves IK. Total head load distributed like the perforated CAD shells. No collisions, backlash, cable drag, motor thermal model or measured servo dynamics. A transient peak above rated is not itself a continuous overload.",
+  "inputs": {
+    "shell": {
+      "volume_cm3": 270.2633,
+      "com_from_joint_plane_mm": [
+        8.0316,
+        0.2247,
+        66.6011
+      ],
+      "inertia_per_kg_about_com_m2": [
+        [
+          0.0044498661,
+          1.6279e-06,
+          -7.78203e-05
+        ],
+        [
+          1.6279e-06,
+          0.0028287758,
+          9.4117e-06
+        ],
+        [
+          -7.78203e-05,
+          9.4117e-06,
+          0.0037449891
+        ]
+      ]
+    },
+    "arm_g": 4.0,
+    "rod_g": 5.0,
+    "position_gain_nm_rad": 4.0,
+    "damping_nm_s_rad": 0.06,
+    "step_s": 0.00025,
+    "settle_each_end_s": 0.4,
+    "quantization_deg": 0.29296875,
+    "reference_6v": {
+      "rated_nm": 0.073549875,
+      "stall_nm": 0.22555294999999997,
+      "no_load_deg_s": 599.9999999999999
+    }
+  },
+  "gestures": {
+    "nod": "3 cycles at 3 Hz, 6 deg pitch, 35% decay",
+    "shake": "3 cycles at 2.5 Hz, 9 deg yaw",
+    "bounce": "4 cycles at 3 Hz, 3 mm heave plus 3 deg alternating roll"
+  },
+  "runs": [
+    {
+      "crank_mm": 25,
+      "mass_g": 250,
+      "gesture": "nod",
+      "hz": 50,
+      "cycle_peak_to_peak_deg": [
+        9.21,
+        9.77,
+        7.1
+      ],
+      "peak_nm": 0.14743,
+      "max_servo_rms_nm": 0.02481,
+      "any_over_rated_ms": 43,
+      "peak_servo_deg_s": 179.23,
+      "peak_rotation_error_deg": 2.747,
+      "peak_position_error_mm": 0.46,
+      "max_closure_um": 5.93
+    },
+    {
+      "crank_mm": 25,
+      "mass_g": 250,
+      "gesture": "nod",
+      "hz": 100,
+      "cycle_peak_to_peak_deg": [
+        9.24,
+        9.82,
+        7.14
+      ],
+      "peak_nm": 0.07987,
+      "max_servo_rms_nm": 0.01856,
+      "any_over_rated_ms": 0,
+      "peak_servo_deg_s": 154.46,
+      "peak_rotation_error_deg": 2.176,
+      "peak_position_error_mm": 0.358,
+      "max_closure_um": 3.37
+    },
+    {
+      "crank_mm": 25,
+      "mass_g": 250,
+      "gesture": "shake",
+      "hz": 50,
+      "cycle_peak_to_peak_deg": [
+        17.32,
+        20.4,
+        17.66
+      ],
+      "peak_nm": 0.08886,
+      "max_servo_rms_nm": 0.02697,
+      "any_over_rated_ms": 13,
+      "peak_servo_deg_s": 67.29,
+      "peak_rotation_error_deg": 5.124,
+      "peak_position_error_mm": 0.194,
+      "max_closure_um": 5.45
+    },
+    {
+      "crank_mm": 25,
+      "mass_g": 250,
+      "gesture": "shake",
+      "hz": 100,
+      "cycle_peak_to_peak_deg": [
+        17.21,
+        20.06,
+        17.44
+      ],
+      "peak_nm": 0.07704,
+      "max_servo_rms_nm": 0.0256,
+      "any_over_rated_ms": 1,
+      "peak_servo_deg_s": 64.15,
+      "peak_rotation_error_deg": 4.271,
+      "peak_position_error_mm": 0.192,
+      "max_closure_um": 4.85
+    },
+    {
+      "crank_mm": 25,
+      "mass_g": 250,
+      "gesture": "bounce",
+      "hz": 50,
+      "cycle_peak_to_peak_mm": [
+        4.86,
+        5.8,
+        5.83,
+        4.75
+      ],
+      "peak_nm": 0.16325,
+      "max_servo_rms_nm": 0.01976,
+      "any_over_rated_ms": 16,
+      "peak_servo_deg_s": 282.57,
+      "peak_rotation_error_deg": 0.808,
+      "peak_position_error_mm": 1.533,
+      "max_closure_um": 4.06
+    },
+    {
+      "crank_mm": 25,
+      "mass_g": 250,
+      "gesture": "bounce",
+      "hz": 100,
+      "cycle_peak_to_peak_mm": [
+        4.84,
+        5.81,
+        5.82,
+        4.8
+      ],
+      "peak_nm": 0.09296,
+      "max_servo_rms_nm": 0.01747,
+      "any_over_rated_ms": 2,
+      "peak_servo_deg_s": 222.6,
+      "peak_rotation_error_deg": 0.657,
+      "peak_position_error_mm": 1.175,
+      "max_closure_um": 2.37
+    },
+    {
+      "crank_mm": 25,
+      "mass_g": 300,
+      "gesture": "nod",
+      "hz": 50,
+      "cycle_peak_to_peak_deg": [
+        9.27,
+        9.83,
+        7.15
+      ],
+      "peak_nm": 0.14813,
+      "max_servo_rms_nm": 0.0269,
+      "any_over_rated_ms": 51,
+      "peak_servo_deg_s": 176.27,
+      "peak_rotation_error_deg": 2.769,
+      "peak_position_error_mm": 0.525,
+      "max_closure_um": 6.42
+    },
+    {
+      "crank_mm": 25,
+      "mass_g": 300,
+      "gesture": "nod",
+      "hz": 100,
+      "cycle_peak_to_peak_deg": [
+        9.3,
+        9.87,
+        7.19
+      ],
+      "peak_nm": 0.08627,
+      "max_servo_rms_nm": 0.02131,
+      "any_over_rated_ms": 2,
+      "peak_servo_deg_s": 154.64,
+      "peak_rotation_error_deg": 2.206,
+      "peak_position_error_mm": 0.422,
+      "max_closure_um": 3.99
+    },
+    {
+      "crank_mm": 25,
+      "mass_g": 300,
+      "gesture": "shake",
+      "hz": 50,
+      "cycle_peak_to_peak_deg": [
+        17.9,
+        20.94,
+        18.27
+      ],
+      "peak_nm": 0.10361,
+      "max_servo_rms_nm": 0.0324,
+      "any_over_rated_ms": 43,
+      "peak_servo_deg_s": 72.8,
+      "peak_rotation_error_deg": 5.672,
+      "peak_position_error_mm": 0.233,
+      "max_closure_um": 6.5
+    },
+    {
+      "crank_mm": 25,
+      "mass_g": 300,
+      "gesture": "shake",
+      "hz": 100,
+      "cycle_peak_to_peak_deg": [
+        17.78,
+        20.6,
+        18.04
+      ],
+      "peak_nm": 0.09144,
+      "max_servo_rms_nm": 0.03123,
+      "any_over_rated_ms": 44,
+      "peak_servo_deg_s": 69.99,
+      "peak_rotation_error_deg": 4.839,
+      "peak_position_error_mm": 0.233,
+      "max_closure_um": 5.86
+    },
+    {
+      "crank_mm": 25,
+      "mass_g": 300,
+      "gesture": "bounce",
+      "hz": 50,
+      "cycle_peak_to_peak_mm": [
+        4.86,
+        5.8,
+        5.84,
+        4.75
+      ],
+      "peak_nm": 0.17559,
+      "max_servo_rms_nm": 0.02265,
+      "any_over_rated_ms": 20,
+      "peak_servo_deg_s": 280.55,
+      "peak_rotation_error_deg": 0.81,
+      "peak_position_error_mm": 1.544,
+      "max_closure_um": 4.29
+    },
+    {
+      "crank_mm": 25,
+      "mass_g": 300,
+      "gesture": "bounce",
+      "hz": 100,
+      "cycle_peak_to_peak_mm": [
+        4.85,
+        5.81,
+        5.83,
+        4.81
+      ],
+      "peak_nm": 0.09959,
+      "max_servo_rms_nm": 0.02038,
+      "any_over_rated_ms": 5,
+      "peak_servo_deg_s": 220.9,
+      "peak_rotation_error_deg": 0.671,
+      "peak_position_error_mm": 1.187,
+      "max_closure_um": 2.64
+    },
+    {
+      "crank_mm": 25,
+      "mass_g": 350,
+      "gesture": "nod",
+      "hz": 50,
+      "cycle_peak_to_peak_deg": [
+        9.32,
+        9.88,
+        7.2
+      ],
+      "peak_nm": 0.14897,
+      "max_servo_rms_nm": 0.02935,
+      "any_over_rated_ms": 60,
+      "peak_servo_deg_s": 174.27,
+      "peak_rotation_error_deg": 2.794,
+      "peak_position_error_mm": 0.593,
+      "max_closure_um": 6.93
+    },
+    {
+      "crank_mm": 25,
+      "mass_g": 350,
+      "gesture": "nod",
+      "hz": 100,
+      "cycle_peak_to_peak_deg": [
+        9.36,
+        9.93,
+        7.25
+      ],
+      "peak_nm": 0.09367,
+      "max_servo_rms_nm": 0.0242,
+      "any_over_rated_ms": 6,
+      "peak_servo_deg_s": 155.32,
+      "peak_rotation_error_deg": 2.239,
+      "peak_position_error_mm": 0.49,
+      "max_closure_um": 4.63
+    },
+    {
+      "crank_mm": 25,
+      "mass_g": 350,
+      "gesture": "shake",
+      "hz": 50,
+      "cycle_peak_to_peak_deg": [
+        18.61,
+        21.51,
+        18.91
+      ],
+      "peak_nm": 0.12056,
+      "max_servo_rms_nm": 0.03823,
+      "any_over_rated_ms": 148,
+      "peak_servo_deg_s": 77.49,
+      "peak_rotation_error_deg": 6.211,
+      "peak_position_error_mm": 0.273,
+      "max_closure_um": 7.44
+    },
+    {
+      "crank_mm": 25,
+      "mass_g": 350,
+      "gesture": "shake",
+      "hz": 100,
+      "cycle_peak_to_peak_deg": [
+        18.48,
+        21.16,
+        18.66
+      ],
+      "peak_nm": 0.10478,
+      "max_servo_rms_nm": 0.0372,
+      "any_over_rated_ms": 115,
+      "peak_servo_deg_s": 75.62,
+      "peak_rotation_error_deg": 5.405,
+      "peak_position_error_mm": 0.277,
+      "max_closure_um": 6.74
+    },
+    {
+      "crank_mm": 25,
+      "mass_g": 350,
+      "gesture": "bounce",
+      "hz": 50,
+      "cycle_peak_to_peak_mm": [
+        4.87,
+        5.81,
+        5.84,
+        4.76
+      ],
+      "peak_nm": 0.18604,
+      "max_servo_rms_nm": 0.02554,
+      "any_over_rated_ms": 25,
+      "peak_servo_deg_s": 278.3,
+      "peak_rotation_error_deg": 0.815,
+      "peak_position_error_mm": 1.554,
+      "max_closure_um": 4.51
+    },
+    {
+      "crank_mm": 25,
+      "mass_g": 350,
+      "gesture": "bounce",
+      "hz": 100,
+      "cycle_peak_to_peak_mm": [
+        4.85,
+        5.82,
+        5.83,
+        4.81
+      ],
+      "peak_nm": 0.10507,
+      "max_servo_rms_nm": 0.0233,
+      "any_over_rated_ms": 8,
+      "peak_servo_deg_s": 219.55,
+      "peak_rotation_error_deg": 0.691,
+      "peak_position_error_mm": 1.198,
+      "max_closure_um": 2.98
+    },
+    {
+      "crank_mm": 25,
+      "mass_g": 400,
+      "gesture": "nod",
+      "hz": 50,
+      "cycle_peak_to_peak_deg": [
+        9.38,
+        9.94,
+        7.26
+      ],
+      "peak_nm": 0.15189,
+      "max_servo_rms_nm": 0.03193,
+      "any_over_rated_ms": 69,
+      "peak_servo_deg_s": 173.01,
+      "peak_rotation_error_deg": 2.821,
+      "peak_position_error_mm": 0.664,
+      "max_closure_um": 7.5
+    },
+    {
+      "crank_mm": 25,
+      "mass_g": 400,
+      "gesture": "nod",
+      "hz": 100,
+      "cycle_peak_to_peak_deg": [
+        9.42,
+        9.99,
+        7.3
+      ],
+      "peak_nm": 0.10206,
+      "max_servo_rms_nm": 0.0272,
+      "any_over_rated_ms": 14,
+      "peak_servo_deg_s": 156.33,
+      "peak_rotation_error_deg": 2.273,
+      "peak_position_error_mm": 0.561,
+      "max_closure_um": 5.28
+    },
+    {
+      "crank_mm": 25,
+      "mass_g": 400,
+      "gesture": "shake",
+      "hz": 50,
+      "cycle_peak_to_peak_deg": [
+        19.4,
+        22.07,
+        19.58
+      ],
+      "peak_nm": 0.1382,
+      "max_servo_rms_nm": 0.04444,
+      "any_over_rated_ms": 345,
+      "peak_servo_deg_s": 80.9,
+      "peak_rotation_error_deg": 6.726,
+      "peak_position_error_mm": 0.341,
+      "max_closure_um": 8.48
+    },
+    {
+      "crank_mm": 25,
+      "mass_g": 400,
+      "gesture": "shake",
+      "hz": 100,
+      "cycle_peak_to_peak_deg": [
+        19.25,
+        21.72,
+        19.33
+      ],
+      "peak_nm": 0.12274,
+      "max_servo_rms_nm": 0.04349,
+      "any_over_rated_ms": 338,
+      "peak_servo_deg_s": 80.35,
+      "peak_rotation_error_deg": 5.947,
+      "peak_position_error_mm": 0.339,
+      "max_closure_um": 7.68
+    },
+    {
+      "crank_mm": 25,
+      "mass_g": 400,
+      "gesture": "bounce",
+      "hz": 50,
+      "cycle_peak_to_peak_mm": [
+        4.87,
+        5.81,
+        5.85,
+        4.77
+      ],
+      "peak_nm": 0.1947,
+      "max_servo_rms_nm": 0.02844,
+      "any_over_rated_ms": 28,
+      "peak_servo_deg_s": 276.65,
+      "peak_rotation_error_deg": 0.829,
+      "peak_position_error_mm": 1.565,
+      "max_closure_um": 4.74
+    },
+    {
+      "crank_mm": 25,
+      "mass_g": 400,
+      "gesture": "bounce",
+      "hz": 100,
+      "cycle_peak_to_peak_mm": [
+        4.86,
+        5.82,
+        5.84,
+        4.82
+      ],
+      "peak_nm": 0.10952,
+      "max_servo_rms_nm": 0.02623,
+      "any_over_rated_ms": 10,
+      "peak_servo_deg_s": 218.66,
+      "peak_rotation_error_deg": 0.709,
+      "peak_position_error_mm": 1.21,
+      "max_closure_um": 3.37
+    },
+    {
+      "crank_mm": 35,
+      "mass_g": 250,
+      "gesture": "nod",
+      "hz": 50,
+      "cycle_peak_to_peak_deg": [
+        10.02,
+        10.41,
+        7.67
+      ],
+      "peak_nm": 0.10438,
+      "max_servo_rms_nm": 0.0279,
+      "any_over_rated_ms": 22,
+      "peak_servo_deg_s": 102.69,
+      "peak_rotation_error_deg": 3.186,
+      "peak_position_error_mm": 0.429,
+      "max_closure_um": 3.77
+    },
+    {
+      "crank_mm": 35,
+      "mass_g": 250,
+      "gesture": "nod",
+      "hz": 100,
+      "cycle_peak_to_peak_deg": [
+        9.97,
+        10.5,
+        7.77
+      ],
+      "peak_nm": 0.08912,
+      "max_servo_rms_nm": 0.02605,
+      "any_over_rated_ms": 6,
+      "peak_servo_deg_s": 100.88,
+      "peak_rotation_error_deg": 2.659,
+      "peak_position_error_mm": 0.416,
+      "max_closure_um": 3.31
+    },
+    {
+      "crank_mm": 35,
+      "mass_g": 250,
+      "gesture": "shake",
+      "hz": 50,
+      "cycle_peak_to_peak_deg": [
+        17.26,
+        19.82,
+        17.6
+      ],
+      "peak_nm": 0.10328,
+      "max_servo_rms_nm": 0.0339,
+      "any_over_rated_ms": 46,
+      "peak_servo_deg_s": 66.35,
+      "peak_rotation_error_deg": 5.273,
+      "peak_position_error_mm": 0.301,
+      "max_closure_um": 4.15
+    },
+    {
+      "crank_mm": 35,
+      "mass_g": 250,
+      "gesture": "shake",
+      "hz": 100,
+      "cycle_peak_to_peak_deg": [
+        17.33,
+        20.01,
+        17.59
+      ],
+      "peak_nm": 0.09366,
+      "max_servo_rms_nm": 0.0326,
+      "any_over_rated_ms": 44,
+      "peak_servo_deg_s": 60.96,
+      "peak_rotation_error_deg": 4.403,
+      "peak_position_error_mm": 0.28,
+      "max_closure_um": 3.72
+    },
+    {
+      "crank_mm": 35,
+      "mass_g": 250,
+      "gesture": "bounce",
+      "hz": 50,
+      "cycle_peak_to_peak_mm": [
+        4.86,
+        5.79,
+        5.82,
+        4.76
+      ],
+      "peak_nm": 0.14156,
+      "max_servo_rms_nm": 0.02734,
+      "any_over_rated_ms": 21,
+      "peak_servo_deg_s": 156.47,
+      "peak_rotation_error_deg": 0.998,
+      "peak_position_error_mm": 1.628,
+      "max_closure_um": 2.71
+    },
+    {
+      "crank_mm": 35,
+      "mass_g": 250,
+      "gesture": "bounce",
+      "hz": 100,
+      "cycle_peak_to_peak_mm": [
+        4.85,
+        5.82,
+        5.81,
+        4.82
+      ],
+      "peak_nm": 0.08376,
+      "max_servo_rms_nm": 0.02599,
+      "any_over_rated_ms": 2,
+      "peak_servo_deg_s": 125.18,
+      "peak_rotation_error_deg": 0.839,
+      "peak_position_error_mm": 1.288,
+      "max_closure_um": 2.28
+    },
+    {
+      "crank_mm": 35,
+      "mass_g": 300,
+      "gesture": "nod",
+      "hz": 50,
+      "cycle_peak_to_peak_deg": [
+        10.23,
+        10.63,
+        7.87
+      ],
+      "peak_nm": 0.11839,
+      "max_servo_rms_nm": 0.03245,
+      "any_over_rated_ms": 38,
+      "peak_servo_deg_s": 104.92,
+      "peak_rotation_error_deg": 3.367,
+      "peak_position_error_mm": 0.499,
+      "max_closure_um": 4.4
+    },
+    {
+      "crank_mm": 35,
+      "mass_g": 300,
+      "gesture": "nod",
+      "hz": 100,
+      "cycle_peak_to_peak_deg": [
+        10.17,
+        10.73,
+        7.97
+      ],
+      "peak_nm": 0.10278,
+      "max_servo_rms_nm": 0.03099,
+      "any_over_rated_ms": 20,
+      "peak_servo_deg_s": 104.99,
+      "peak_rotation_error_deg": 2.864,
+      "peak_position_error_mm": 0.489,
+      "max_closure_um": 3.92
+    },
+    {
+      "crank_mm": 35,
+      "mass_g": 300,
+      "gesture": "shake",
+      "hz": 50,
+      "cycle_peak_to_peak_deg": [
+        17.96,
+        20.52,
+        18.32
+      ],
+      "peak_nm": 0.12097,
+      "max_servo_rms_nm": 0.04079,
+      "any_over_rated_ms": 169,
+      "peak_servo_deg_s": 72.49,
+      "peak_rotation_error_deg": 5.861,
+      "peak_position_error_mm": 0.357,
+      "max_closure_um": 4.97
+    },
+    {
+      "crank_mm": 35,
+      "mass_g": 300,
+      "gesture": "shake",
+      "hz": 100,
+      "cycle_peak_to_peak_deg": [
+        17.97,
+        20.61,
+        18.23
+      ],
+      "peak_nm": 0.11488,
+      "max_servo_rms_nm": 0.03954,
+      "any_over_rated_ms": 128,
+      "peak_servo_deg_s": 67.5,
+      "peak_rotation_error_deg": 4.981,
+      "peak_position_error_mm": 0.333,
+      "max_closure_um": 4.53
+    },
+    {
+      "crank_mm": 35,
+      "mass_g": 300,
+      "gesture": "bounce",
+      "hz": 50,
+      "cycle_peak_to_peak_mm": [
+        4.87,
+        5.8,
+        5.83,
+        4.77
+      ],
+      "peak_nm": 0.14738,
+      "max_servo_rms_nm": 0.03188,
+      "any_over_rated_ms": 29,
+      "peak_servo_deg_s": 154.58,
+      "peak_rotation_error_deg": 1.024,
+      "peak_position_error_mm": 1.656,
+      "max_closure_um": 3.08
+    },
+    {
+      "crank_mm": 35,
+      "mass_g": 300,
+      "gesture": "bounce",
+      "hz": 100,
+      "cycle_peak_to_peak_mm": [
+        4.86,
+        5.83,
+        5.82,
+        4.83
+      ],
+      "peak_nm": 0.08888,
+      "max_servo_rms_nm": 0.03055,
+      "any_over_rated_ms": 6,
+      "peak_servo_deg_s": 124.13,
+      "peak_rotation_error_deg": 0.872,
+      "peak_position_error_mm": 1.317,
+      "max_closure_um": 2.7
+    },
+    {
+      "crank_mm": 35,
+      "mass_g": 350,
+      "gesture": "nod",
+      "hz": 50,
+      "cycle_peak_to_peak_deg": [
+        10.45,
+        10.86,
+        8.08
+      ],
+      "peak_nm": 0.13362,
+      "max_servo_rms_nm": 0.03727,
+      "any_over_rated_ms": 71,
+      "peak_servo_deg_s": 107.18,
+      "peak_rotation_error_deg": 3.573,
+      "peak_position_error_mm": 0.57,
+      "max_closure_um": 5.08
+    },
+    {
+      "crank_mm": 35,
+      "mass_g": 350,
+      "gesture": "nod",
+      "hz": 100,
+      "cycle_peak_to_peak_deg": [
+        10.39,
+        10.96,
+        8.18
+      ],
+      "peak_nm": 0.11725,
+      "max_servo_rms_nm": 0.03614,
+      "any_over_rated_ms": 46,
+      "peak_servo_deg_s": 109.16,
+      "peak_rotation_error_deg": 3.088,
+      "peak_position_error_mm": 0.565,
+      "max_closure_um": 4.52
+    },
+    {
+      "crank_mm": 35,
+      "mass_g": 350,
+      "gesture": "shake",
+      "hz": 50,
+      "cycle_peak_to_peak_deg": [
+        18.76,
+        21.2,
+        19.02
+      ],
+      "peak_nm": 0.14271,
+      "max_servo_rms_nm": 0.04805,
+      "any_over_rated_ms": 490,
+      "peak_servo_deg_s": 77.76,
+      "peak_rotation_error_deg": 6.435,
+      "peak_position_error_mm": 0.424,
+      "max_closure_um": 5.7
+    },
+    {
+      "crank_mm": 35,
+      "mass_g": 350,
+      "gesture": "shake",
+      "hz": 100,
+      "cycle_peak_to_peak_deg": [
+        18.72,
+        21.23,
+        18.89
+      ],
+      "peak_nm": 0.13573,
+      "max_servo_rms_nm": 0.04683,
+      "any_over_rated_ms": 454,
+      "peak_servo_deg_s": 73.68,
+      "peak_rotation_error_deg": 5.55,
+      "peak_position_error_mm": 0.397,
+      "max_closure_um": 5.48
+    },
+    {
+      "crank_mm": 35,
+      "mass_g": 350,
+      "gesture": "bounce",
+      "hz": 50,
+      "cycle_peak_to_peak_mm": [
+        4.87,
+        5.81,
+        5.83,
+        4.78
+      ],
+      "peak_nm": 0.15206,
+      "max_servo_rms_nm": 0.03647,
+      "any_over_rated_ms": 38,
+      "peak_servo_deg_s": 152.78,
+      "peak_rotation_error_deg": 1.056,
+      "peak_position_error_mm": 1.684,
+      "max_closure_um": 3.44
+    },
+    {
+      "crank_mm": 35,
+      "mass_g": 350,
+      "gesture": "bounce",
+      "hz": 100,
+      "cycle_peak_to_peak_mm": [
+        4.86,
+        5.83,
+        5.83,
+        4.84
+      ],
+      "peak_nm": 0.09356,
+      "max_servo_rms_nm": 0.03516,
+      "any_over_rated_ms": 14,
+      "peak_servo_deg_s": 123.52,
+      "peak_rotation_error_deg": 0.946,
+      "peak_position_error_mm": 1.347,
+      "max_closure_um": 3.13
+    },
+    {
+      "crank_mm": 35,
+      "mass_g": 400,
+      "gesture": "nod",
+      "hz": 50,
+      "cycle_peak_to_peak_deg": [
+        10.7,
+        11.11,
+        8.29
+      ],
+      "peak_nm": 0.1494,
+      "max_servo_rms_nm": 0.04233,
+      "any_over_rated_ms": 148,
+      "peak_servo_deg_s": 109.17,
+      "peak_rotation_error_deg": 3.798,
+      "peak_position_error_mm": 0.642,
+      "max_closure_um": 5.78
+    },
+    {
+      "crank_mm": 35,
+      "mass_g": 400,
+      "gesture": "nod",
+      "hz": 100,
+      "cycle_peak_to_peak_deg": [
+        10.64,
+        11.2,
+        8.39
+      ],
+      "peak_nm": 0.13292,
+      "max_servo_rms_nm": 0.04147,
+      "any_over_rated_ms": 104,
+      "peak_servo_deg_s": 113.05,
+      "peak_rotation_error_deg": 3.324,
+      "peak_position_error_mm": 0.643,
+      "max_closure_um": 5.16
+    },
+    {
+      "crank_mm": 35,
+      "mass_g": 400,
+      "gesture": "shake",
+      "hz": 50,
+      "cycle_peak_to_peak_deg": [
+        19.6,
+        21.84,
+        19.72
+      ],
+      "peak_nm": 0.16336,
+      "max_servo_rms_nm": 0.05563,
+      "any_over_rated_ms": 664,
+      "peak_servo_deg_s": 81.6,
+      "peak_rotation_error_deg": 6.977,
+      "peak_position_error_mm": 0.506,
+      "max_closure_um": 6.59
+    },
+    {
+      "crank_mm": 35,
+      "mass_g": 400,
+      "gesture": "shake",
+      "hz": 100,
+      "cycle_peak_to_peak_deg": [
+        19.52,
+        21.82,
+        19.58
+      ],
+      "peak_nm": 0.15495,
+      "max_servo_rms_nm": 0.05445,
+      "any_over_rated_ms": 655,
+      "peak_servo_deg_s": 78.67,
+      "peak_rotation_error_deg": 6.092,
+      "peak_position_error_mm": 0.485,
+      "max_closure_um": 6.36
+    },
+    {
+      "crank_mm": 35,
+      "mass_g": 400,
+      "gesture": "bounce",
+      "hz": 50,
+      "cycle_peak_to_peak_mm": [
+        4.88,
+        5.82,
+        5.84,
+        4.79
+      ],
+      "peak_nm": 0.15587,
+      "max_servo_rms_nm": 0.04111,
+      "any_over_rated_ms": 72,
+      "peak_servo_deg_s": 150.94,
+      "peak_rotation_error_deg": 1.157,
+      "peak_position_error_mm": 1.713,
+      "max_closure_um": 3.76
+    },
+    {
+      "crank_mm": 35,
+      "mass_g": 400,
+      "gesture": "bounce",
+      "hz": 100,
+      "cycle_peak_to_peak_mm": [
+        4.87,
+        5.84,
+        5.84,
+        4.85
+      ],
+      "peak_nm": 0.09797,
+      "max_servo_rms_nm": 0.03981,
+      "any_over_rated_ms": 39,
+      "peak_servo_deg_s": 122.77,
+      "peak_rotation_error_deg": 1.045,
+      "peak_position_error_mm": 1.378,
+      "max_closure_um": 3.56
+    },
+    {
+      "crank_mm": 40,
+      "mass_g": 250,
+      "gesture": "nod",
+      "hz": 50,
+      "cycle_peak_to_peak_deg": [
+        10.39,
+        10.96,
+        8.18
+      ],
+      "peak_nm": 0.10965,
+      "max_servo_rms_nm": 0.03211,
+      "any_over_rated_ms": 34,
+      "peak_servo_deg_s": 90.25,
+      "peak_rotation_error_deg": 3.715,
+      "peak_position_error_mm": 0.396,
+      "max_closure_um": 3.65
+    },
+    {
+      "crank_mm": 40,
+      "mass_g": 250,
+      "gesture": "nod",
+      "hz": 100,
+      "cycle_peak_to_peak_deg": [
+        10.49,
+        10.99,
+        8.18
+      ],
+      "peak_nm": 0.09735,
+      "max_servo_rms_nm": 0.03082,
+      "any_over_rated_ms": 18,
+      "peak_servo_deg_s": 93.19,
+      "peak_rotation_error_deg": 3.287,
+      "peak_position_error_mm": 0.398,
+      "max_closure_um": 3.22
+    },
+    {
+      "crank_mm": 40,
+      "mass_g": 250,
+      "gesture": "shake",
+      "hz": 50,
+      "cycle_peak_to_peak_deg": [
+        16.93,
+        19.88,
+        17.23
+      ],
+      "peak_nm": 0.10946,
+      "max_servo_rms_nm": 0.03669,
+      "any_over_rated_ms": 85,
+      "peak_servo_deg_s": 61.37,
+      "peak_rotation_error_deg": 5.019,
+      "peak_position_error_mm": 0.348,
+      "max_closure_um": 3.87
+    },
+    {
+      "crank_mm": 40,
+      "mass_g": 250,
+      "gesture": "shake",
+      "hz": 100,
+      "cycle_peak_to_peak_deg": [
+        17.07,
+        20.07,
+        17.44
+      ],
+      "peak_nm": 0.09728,
+      "max_servo_rms_nm": 0.03618,
+      "any_over_rated_ms": 72,
+      "peak_servo_deg_s": 64.37,
+      "peak_rotation_error_deg": 4.512,
+      "peak_position_error_mm": 0.368,
+      "max_closure_um": 3.56
+    },
+    {
+      "crank_mm": 40,
+      "mass_g": 250,
+      "gesture": "bounce",
+      "hz": 50,
+      "cycle_peak_to_peak_mm": [
+        4.8,
+        5.83,
+        5.83,
+        4.78
+      ],
+      "peak_nm": 0.11923,
+      "max_servo_rms_nm": 0.03153,
+      "any_over_rated_ms": 25,
+      "peak_servo_deg_s": 127.27,
+      "peak_rotation_error_deg": 1.065,
+      "peak_position_error_mm": 1.726,
+      "max_closure_um": 2.67
+    },
+    {
+      "crank_mm": 40,
+      "mass_g": 250,
+      "gesture": "bounce",
+      "hz": 100,
+      "cycle_peak_to_peak_mm": [
+        4.83,
+        5.83,
+        5.82,
+        4.86
+      ],
+      "peak_nm": 0.08922,
+      "max_servo_rms_nm": 0.03031,
+      "any_over_rated_ms": 2,
+      "peak_servo_deg_s": 101.56,
+      "peak_rotation_error_deg": 0.929,
+      "peak_position_error_mm": 1.379,
+      "max_closure_um": 2.33
+    },
+    {
+      "crank_mm": 40,
+      "mass_g": 300,
+      "gesture": "nod",
+      "hz": 50,
+      "cycle_peak_to_peak_deg": [
+        10.76,
+        11.31,
+        8.51
+      ],
+      "peak_nm": 0.12202,
+      "max_servo_rms_nm": 0.03801,
+      "any_over_rated_ms": 82,
+      "peak_servo_deg_s": 93.55,
+      "peak_rotation_error_deg": 4.061,
+      "peak_position_error_mm": 0.456,
+      "max_closure_um": 4.29
+    },
+    {
+      "crank_mm": 40,
+      "mass_g": 300,
+      "gesture": "nod",
+      "hz": 100,
+      "cycle_peak_to_peak_deg": [
+        10.87,
+        11.34,
+        8.51
+      ],
+      "peak_nm": 0.11418,
+      "max_servo_rms_nm": 0.03697,
+      "any_over_rated_ms": 54,
+      "peak_servo_deg_s": 97.74,
+      "peak_rotation_error_deg": 3.648,
+      "peak_position_error_mm": 0.455,
+      "max_closure_um": 3.88
+    },
+    {
+      "crank_mm": 40,
+      "mass_g": 300,
+      "gesture": "shake",
+      "hz": 50,
+      "cycle_peak_to_peak_deg": [
+        17.48,
+        20.32,
+        17.76
+      ],
+      "peak_nm": 0.13121,
+      "max_servo_rms_nm": 0.04393,
+      "any_over_rated_ms": 272,
+      "peak_servo_deg_s": 64.57,
+      "peak_rotation_error_deg": 5.568,
+      "peak_position_error_mm": 0.42,
+      "max_closure_um": 4.52
+    },
+    {
+      "crank_mm": 40,
+      "mass_g": 300,
+      "gesture": "shake",
+      "hz": 100,
+      "cycle_peak_to_peak_deg": [
+        17.66,
+        20.53,
+        17.99
+      ],
+      "peak_nm": 0.11622,
+      "max_servo_rms_nm": 0.04367,
+      "any_over_rated_ms": 303,
+      "peak_servo_deg_s": 69.39,
+      "peak_rotation_error_deg": 5.077,
+      "peak_position_error_mm": 0.442,
+      "max_closure_um": 4.27
+    },
+    {
+      "crank_mm": 40,
+      "mass_g": 300,
+      "gesture": "bounce",
+      "hz": 50,
+      "cycle_peak_to_peak_mm": [
+        4.81,
+        5.84,
+        5.84,
+        4.79
+      ],
+      "peak_nm": 0.12619,
+      "max_servo_rms_nm": 0.03699,
+      "any_over_rated_ms": 48,
+      "peak_servo_deg_s": 125.01,
+      "peak_rotation_error_deg": 1.151,
+      "peak_position_error_mm": 1.766,
+      "max_closure_um": 3.05
+    },
+    {
+      "crank_mm": 40,
+      "mass_g": 300,
+      "gesture": "bounce",
+      "hz": 100,
+      "cycle_peak_to_peak_mm": [
+        4.84,
+        5.84,
+        5.83,
+        4.87
+      ],
+      "peak_nm": 0.09757,
+      "max_servo_rms_nm": 0.0358,
+      "any_over_rated_ms": 14,
+      "peak_servo_deg_s": 100.85,
+      "peak_rotation_error_deg": 1.028,
+      "peak_position_error_mm": 1.422,
+      "max_closure_um": 2.8
+    },
+    {
+      "crank_mm": 40,
+      "mass_g": 350,
+      "gesture": "nod",
+      "hz": 50,
+      "cycle_peak_to_peak_deg": [
+        11.17,
+        11.68,
+        8.85
+      ],
+      "peak_nm": 0.1371,
+      "max_servo_rms_nm": 0.04423,
+      "any_over_rated_ms": 192,
+      "peak_servo_deg_s": 98.23,
+      "peak_rotation_error_deg": 4.419,
+      "peak_position_error_mm": 0.515,
+      "max_closure_um": 4.92
+    },
+    {
+      "crank_mm": 40,
+      "mass_g": 350,
+      "gesture": "nod",
+      "hz": 100,
+      "cycle_peak_to_peak_deg": [
+        11.29,
+        11.71,
+        8.85
+      ],
+      "peak_nm": 0.12994,
+      "max_servo_rms_nm": 0.04338,
+      "any_over_rated_ms": 168,
+      "peak_servo_deg_s": 101.21,
+      "peak_rotation_error_deg": 4.012,
+      "peak_position_error_mm": 0.512,
+      "max_closure_um": 4.5
+    },
+    {
+      "crank_mm": 40,
+      "mass_g": 350,
+      "gesture": "shake",
+      "hz": 50,
+      "cycle_peak_to_peak_deg": [
+        18.15,
+        20.78,
+        18.35
+      ],
+      "peak_nm": 0.15243,
+      "max_servo_rms_nm": 0.05158,
+      "any_over_rated_ms": 576,
+      "peak_servo_deg_s": 69.45,
+      "peak_rotation_error_deg": 6.101,
+      "peak_position_error_mm": 0.502,
+      "max_closure_um": 5.1
+    },
+    {
+      "crank_mm": 40,
+      "mass_g": 350,
+      "gesture": "shake",
+      "hz": 100,
+      "cycle_peak_to_peak_deg": [
+        18.36,
+        21.0,
+        18.59
+      ],
+      "peak_nm": 0.13872,
+      "max_servo_rms_nm": 0.05152,
+      "any_over_rated_ms": 548,
+      "peak_servo_deg_s": 72.85,
+      "peak_rotation_error_deg": 5.621,
+      "peak_position_error_mm": 0.528,
+      "max_closure_um": 4.89
+    },
+    {
+      "crank_mm": 40,
+      "mass_g": 350,
+      "gesture": "bounce",
+      "hz": 50,
+      "cycle_peak_to_peak_mm": [
+        4.82,
+        5.85,
+        5.85,
+        4.81
+      ],
+      "peak_nm": 0.13418,
+      "max_servo_rms_nm": 0.04252,
+      "any_over_rated_ms": 84,
+      "peak_servo_deg_s": 123.38,
+      "peak_rotation_error_deg": 1.298,
+      "peak_position_error_mm": 1.807,
+      "max_closure_um": 3.42
+    },
+    {
+      "crank_mm": 40,
+      "mass_g": 350,
+      "gesture": "bounce",
+      "hz": 100,
+      "cycle_peak_to_peak_mm": [
+        4.85,
+        5.85,
+        5.84,
+        4.88
+      ],
+      "peak_nm": 0.10536,
+      "max_servo_rms_nm": 0.04136,
+      "any_over_rated_ms": 48,
+      "peak_servo_deg_s": 100.29,
+      "peak_rotation_error_deg": 1.18,
+      "peak_position_error_mm": 1.465,
+      "max_closure_um": 3.27
+    },
+    {
+      "crank_mm": 40,
+      "mass_g": 400,
+      "gesture": "nod",
+      "hz": 50,
+      "cycle_peak_to_peak_deg": [
+        11.61,
+        12.07,
+        9.2
+      ],
+      "peak_nm": 0.15421,
+      "max_servo_rms_nm": 0.05074,
+      "any_over_rated_ms": 402,
+      "peak_servo_deg_s": 102.04,
+      "peak_rotation_error_deg": 4.775,
+      "peak_position_error_mm": 0.573,
+      "max_closure_um": 5.53
+    },
+    {
+      "crank_mm": 40,
+      "mass_g": 400,
+      "gesture": "nod",
+      "hz": 100,
+      "cycle_peak_to_peak_deg": [
+        11.74,
+        12.1,
+        9.2
+      ],
+      "peak_nm": 0.14413,
+      "max_servo_rms_nm": 0.05005,
+      "any_over_rated_ms": 379,
+      "peak_servo_deg_s": 103.49,
+      "peak_rotation_error_deg": 4.369,
+      "peak_position_error_mm": 0.57,
+      "max_closure_um": 5.06
+    },
+    {
+      "crank_mm": 40,
+      "mass_g": 400,
+      "gesture": "shake",
+      "hz": 50,
+      "cycle_peak_to_peak_deg": [
+        18.9,
+        21.26,
+        18.99
+      ],
+      "peak_nm": 0.17219,
+      "max_servo_rms_nm": 0.05961,
+      "any_over_rated_ms": 766,
+      "peak_servo_deg_s": 72.91,
+      "peak_rotation_error_deg": 6.608,
+      "peak_position_error_mm": 0.588,
+      "max_closure_um": 5.83
+    },
+    {
+      "crank_mm": 40,
+      "mass_g": 400,
+      "gesture": "shake",
+      "hz": 100,
+      "cycle_peak_to_peak_deg": [
+        19.12,
+        21.49,
+        19.24
+      ],
+      "peak_nm": 0.15983,
+      "max_servo_rms_nm": 0.05973,
+      "any_over_rated_ms": 751,
+      "peak_servo_deg_s": 74.89,
+      "peak_rotation_error_deg": 6.136,
+      "peak_position_error_mm": 0.619,
+      "max_closure_um": 5.49
+    },
+    {
+      "crank_mm": 40,
+      "mass_g": 400,
+      "gesture": "bounce",
+      "hz": 50,
+      "cycle_peak_to_peak_mm": [
+        4.83,
+        5.86,
+        5.86,
+        4.82
+      ],
+      "peak_nm": 0.14175,
+      "max_servo_rms_nm": 0.04812,
+      "any_over_rated_ms": 126,
+      "peak_servo_deg_s": 121.98,
+      "peak_rotation_error_deg": 1.45,
+      "peak_position_error_mm": 1.848,
+      "max_closure_um": 3.76
+    },
+    {
+      "crank_mm": 40,
+      "mass_g": 400,
+      "gesture": "bounce",
+      "hz": 100,
+      "cycle_peak_to_peak_mm": [
+        4.86,
+        5.86,
+        5.85,
+        4.89
+      ],
+      "peak_nm": 0.11274,
+      "max_servo_rms_nm": 0.04698,
+      "any_over_rated_ms": 94,
+      "peak_servo_deg_s": 100.0,
+      "peak_rotation_error_deg": 1.335,
+      "peak_position_error_mm": 1.51,
+      "max_closure_um": 3.7
+    }
+  ]
+}

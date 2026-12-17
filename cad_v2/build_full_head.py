@@ -54,6 +54,8 @@ REAR_INSETS = ((1.08, .65), (1.06, .70), (.93, .80), (.66, .94),
                (.39, 1.02), (.18, 1.04), (0, 1.01))
 FRONT_INSETS = ((0, 1.01), (-.30, 1.04), (-.65, 1.02), (-.95, .94), (-1.12, 1.0))
 FLATS = (("Rear", 180), ("Left", 60), ("Right", -60))
+MOUTH_ROWS = (5, 8, 9, 8, 5)
+VENT_ROWS = (7, 10, 13, 14, 15, 16, 15, 14, 13, 10, 7)
 
 
 def _build_params(doc):
@@ -83,6 +85,11 @@ def _build_params(doc):
     prop("Shell", "LipClearance", .40)
     prop("Shell", "LipThickness", 2.4)
     prop("Shell", "LipDepth", 11.0)
+    prop("Grilles", "MouthCenterZ", -32.0, "Distance")
+    prop("Grilles", "MouthPitch", 4.2)
+    prop("Grilles", "MouthDiameter", 2.7)
+    prop("Grilles", "VentPitch", 8.1)
+    prop("Grilles", "VentDiameter", 5.6)
     prop("CheekLatches", "SpringThickness", 2.0)
     prop("CheekLatches", "SpringHeight", 16.0)
     prop("CheekLatches", "SlotHeight", 22.0)
@@ -389,6 +396,24 @@ def _imu(body):
         _feature(body, sk, name, length, cut=holes)
 
 
+def _grille(body, name, rows, rear=False):
+    # Cut only the crown of the loft. Limit the depth before the neck, IMU,
+    # socket springs and seam. Axes are vertical in the exported print poses.
+    start, depth = ("-86 mm", "32 mm") if rear else ("36 mm", "20 mm")
+    sk = _sketch(body, name, offset=start + " * Params.ScaleFactor")
+    pitch = f"Params.{name}Pitch * Params.ScaleFactor"
+    for i, count in enumerate(rows):
+        z = f"({i - len(rows)//2}) * {pitch} * sqrt(3) / 2"
+        if not rear:
+            z = f"Params.MouthCenterZ * Params.ScaleFactor + {z}"
+        for j in range(count):
+            column = j - (count - 1) / 2
+            y = f"({column}) * {pitch}" if column else "0 mm"
+            _circle(sk, y, z if not rear or i != len(rows)//2 else "0 mm",
+                    f"Params.{name}Diameter / 2")
+    _feature(body, sk, name, depth + " * Params.ScaleFactor", cut=True, reverse=rear)
+
+
 def _build_head_rear(doc):
     body = _shell(doc, "Rear", REAR, REAR_INSETS)
     # Finish the curved shell before the coplanar lip and the two mirror features.
@@ -398,6 +423,7 @@ def _build_head_rear(doc):
     _neck(body)
     doc.recompute()
     _imu(body)
+    _grille(body, "Vent", VENT_ROWS, rear=True)
     return body
 
 
@@ -482,6 +508,7 @@ def _build_head_front(doc):
     _polygon(sk, [(bevel(inside), inside), (tip, inside), (tip, outside), (bevel(outside), outside)])
     catch = _feature(body, sk, "CheekCatch", "Params.SpringHeight + 1.6 mm", cut=True, symmetric=True)
     _mirror(body, catch, "CheekCatch")
+    _grille(body, "Mouth", MOUTH_ROWS)
     return body
 
 
@@ -641,6 +668,8 @@ def _render(doc, gui, folder):
     snap("head-rear-internals", (1, .42, .54), doc.Head_Rear)
     snap("head-eye-clip", (-.8, -.9, .4), doc.Head_Front, (15, 37, 0), 74)
     snap("head-bottom-neck", (-1, -.7, -1.05), focus=(-22.5, 0, -69), height=84)
+    snap("head-rear-vents", (-1, .22, .12))
+    snap("head-face", (1, 0, 0), focus=(0, 0, -4), height=152)
     snap("head-front-iso", (1.2, -.75, .45))
 
 

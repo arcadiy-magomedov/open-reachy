@@ -69,9 +69,53 @@ Open Reachy is a safe, curious, polyglot (**Russian / Czech / English**) desktop
 
 ---
 
-## 5. Lifelike Motion Composition & "Illusion of Life" (50 Hz Local Daemon)
+## 5. Expressive motion: design the mechanism around the gestures
 
-Open Reachy achieves natural, expressive companion behavior **without requiring a heavy ML motion model** by layering four lightweight local generators inside the 50 Hz (`20 ms`) Pi 4 motion daemon (`robot_runtime/`):
+**Design priority:** A child should recognize an enthusiastic “yes,” a playful “no,” and excitement from the motion alone. Favor quiet, smooth reversals and low moving inertia over maximum tilt. Preserve independent head translation and rotation (six degrees of freedom) for leaning, bouncing and tilting. Use the neck for quick shakes and the body for larger turns that return to centre. No continuous spin.
+
+### Bench acceptance gestures — before committing to the body
+
+These are **proposed performance targets, not approved servo commands**. Start with a fixed base and the assembled head. One cycle is a complete down–up, left–right or up–down oscillation, not a single reversal. Amplitudes are peak excursions from the local resting pose, not peak-to-peak.
+
+| Gesture | First benchmark | Expressive version |
+|---|---|---|
+| Enthusiastic agreement | 3 pitch cycles in 1.0 s (3 Hz), up to ±6° | Lean forward slightly, make the first nod strongest, taper the next two and settle into eye contact. |
+| Playful disagreement | 3 head-yaw cycles in 1.2 s (2.5 Hz), up to ±9° | Keep the body still. Soften the last shake and finish with a small curious tilt. |
+| Excitement | 4 vertical bounces at about 3 Hz (1.33 s), alternating roll on successive bounces | Overlap bounce and tilt. Add a larger body turn and return only after the yaw stage exists. Determine bounce height and roll amplitude on the bench. |
+
+Use a smooth start and finish, not an abruptly switched sine wave. Blend gestures while preserving position, velocity and acceleration (C²). Test the motion first without cues, then synchronize gaze, blinks and chirps. The quieter end of the repertoire matters too: breathing (~0.25 Hz), sleepy nods (~0.5 Hz) and curious tilts (~1.5 Hz). Explore impatient wiggles (~2 Hz) and irregular laughter (~3–4 Hz) after the core gestures work.
+
+### First fixed-base study (simulation only)
+
+The [oval mouth](../outputs/cad/head-parametric/head-face.png) and [rear vents](../outputs/cad/head-parametric/head-rear-vents.png) remove 10.61 cm³ (3.78%) from the two seated shells. At 1.24 g/cm³ that is **13.2 g of solid PLA equivalent**, not a slicer prediction. The [CAD audit](../outputs/cad/head-parametric/head-audit.json) puts the uniform shell centre of mass 8.03 mm forward of the neck pivot, up from 5.98 mm. Removing plastic from the rear shifts the balance forward. Weigh the finished assembly before deciding whether to remove more.
+
+Run `uv run python -m simulation.gesture_study` to reproduce the [72 MuJoCo cases](../outputs/simulation/gesture-study.json): 25/35/40 mm cranks, 85 mm rods, 250/300/350/400 g total moving head loads, three gestures and 50/100 Hz updates. Each crank gets its own IK solution. Bounce uses ±3 mm heave with ±3° alternating roll. The model scales the perforated shells' inertia and keeps their mass distribution fixed. The controller gains and link masses are estimates, not identified servo dynamics. No collision, backlash, cable drag or thermal simulation.
+
+**Bench candidate: 40 mm at 100 Hz, not a hardware release.** Going from 50 to 100 Hz reduced peak torque and peak angular tracking error in all 36 matched comparisons. The short arms also performed these small gestures, but this does not establish their full workspace. At 350 g and 40 mm, the middle shake swung 21° peak-to-peak against an 18° target; at least one simulated servo exceeded the 6 V rated torque (0.074 N·m) for a combined 548 ms.
+
+### Standalone Stewart bench
+
+Run `uv run python -m simulation.bench_gestures` for the [24 follow-up cases](../outputs/simulation/bench-gestures.json). The controller estimates the head's gravitational and inertial loads, projects them onto each crank and averages the next 10 ms of setpoints. It assumes the correct payload and estimated servo gains. At 350 g the middle shake reached **17.96°**, but still spent 340 ms above rated torque on at least one axis. This full-excursion profile is diagnostic only; the stall ceiling is not a duty rating.
+
+The **bench profile** keeps the same three nods, three shakes and four bounces, but halves their excursions and caps each simulated servo at rated torque. All 12 cases tracked within 0.28° and 0.26 mm, with some torque saturation. These are predictions, not measurements. The [mechanical audit](../outputs/cad/stewart/bench-audit.json) replays 64 measured simulation extrema through CAD in addition to 19 workspace poses. MuJoCo does not model fastener contact. The smallest collar gap was 1.55 mm at the gesture extrema but only 0.058 mm in a combined extreme pose. **Do not use the extreme workspace as a physical travel limit.**
+
+Use the [standalone assembly](../outputs/cad/stewart/stewart-bench.FCStd) and [bench prints](../outputs/cad/stewart/stl/), not the earlier torso cage. The frame is independent of the body. The head is a self-contained copy of the [seated perforated head](../outputs/cad/head-parametric/head-assembly.FCStd); print the head from its own unloaded STLs. For a rebuild, run the gesture study first, then `from cad_v2 import build_stewart as st; doc = st.build(); st.publish(doc, Gui)` in FreeCAD with the repository root on `sys.path`. Check saved geometry via `python3 scripts/run_freecad.py cad_v2/check_stewart.py`.
+
+1. **Fit one horn first.** Print [HornFit](../outputs/cad/stewart/stl/HornFit.stl) flat, rails up. The [white single-arm horn](../outputs/cad/stewart/horn-seat.png) engages the shaft; no printed spline or threads. Verify the actual factory fit, 1.75 mm blade, 7.4 mm boss and 1 mm holes at 7.77 and 13.98 mm from the shaft. The two Waveshare archives show different accessory sets. Stop if the supplied part differs. Check that the M2×4 centre screw seats fully without bottoming.
+2. **Secure the [frame](../outputs/cad/stewart/01-frame.png)** to a rigid fixture. The three Ø2.8 mm holes lie on a 99 mm circle at 0°, 120° and 240°. Use M2.5 through-bolts sized for the fixture. Insert the [six motors](../outputs/cad/stewart/02-motors.png) from the centre, shafts inward, before attaching arms. Use two M2×8 bolts and two M2 nuts per servo.
+3. **Assemble six [40 mm cranks](../outputs/cad/stewart/stl/Crank40.stl)** off the servos. Each white horn sits between the tapered rails, socket toward the servo, held with two M1×8 through-bolts and metal nuts. Fit the lower link with an M3×16 and nut. Centre each unloaded servo and verify the zero offset before fitting its horn through the access bore. Match the [linkage](../outputs/cad/stewart/03-linkage.png) at neutral: 85 mm ball centres, upper ball plane 142 mm above the bench.
+4. **Support the head while attaching the [upper eyes](../outputs/cad/stewart/neck-detail.png).** From outside in: M3×20 cap screw, 2 mm brass collar (4 mm OD, 3.1 mm ID), ball, measured inboard spacer, neck flat and bottom-loaded M3 nut. This replaces the head-only M3×18 stack, preserving thread engagement. Verify rod-end offsets, free articulation and collar clearance on real parts before applying power. Guard all pinch points; this is not a child-ready assembly.
+
+### Next experiment and decision criteria
+
+1. **Measure the moving load.** Weigh the assembled head with eyes, IMU, wiring and fasteners, excluding supports and brim. Record its balance relative to the neck pivot and estimate rotational inertia. Until then, use a range of loads; **300 g is not a measured requirement**.
+2. **Compare mechanisms on the same gestures.** Start with the [reference geometry](../outputs/simulation/model/reference/kinematics_data.json) (40 mm crank radius, 85 mm ball centres). The legacy 25 mm proposal is not interchangeable at the same pivots. Check every leg through each trajectory, including reversal acceleration, joint travel, interference, torque and thermal duty. At fixed amplitude, doubling sinusoidal frequency quadruples peak acceleration. No-load speed alone cannot establish feasibility.
+3. **Run the fixed-base experiment.** Compare the existing 50 Hz simulation baseline with a proposed 100 Hz command loop, accounting for encoder resolution, backlash, bus timing and synchronized updates. The current [conservative limits](../robot_runtime/schema.py) reject the fast gestures. Do not relax them just to make a demo pass. Begin with slow, small movements on a secured, guarded rig with an accessible motor stop.
+4. **Decide before building the body.** Compare commanded and measured motion using servo telemetry, the head IMU and video. Record cycle timing, tracking error, overshoot, settling, noise at the microphone, current and temperature over repeated bursts. Require recognizable gestures at the target cadence without binding, missed beats, sustained oscillation or exceeding hardware limits. Set numerical tracking, noise and thermal thresholds from bench data before sign-off. Only then choose the servos, linkage geometry and integrated upper shell versus removable frame. The old torso, riser and bolt pattern are not constraints on the redesign.
+
+### Control architecture
+
+The [current planner](../robot_runtime/planner.py) generates smooth trajectories for a [MuJoCo backend](../robot_runtime/mujoco_backend.py), not a physical servo driver. The proposed Pi 4 runtime combines four motion sources:
 
 ```text
   [1. Base Breathing Sway]     (continuous slow Z-heave ±2 mm + micro-pitch ±1°)
@@ -79,8 +123,11 @@ Open Reachy achieves natural, expressive companion behavior **without requiring 
 + [3. Speech-Synced Head-Bobs] (50 Hz RMS loudness envelope of Piper TTS audio -> ±3–6° nods)
 + [4. C² Gesture / Idle Layer] (nods, curious tilts, weighted idle glances, sleep droop)
 ──────────────────────────────────────────────────────────────────────────────────────────
-= Target 6-DOF Head Pose + Body Yaw -> Analytical Stewart IK -> SCS0009 Safety Clamp -> Bus
+= Target 6-DOF head pose + body yaw -> feasibility checks -> analytical Stewart IK
+  -> feedback correction -> independent actuator limits -> synchronized servo commands
 ```
+
+Start with conventional feedback. If measurements show repeatable errors, compare a small, bounded learned correction against that baseline on the same gestures. A separate learned behavior model could choose gesture timing, amplitude, phase and decay from demonstrations. Neither model bypasses the motion limits.
 
 ### A. Weighted Idle Curiosity Policy (When `AWAKE` & Quiet)
 Inspired by Pollen Robotics' `idle_policy.py` and tuned for Open Reachy's antenna-free eyes and FEETECH SCS0009 thermal duty:
@@ -160,12 +207,13 @@ Voice alone struggles with diagrams, math steps, spelling, and maps—yet puttin
 | **Weighted Idle Curiosity Engine** (60/16/16/8% micro-behaviors + VAD freeze) | **Planned (v1 Pi Runtime)** | Plugs into `robot_runtime/planner.py` additive layer |
 | **Speech Audio-Envelope & Viseme Head-Bob Follower** (50 Hz RMS → pitch/roll nods) | **Planned (v1 Pi Runtime)** | Consumes Realtime / Piper PCM playback frames + optional `--enable_visemes` events |
 | **Pi Camera v1.3 Face Tracker** (2–5 FPS OpenCV/MediaPipe) | **Planned (v1 Pi Runtime)** | Supplies Layer B `face_present` + smooth eye-contact gaze target |
-| **FEETECH SCS0009 Unified Serial Driver** (IDs 1–7 via Waveshare Adapter A + 8-Port Hub) | **Planned (v1 Hardware)** | Enforces `±60°` yaw, `60°/s`, `90°/s²`, compact `25 mm` arm IK & `6.0 V` limits |
+| **Expressive motion bench prototype** | **Load sweep simulated; physical measurements pending** | Section 5: weigh and balance the assembled head, then reproduce nods, shakes and bounces on a fixed base before selecting the body structure. |
+| **FEETECH SCS0009 serial driver candidate** | **Planned; hardware unverified** | Six synchronized neck servos first; separate body yaw later. Match IK to the actual crank and pivot geometry. |
 | **Socratic Tool Bridge & Offline Kiwix Wikipedia (`cs`/`ru`/`en`)** | **Planned (v1 Pi Runtime)** | Registered via `speech-to-speech --tool-module` (or Copilot SDK agent) using `SocraticTutorPolicy.copilot_tool_schemas()` |
 
 ---
 
 ## 8. Physical & Hardware Safety Reminders
 - Add non-slip silicone desk pads + `~150–200 g` ballast inside `ParametricFoot` to prevent tip-over if a cord is tugged.
-- Keep `FEETECH SCS0009` torque limits conservative (`60°/s`, `90°/s²` yaw; gentle head limits) so exposed Stewart neck rods stall harmlessly on finger contact.
+- Guard the moving rods and pinch points. Speed and torque limits alone do not make finger contact safe. Keep children away from the bench prototype.
 - Use ReSpeaker Lite's onboard RGB LED (or rear status LED) as an unmistakable active-listening indicator.

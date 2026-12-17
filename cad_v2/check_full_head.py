@@ -9,6 +9,7 @@ import zipfile
 
 import FreeCAD as App
 import Mesh
+import numpy as np
 import Part
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -105,6 +106,44 @@ def _skins(doc):
 
 def _hub(p):
     return V(float(p.NeckCenterX), 0, float(p.NeckBoltZ))
+
+
+def _grilles(doc):
+    """Measure the two shells as seated, excluding shims, electronics and fasteners."""
+    p = doc.Params
+    old = (doc.Mirror_CheekCatch.Shape, doc.Pocket_IMUHoles.Shape)
+    new = (doc.Head_Front.Shape, doc.Head_Rear.Shape)
+    grille = {}
+    for name, sk, before, after in zip(("Mouth", "Vent"), (doc.Sk_Mouth, doc.Sk_Vent), old, new):
+        holes = [e.Curve for e in sk.Shape.Edges]
+        diameter = float(getattr(p, name + "Diameter"))
+        web = min((a.Center - b.Center).Length for i, a in enumerate(holes) for b in holes[:i]) - diameter
+        _require(web >= 1.2, f"{name} webs too thin: {web:.3f} mm")
+        # Every through bore adds one handle to the connected shell. A blind
+        # pocket, breakthrough into a neighbour or missing hole fails this test.
+        def euler(s):
+            return len(s.Vertexes) - len(s.Edges) + 2 * len(s.Faces) - len(s.Wires)
+
+        _require(euler(before) - euler(after) == 2 * len(holes), f"{name}: incomplete perforations")
+        grille[name] = {"holes": len(holes), "diameter_mm": diameter, "web_mm": round(web, 3),
+                        "removed_cm3": round((before.Volume - after.Volume) / 1000, 4)}
+
+    def properties(shapes):
+        parts = [s.Solids[0] for s in shapes]
+        volume = sum(s.Volume for s in parts)
+        com = sum(np.array(tuple(s.CenterOfMass)) * s.Volume for s in parts) / volume
+        tensor = np.zeros((3, 3))
+        for solid in parts:
+            offset = np.array(tuple(solid.CenterOfMass)) - com
+            tensor += np.array(solid.MatrixOfInertia.A).reshape(4, 4)[:3, :3]
+            tensor += solid.Volume * (np.eye(3) * (offset @ offset) - np.outer(offset, offset))
+        return {"volume_cm3": round(volume / 1000, 4),
+                "com_from_joint_plane_mm": (com - np.array(tuple(_hub(p)))).round(4).tolist(),
+                "inertia_per_kg_about_com_m2": (tensor / volume / 1e6).round(10).tolist()}
+
+    grille["uniform_shell_before"] = properties(old)
+    grille["uniform_shell_after"] = properties(new)
+    return grille
 
 
 def _spacers(doc):
@@ -340,6 +379,7 @@ def verify_geometry(doc):
         "sketches_total": _integrity(doc),
         "assembly": fit,
         "minimum_loft_wall_mm": _skins(doc),
+        "grilles": _grilles(doc),
         "neck": _neck(doc, specs, torso, dz),
         "imu": _imu(doc, specs),
         "motion_clearances": _motion(doc, specs, torso, dz),

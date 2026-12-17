@@ -1,5 +1,5 @@
 {
-  "sketches_total": 58,
+  "sketches_total": 60,
   "assembly": {
     "seam_sweep_mm": [
       0,
@@ -24,6 +24,70 @@
   "minimum_loft_wall_mm": {
     "rear": 2.4294,
     "front": 2.4334
+  },
+  "grilles": {
+    "Mouth": {
+      "holes": 35,
+      "diameter_mm": 2.7,
+      "web_mm": 1.5,
+      "removed_cm3": 0.9004
+    },
+    "Vent": {
+      "holes": 134,
+      "diameter_mm": 5.6,
+      "web_mm": 2.5,
+      "removed_cm3": 9.7123
+    },
+    "uniform_shell_before": {
+      "volume_cm3": 280.8761,
+      "com_from_joint_plane_mm": [
+        5.9761,
+        0.216,
+        66.8722
+      ],
+      "inertia_per_kg_about_com_m2": [
+        [
+          0.0043339334,
+          1.1135e-06,
+          -5.10383e-05
+        ],
+        [
+          1.1135e-06,
+          0.0028799008,
+          9.1165e-06
+        ],
+        [
+          -5.10383e-05,
+          9.1165e-06,
+          0.0037745519
+        ]
+      ]
+    },
+    "uniform_shell_after": {
+      "volume_cm3": 270.2633,
+      "com_from_joint_plane_mm": [
+        8.0316,
+        0.2247,
+        66.6011
+      ],
+      "inertia_per_kg_about_com_m2": [
+        [
+          0.0044498661,
+          1.6279e-06,
+          -7.78203e-05
+        ],
+        [
+          1.6279e-06,
+          0.0028287758,
+          9.4117e-06
+        ],
+        [
+          -7.78203e-05,
+          9.4117e-06,
+          0.0037449891
+        ]
+      ]
+    }
   },
   "neck": {
     "nut_paths": 6,
@@ -142,22 +206,22 @@
   },
   "stls": {
     "Head_Front": {
-      "facets": 28154,
+      "facets": 40682,
       "size_mm": [
         116.276,
         181.132,
         32.8
       ],
-      "volume_cm3": 94.1277
+      "volume_cm3": 93.2303
     },
     "Head_Rear": {
-      "facets": 44380,
+      "facets": 87508,
       "size_mm": [
         138.47,
         181.132,
         92.368
       ],
-      "volume_cm3": 186.7193
+      "volume_cm3": 176.9523
     },
     "RodSpacer": {
       "facets": 560,
@@ -169,7 +233,7 @@
       "volume_cm3": 0.0172
     },
     "EyeSocketFit": {
-      "facets": 2140,
+      "facets": 2142,
       "size_mm": [
         55.0,
         54.998,

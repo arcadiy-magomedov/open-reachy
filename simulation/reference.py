@@ -48,8 +48,12 @@ def verify_provenance(directory: Path = REFERENCE) -> dict:
     return manifest
 
 
-def kinematics() -> tuple[ReachyMiniRustKinematics, dict]:
+def kinematics(*, crank_m: float | None = None) -> tuple[ReachyMiniRustKinematics, dict]:
     params = json.loads((REFERENCE / "kinematics_data.json").read_text())
+    if crank_m is not None:
+        if not np.isfinite(crank_m) or crank_m <= 0:
+            raise ValueError("Crank radius must be finite and positive")
+        params["motor_arm_length"] = crank_m
     engine = ReachyMiniRustKinematics(params["motor_arm_length"], params["rod_length"])
     for motor in params["motors"]:
         engine.add_branch(

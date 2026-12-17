@@ -1,0 +1,173 @@
+{
+  "mechanism": {
+    "crank": 40.0,
+    "rod": 85.0
+  },
+  "installation": {
+    "anchors": 3,
+    "servo_ears": 12,
+    "horn_through_bolts": 12,
+    "shaft_screws": 6,
+    "lower_pins": 6,
+    "upper_pins": 6
+  },
+  "workspace": {
+    "neutral": {
+      "pin_error_mm": 0.000392,
+      "joint_tilt_deg": 5.055,
+      "collar_gap_mm": 1.8475
+    },
+    "x_-10": {
+      "pin_error_mm": 0.000404,
+      "joint_tilt_deg": 8.449,
+      "collar_gap_mm": 1.6511
+    },
+    "y_-10": {
+      "pin_error_mm": 0.000402,
+      "joint_tilt_deg": 10.952,
+      "collar_gap_mm": 1.5025
+    },
+    "z_-10": {
+      "pin_error_mm": 0.000395,
+      "joint_tilt_deg": 5.055,
+      "collar_gap_mm": 1.8475
+    },
+    "roll_-20": {
+      "pin_error_mm": 0.000421,
+      "joint_tilt_deg": 22.073,
+      "collar_gap_mm": 0.7792
+    },
+    "pitch_-20": {
+      "pin_error_mm": 0.000388,
+      "joint_tilt_deg": 24.266,
+      "collar_gap_mm": 0.6351
+    },
+    "yaw_-25": {
+      "pin_error_mm": 0.000402,
+      "joint_tilt_deg": 19.869,
+      "collar_gap_mm": 1.1236
+    },
+    "comboA_-1": {
+      "pin_error_mm": 0.000407,
+      "joint_tilt_deg": 23.948,
+      "collar_gap_mm": 0.6905
+    },
+    "comboB_-1": {
+      "pin_error_mm": 0.000406,
+      "joint_tilt_deg": 28.029,
+      "collar_gap_mm": 0.3588
+    },
+    "comboC_-1": {
+      "pin_error_mm": 0.00045,
+      "joint_tilt_deg": 31.603,
+      "collar_gap_mm": 0.0582
+    },
+    "x_10": {
+      "pin_error_mm": 0.000378,
+      "joint_tilt_deg": 11.873,
+      "collar_gap_mm": 1.4465
+    },
+    "y_10": {
+      "pin_error_mm": 0.000381,
+      "joint_tilt_deg": 10.952,
+      "collar_gap_mm": 1.5028
+    },
+    "z_10": {
+      "pin_error_mm": 0.000386,
+      "joint_tilt_deg": 5.055,
+      "collar_gap_mm": 1.8475
+    },
+    "roll_20": {
+      "pin_error_mm": 0.000375,
+      "joint_tilt_deg": 22.073,
+      "collar_gap_mm": 0.7795
+    },
+    "pitch_20": {
+      "pin_error_mm": 0.000431,
+      "joint_tilt_deg": 14.825,
+      "collar_gap_mm": 1.2633
+    },
+    "yaw_25": {
+      "pin_error_mm": 0.000366,
+      "joint_tilt_deg": 19.869,
+      "collar_gap_mm": 1.1239
+    },
+    "comboA_1": {
+      "pin_error_mm": 0.000375,
+      "joint_tilt_deg": 28.837,
+      "collar_gap_mm": 0.2776
+    },
+    "comboB_1": {
+      "pin_error_mm": 0.000443,
+      "joint_tilt_deg": 26.482,
+      "collar_gap_mm": 0.4475
+    },
+    "comboC_1": {
+      "pin_error_mm": 0.00042,
+      "joint_tilt_deg": 29.25,
+      "collar_gap_mm": 0.2878
+    }
+  },
+  "simulated_extrema": 64,
+  "min_gesture_collar_gap_mm": 1.5525,
+  "max_gesture_joint_tilt_deg": 10.433,
+  "max_gesture_pin_error_mm": 0.000403,
+  "provisional": {
+    "HW_BenchSingleHorn": [
+      "delivered_horn_outline",
+      "pilot_centers_mm",
+      "pilot_diameter_mm",
+      "actual_spline_fit",
+      "seated_stack_and_screw_engagement"
+    ],
+    "HW_BenchLink": [
+      "bore_mm",
+      "face_to_center_mm",
+      "center_to_cap_mm",
+      "ball_diameter_mm",
+      "shoulder_od_mm",
+      "eye_outer_diameter_mm",
+      "eye_width_mm",
+      "rod_diameter_envelope_mm",
+      "articulation_limits"
+    ],
+    "HW_UpperRodBall": [
+      "bore_mm",
+      "center_to_inboard_face_mm",
+      "center_to_outboard_face_mm",
+      "eye_envelope_mm",
+      "rod_envelope_diameter_mm"
+    ]
+  },
+  "physical_validation": false,
+  "exports": {
+    "step_solids": 135,
+    "BenchFrame": {
+      "facets": 5784,
+      "size_mm": [
+        124.61,
+        139.837,
+        54.183
+      ],
+      "volume_cm3": 50.092
+    },
+    "Crank40": {
+      "facets": 1340,
+      "size_mm": [
+        51.0,
+        11.0,
+        6.2
+      ],
+      "volume_cm3": 2.53
+    },
+    "HornFit": {
+      "facets": 904,
+      "size_mm": [
+        26.5,
+        11.0,
+        6.2
+      ],
+      "volume_cm3": 1.323
+    }
+  }
+}
